@@ -1,0 +1,20 @@
+// =============================================================================
+// User Schema — Referensi domain model untuk User
+// File ini adalah referensi. Model aktif ada di schema.prisma utama.
+// =============================================================================
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  role      Role     @default(ADMIN)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+enum Role {
+  ADMIN
+  SUPER_ADMIN
+}

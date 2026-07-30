@@ -1,0 +1,351 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   KAIROSHI GLOBAL STYLES
+   Tailwind v4 — CSS-first config
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@import "tailwindcss";
+
+/* ── Tailwind v4: gunakan config file untuk backward compat (darkMode, content) */
+@config "../tailwind.config.ts";
+
+/* ── Plugin: @tailwindcss/typography ─────────────────────────────────────────── */
+@plugin "@tailwindcss/typography";
+
+/* ── Tailwind v4: konfigurasi design tokens via @theme ──────────────────────── */
+@theme {
+  /* Colors — Backgrounds */
+  --color-background:         #111216;
+  --color-background-deep:    #050505;
+  --color-background-surface: #1A1B20;
+  --color-background-elevated:#22242A;
+
+  /* Colors — Accent */
+  --color-accent:             #14B8A6;
+  --color-accent-bright:      #00F5FF;
+  --color-accent-muted:       #0D8A7D;
+  --color-accent-glow:        #14B8A620;
+
+  /* Colors — Text */
+  --color-text-primary:       #FFFFFF;
+  --color-text-secondary:     #E0E0E0;
+  --color-text-muted:         #9CA3AF;
+  --color-text-disabled:      #4B5563;
+
+  /* Colors — Status */
+  --color-status-active:      #22C55E;
+  --color-status-resolved:    #14B8A6;
+  --color-status-ongoing:     #F59E0B;
+  --color-status-archived:    #6B7280;
+  --color-status-critical:    #EF4444;
+
+  /* Colors — Border */
+  --color-border:             #2A2D35;
+  --color-border-subtle:      #1E2028;
+  --color-border-accent:      #14B8A640;
+
+  /* Font Families */
+  --font-heading: var(--font-heading-loaded), Impact, "Arial Narrow", sans-serif;
+  --font-body:    var(--font-body-loaded), Inter, system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+
+  /* Font Sizes — Display */
+  --font-size-display-2xl: 4.5rem;
+  --font-size-display-xl:  3.75rem;
+  --font-size-display-lg:  3rem;
+  --font-size-display-md:  2.25rem;
+  --font-size-display-sm:  1.875rem;
+
+  /* Spacing extras */
+  --spacing-18:        4.5rem;
+  --spacing-22:        5.5rem;
+  --spacing-container: 1280px;
+
+  /* Border Radius */
+  --radius-xs: 0.125rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+
+  /* Shadows */
+  --shadow-glow-accent:    0 0 20px 4px #14B8A630;
+  --shadow-glow-accent-lg: 0 0 40px 8px #14B8A640;
+  --shadow-glow-cyan:      0 0 20px 4px #00F5FF30;
+  --shadow-inner-subtle:   inset 0 1px 0 0 rgba(255,255,255,0.05);
+  --shadow-panel:          0 4px 24px 0 rgba(0,0,0,0.6);
+
+  /* Keyframes */
+  --animate-crt-on:       crt-on 0.6s ease-out forwards;
+  --animate-scan-line:    scan-line 3s linear infinite;
+  --animate-glitch:       glitch 0.4s steps(1) infinite;
+  --animate-glow-pulse:   glow-pulse 2s ease-in-out infinite;
+  --animate-fade-up:      fade-up 0.5s ease-out forwards;
+  --animate-reveal-left:  reveal-left 0.6s cubic-bezier(0.77, 0, 0.18, 1) forwards;
+
+  /* Breakpoints */
+  --breakpoint-xs:  480px;
+  --breakpoint-3xl: 1920px;
+}
+
+/* ── Font Face Declarations ─────────────────────────────────────────────────── */
+@font-face {
+  font-family: "ZZZ";
+  src: url("/assets/fonts/ZZZ.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Metropolis";
+  src: url("/assets/fonts/Metropolis-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Keyframe Definitions ───────────────────────────────────────────────────── */
+@keyframes crt-on {
+  0%   { opacity: 0; transform: scaleY(0.02) scaleX(1.1); filter: brightness(3); }
+  10%  { opacity: 1; transform: scaleY(1.05) scaleX(1.02); filter: brightness(2); }
+  20%  { transform: scaleY(0.98) scaleX(1); filter: brightness(1.5); }
+  100% { transform: scaleY(1) scaleX(1); filter: brightness(1); }
+}
+
+@keyframes scan-line {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes glitch {
+  0%, 100% { transform: translate(0); filter: none; }
+  20%       { transform: translate(-2px, 1px); filter: hue-rotate(90deg); }
+  40%       { transform: translate(2px, -1px); filter: hue-rotate(-90deg); }
+  60%       { transform: translate(-1px, 2px); filter: hue-rotate(45deg); }
+  80%       { transform: translate(1px, -2px); filter: hue-rotate(-45deg); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 4px 1px #14B8A640; }
+  50%       { box-shadow: 0 0 12px 3px #14B8A680; }
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+@keyframes fade-up {
+  0%   { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal-left {
+  0%   { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 0% 0 0); }
+}
+
+/* ── Base / Reset Styles ────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: #111216;
+  color: #FFFFFF;
+  font-family: var(--font-body-loaded), Inter, system-ui, sans-serif;
+  line-height: 1.6;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* Monospace untuk elemen data */
+code, kbd, samp, pre {
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  font-size: 0.875em;
+}
+
+/* Focus visible — aksesibilitas */
+:focus-visible {
+  outline: 2px solid #14B8A6;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Scrollbar styling — dark terminal aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1A1B20;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2D35;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #14B8A6;
+}
+
+/* Selection styling */
+::selection {
+  background: #14B8A640;
+  color: #FFFFFF;
+}
+
+/* ── Utility Classes ────────────────────────────────────────────────────────── */
+
+/* Z-Index layers (lihat DESIGN-SYSTEM.md §7.1) */
+.z-bottom  { z-index: -10; }
+.z-base    { z-index: 0; }
+.z-sticky  { z-index: 100; }
+.z-overlay { z-index: 200; }
+.z-modal   { z-index: 300; }
+.z-cursor  { z-index: 9999; }
+
+/* Typography — fluid display */
+.text-fluid-hero {
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.text-fluid-display {
+  font-size: clamp(1.875rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.text-fluid-heading {
+  font-size: clamp(1.25rem, 3vw, 2.25rem);
+  line-height: 1.2;
+}
+
+/* Font shortcuts */
+.font-heading { font-family: var(--font-heading-loaded), Impact, "Arial Narrow", sans-serif; }
+.font-body    { font-family: var(--font-body-loaded), Inter, system-ui, sans-serif; }
+.font-mono    { font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace; }
+
+/* Glow utilities */
+.glow-accent    { box-shadow: 0 0 20px 4px #14B8A630; }
+.glow-accent-lg { box-shadow: 0 0 40px 8px #14B8A640; }
+.glow-cyan      { box-shadow: 0 0 20px 4px #00F5FF30; }
+
+/* Glassmorphism — navbar */
+.glass-navbar {
+  background: rgba(5, 5, 5, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(224, 224, 224, 0.05);
+}
+
+/* Panel shadow */
+.shadow-panel { box-shadow: 0 4px 24px 0 rgba(0, 0, 0, 0.6); }
+
+/* Caution stripe background */
+.bg-caution-stripe {
+  background: repeating-linear-gradient(
+    45deg,
+    #14B8A610 0,
+    #14B8A610 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 8px 8px;
+}
+
+/* Subtle grid background */
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Radial accent gradient */
+.bg-radial-accent {
+  background: radial-gradient(circle at center, #14B8A615 0%, transparent 70%);
+}
+
+/* Break-the-grid helper */
+.grid-overflow-safe {
+  position: relative;
+  overflow: visible;
+}
+
+/* Pointer events none untuk elemen dekoratif */
+.decorative {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Noise texture overlay */
+.noise-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/assets/images/noise.png");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* CRT scanline overlay */
+.crt-scanlines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Monospace label kecil — metadata terminal */
+.label-mono {
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  font-size: 0.6875rem; /* 11px */
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9CA3AF;
+}
+
+/* Status badge base */
+.badge-base {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  border-radius: 0.125rem;
+}
+
+/* Cut-corner button shape */
+.cut-corner {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+}
+
+.cut-corner-lg {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}

@@ -1,0 +1,125 @@
+// =============================================================================
+// KairoshiPortfolio — Prisma Schema (Entry Point)
+// =============================================================================
+// Prisma menggunakan file ini sebagai entry point utama.
+// Model-model dipecah per domain di folder schema/ dan di-import ke sini.
+//
+// Jalankan dari root:
+//   npm run db:generate  — prisma generate
+//   npm run db:migrate   — prisma migrate dev
+//   npm run db:studio    — prisma studio
+// =============================================================================
+
+generator client {
+  provider        = "prisma-client-js"
+  output          = "../../node_modules/.prisma/client"
+  previewFeatures = ["multiSchema"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── Models ────────────────────────────────────────────────────────────────────
+// Setiap model didefinisikan inline di sini (satu file) agar prisma migrate
+// berjalan normal. File di folder schema/ bisa digunakan sebagai referensi
+// atau split via prisma-import tool jika memang dibutuhkan.
+
+// ── User ──────────────────────────────────────────────────────────────────────
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  role      Role     @default(ADMIN)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+enum Role {
+  ADMIN
+  SUPER_ADMIN
+}
+
+// ── Project ───────────────────────────────────────────────────────────────────
+model Project {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  title       String
+  description String
+  content     String?       @db.Text
+  thumbnail   String?
+  images      String[]
+  techStack   String[]      @map("tech_stack")
+  demoUrl     String?       @map("demo_url")
+  repoUrl     String?       @map("repo_url")
+  featured    Boolean       @default(false)
+  order       Int           @default(0)
+  status      ProjectStatus @default(DRAFT)
+  publishedAt DateTime?     @map("published_at")
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+
+  @@map("projects")
+}
+
+enum ProjectStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+// ── Contact ───────────────────────────────────────────────────────────────────
+model Contact {
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String        @db.Text
+  status    ContactStatus @default(UNREAD)
+  ipAddress String?       @map("ip_address")
+  userAgent String?       @map("user_agent")
+  createdAt DateTime      @default(now()) @map("created_at")
+  updatedAt DateTime      @updatedAt @map("updated_at")
+
+  @@map("contacts")
+}
+
+enum ContactStatus {
+  UNREAD
+  READ
+  REPLIED
+  ARCHIVED
+}
+
+// ── Report ────────────────────────────────────────────────────────────────────
+model Report {
+  id          String       @id @default(cuid())
+  type        ReportType
+  description String       @db.Text
+  url         String?
+  status      ReportStatus @default(PENDING)
+  ipAddress   String?      @map("ip_address")
+  userAgent   String?      @map("user_agent")
+  resolvedAt  DateTime?    @map("resolved_at")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+
+  @@map("reports")
+}
+
+enum ReportType {
+  BUG
+  CONTENT
+  SPAM
+  OTHER
+}
+
+enum ReportStatus {
+  PENDING
+  IN_PROGRESS
+  RESOLVED
+  DISMISSED
+}

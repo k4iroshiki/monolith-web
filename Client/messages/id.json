@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "home": "HOME",
+    "about": "PROFIL",
+    "projects": "PROYEK",
+    "contact": "HUBUNGI"
+  },
+  "home": {
+    "tagline": "Developer & Designer yang membangun sistem presisi dengan estetika taktis.",
+    "cta_projects": "LIHAT PROYEK",
+    "cta_contact": "HUBUNGI SAYA",
+    "featured_title": "PROYEK UNGGULAN",
+    "about_cta": "SELENGKAPNYA",
+    "techstack_title": "TECH STACK",
+    "expertise_title": "KEAHLIAN UTAMA",
+    "experience_title": "PENGALAMAN PILIHAN",
+    "cta_title": "MULAI PERCAKAPAN",
+    "cta_desc": "Punya proyek? Mari bicara.",
+    "cta_button": "HUBUNGI SAYA"
+  },
+  "about": {
+    "page_label": "PROFIL",
+    "page_title": "PROFIL",
+    "skills_title": "KEAHLIAN",
+    "skills_popover": "DETAIL KEAHLIAN",
+    "tools_title": "TOOLS & STACK",
+    "experience_title": "PENGALAMAN",
+    "achievements_title": "PENCAPAIAN",
+    "faq_title": "FAQ",
+    "cta": "HUBUNGI SAYA"
+  },
+  "contact": {
+    "page_label": "KONTAK",
+    "page_title": "HUBUNGI SAYA",
+    "intro": "Punya proyek atau ingin berkolaborasi? Mari mulai percakapan.",
+    "form_name": "Nama Lengkap",
+    "form_email": "Alamat Email",
+    "form_subject": "Subjek",
+    "form_message": "Pesan",
+    "form_submit": "KIRIM PESAN",
+    "availability_open": "TERBUKA UNTUK PROYEK",
+    "availability_limited": "KETERSEDIAAN TERBATAS",
+    "command_availability": "[ CEK KETERSEDIAAN ]",
+    "command_quote": "[ MINTA PENAWARAN ]",
+    "command_bug": "[ LAPORKAN BUG ]",
+    "command_general": "[ PERTANYAAN UMUM ]"
+  },
+  "projects": {
+    "page_label": "ARSIP PROYEK",
+    "page_title": "PROYEK",
+    "view_archive": "LIHAT ARSIP",
+    "development_label": "DEVELOPMENT",
+    "development_desc": "Aplikasi web, sistem, dan karya teknis",
+    "design_label": "DESIGN",
+    "design_desc": "Karya visual, UI/UX, dan sistem desain",
+    "reports_label": "REPORTS",
+    "reports_desc": "Catatan lapangan, troubleshooting, dan log teknis",
+    "live_demo": "LIVE DEMO",
+    "view_github": "GITHUB",
+    "view_figma": "FIGMA",
+    "view_behance": "BEHANCE",
+    "read_more": "SELENGKAPNYA",
+    "close": "TUTUP"
+  },
+  "status": {
+    "active": "AKTIF",
+    "completed": "SELESAI",
+    "featured": "UNGGULAN",
+    "resolved": "TERSELESAIKAN",
+    "ongoing": "BERLANGSUNG",
+    "alert": "PERHATIAN",
+    "archived": "DIARSIPKAN",
+    "open_for_work": "TERBUKA UNTUK PROYEK",
+    "limited": "KETERSEDIAAN TERBATAS"
+  },
+  "states": {
+    "loading": "Memuat...",
+    "empty": "Tidak ada proyek untuk filter ini.",
+    "empty_hint": "Coba sesuaikan filter atau kategori.",
+    "error": "Gagal terhubung. Silakan coba lagi.",
+    "error_action": "COBA LAGI",
+    "not_found": "Halaman tidak ditemukan.",
+    "back_home": "KEMBALI KE HOME"
+  },
+  "footer": {
+    "status": "ONLINE",
+    "location": "Jakarta, GMT+7"
+  },
+  "common": {
+    "view_profile": "LIHAT PROFIL",
+    "view_projects": "LIHAT PROYEK",
+    "read_more": "SELENGKAPNYA",
+    "get_in_touch": "HUBUNGI SAYA",
+    "start_conversation": "MULAI PERCAKAPAN",
+    "contact_me": "HUBUNGI SAYA",
+    "send_message": "KIRIM PESAN",
+    "try_again": "COBA LAGI",
+    "close": "TUTUP",
+    "back": "KEMBALI",
+    "views": "TAYANGAN"
+  }
+}

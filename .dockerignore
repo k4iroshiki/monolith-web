@@ -1,0 +1,66 @@
+# =============================================================================
+# KairoshiPortfolio — .dockerignore
+# Mengecualikan file yang tidak perlu di-copy ke dalam Docker build context.
+# Ini mempercepat build dan mengurangi ukuran image.
+# =============================================================================
+
+# ── Git ───────────────────────────────────────────────────────────────────────
+.git/
+.gitignore
+.github/
+
+# ── Environment ───────────────────────────────────────────────────────────────
+# Jangan copy .env ke image! Inject via docker-compose env_file atau secrets.
+.env
+.env.*
+!.env.example
+
+# ── Node Modules ─────────────────────────────────────────────────────────────
+# Akan di-install ulang di dalam container
+node_modules/
+**/node_modules/
+
+# ── Build Output ─────────────────────────────────────────────────────────────
+# Jangan copy output lama; akan di-build ulang di dalam container
+dist/
+build/
+.next/
+out/
+**/dist/
+**/.next/
+
+# ── Logs & Coverage ──────────────────────────────────────────────────────────
+logs/
+*.log
+coverage/
+*.lcov
+
+# ── Tests ─────────────────────────────────────────────────────────────────────
+**/*.spec.ts
+**/*.test.ts
+**/test/
+**/__tests__/
+
+# ── Dokumentasi ───────────────────────────────────────────────────────────────
+Docs/
+README.md
+LICENSE
+*.md
+
+# ── Editor & OS ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.suo
+
+# ── Prisma DB lokal ───────────────────────────────────────────────────────────
+Database/prisma/dev.db
+Database/prisma/*.sqlite
+Database/backups/
+
+# ── Scripts (tidak dibutuhkan di runtime container) ───────────────────────────
+Scripts/
+
+# ── Typescript incremental cache ─────────────────────────────────────────────
+*.tsbuildinfo

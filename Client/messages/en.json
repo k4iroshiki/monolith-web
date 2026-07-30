@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "home": "HOME",
+    "about": "PROFILE",
+    "projects": "PROJECTS",
+    "contact": "GET IN TOUCH"
+  },
+  "home": {
+    "tagline": "Developer & Designer building precision systems with tactical aesthetics.",
+    "cta_projects": "VIEW PROJECTS",
+    "cta_contact": "GET IN TOUCH",
+    "featured_title": "FEATURED PROJECTS",
+    "about_cta": "READ MORE",
+    "techstack_title": "TECH STACK",
+    "expertise_title": "CORE EXPERTISE",
+    "experience_title": "SELECTED EXPERIENCE",
+    "cta_title": "START A CONVERSATION",
+    "cta_desc": "Have a project in mind? Let's talk.",
+    "cta_button": "GET IN TOUCH"
+  },
+  "about": {
+    "page_label": "PROFILE",
+    "page_title": "PROFILE",
+    "skills_title": "SKILLS",
+    "skills_popover": "SKILL DETAIL",
+    "tools_title": "TOOLS & STACK",
+    "experience_title": "EXPERIENCE",
+    "achievements_title": "ACHIEVEMENTS",
+    "faq_title": "FAQ",
+    "cta": "GET IN TOUCH"
+  },
+  "contact": {
+    "page_label": "CONTACT",
+    "page_title": "GET IN TOUCH",
+    "intro": "Have a project in mind or want to collaborate? Let's start a conversation.",
+    "form_name": "Your Name",
+    "form_email": "Email Address",
+    "form_subject": "Subject",
+    "form_message": "Message",
+    "form_submit": "SEND MESSAGE",
+    "availability_open": "OPEN FOR WORK",
+    "availability_limited": "LIMITED AVAILABILITY",
+    "command_availability": "[ CHECK AVAILABILITY ]",
+    "command_quote": "[ REQUEST A QUOTE ]",
+    "command_bug": "[ REPORT A BUG ]",
+    "command_general": "[ GENERAL INQUIRY ]"
+  },
+  "projects": {
+    "page_label": "PROJECT ARCHIVE",
+    "page_title": "PROJECTS",
+    "view_archive": "VIEW ARCHIVE",
+    "development_label": "DEVELOPMENT",
+    "development_desc": "Web apps, systems, and technical builds",
+    "design_label": "DESIGN",
+    "design_desc": "Visual work, UI/UX, and design systems",
+    "reports_label": "REPORTS",
+    "reports_desc": "Field logs, troubleshooting, and technical notes",
+    "live_demo": "LIVE DEMO",
+    "view_github": "GITHUB",
+    "view_figma": "FIGMA",
+    "view_behance": "BEHANCE",
+    "read_more": "READ MORE",
+    "close": "CLOSE"
+  },
+  "status": {
+    "active": "ACTIVE",
+    "completed": "COMPLETED",
+    "featured": "FEATURED",
+    "resolved": "RESOLVED",
+    "ongoing": "ONGOING",
+    "alert": "ALERT",
+    "archived": "ARCHIVED",
+    "open_for_work": "OPEN FOR WORK",
+    "limited": "LIMITED AVAILABILITY"
+  },
+  "states": {
+    "loading": "Loading...",
+    "empty": "No projects found for this filter.",
+    "empty_hint": "Try adjusting the filter or category.",
+    "error": "Connection error. Please try again.",
+    "error_action": "TRY AGAIN",
+    "not_found": "Page not found.",
+    "back_home": "BACK TO HOME"
+  },
+  "footer": {
+    "status": "ONLINE",
+    "location": "Jakarta, GMT+7"
+  },
+  "common": {
+    "view_profile": "VIEW PROFILE",
+    "view_projects": "VIEW PROJECTS",
+    "read_more": "READ MORE",
+    "get_in_touch": "GET IN TOUCH",
+    "start_conversation": "START A CONVERSATION",
+    "contact_me": "CONTACT ME",
+    "send_message": "SEND MESSAGE",
+    "try_again": "TRY AGAIN",
+    "close": "CLOSE",
+    "back": "BACK",
+    "views": "VIEWS"
+  }
+}

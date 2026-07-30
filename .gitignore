@@ -1,0 +1,80 @@
+# =============================================================================
+# KairoshiPortfolio — .gitignore
+# =============================================================================
+
+# ── Environment Variables ─────────────────────────────────────────────────────
+.env
+.env.local
+.env.development
+.env.production
+.env.staging
+.env.test
+# Jangan abaikan .env.example agar bisa menjadi template
+!.env.example
+
+# ── Node.js ───────────────────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm
+.yarn/
+
+# ── TypeScript ────────────────────────────────────────────────────────────────
+*.tsbuildinfo
+*.d.ts.map
+
+# ── Next.js (Client) ─────────────────────────────────────────────────────────
+Client/.next/
+Client/out/
+Client/.vercel/
+Client/next-env.d.ts
+
+# ── NestJS (Server) ───────────────────────────────────────────────────────────
+Server/dist/
+Server/coverage/
+
+# ── Build output ─────────────────────────────────────────────────────────────
+dist/
+build/
+out/
+.cache/
+
+# ── Tests ─────────────────────────────────────────────────────────────────────
+coverage/
+*.lcov
+.nyc_output/
+
+# ── Prisma ────────────────────────────────────────────────────────────────────
+# Migrasi boleh di-commit, tapi bukan file runtime
+Database/prisma/dev.db
+Database/prisma/dev.db-journal
+Database/prisma/*.sqlite
+
+# ── Docker ────────────────────────────────────────────────────────────────────
+# Volume dan data Docker tidak perlu di-commit
+Database/backups/*.sql
+Database/backups/*.dump
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+logs/
+*.log
+*.log.*
+
+# ── OS & Editor ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/settings.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# ── Misc ─────────────────────────────────────────────────────────────────────
+*.pem
+*.key
+*.cert
+*.crt
+.husky/_/
