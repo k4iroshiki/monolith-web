@@ -7,7 +7,12 @@
 
 `DESIGN.md` menjawab *kenapa* Kairoshi terlihat dan terasa seperti portofolio profesional modern dengan kualitas visual yang ditingkatkan. Dokumen ini menjawab *bagaimana* — token, anatomi komponen, dan aturan teknis yang bisa langsung diterjemahkan ke Tailwind/React tanpa perlu improvisasi di tengah development. Semua istilah UI yang tampil ke pengunjung (PROFILE, PROJECT ARCHIVE, GET IN TOUCH, dst — lihat `DESIGN.md` Bab 8) tetap dipakai konsisten di sini sebagai penamaan komponen/variant.
 
-Dokumen ini terdiri dari sepuluh bagian: Grid & Spacing, Sistem Warna & Badge, Motion Spec, Anatomi Poly-Variant Card, Anatomi Detail Panel (Development/Design), Anatomi Report Article (Reports), Shell & Global Interface States, Strategi Responsif, Dukungan Multi-Bahasa (i18n), dan Checklist Konsistensi Lintas Halaman.
+> **Catatan cakupan:** dokumen ini mencakup dua project dalam satu monorepo —
+> **Client** (portofolio, Bab 1–5, 7–9) dan **Blog** (web artikel terpisah,
+> Bab 6). Bab 6 sebelumnya bagian dari grid Projects di Client ("Reports"),
+> kini berdiri sebagai spec desain mandiri untuk Blog.
+
+Dokumen ini terdiri dari sepuluh bagian: Grid & Spacing, Sistem Warna & Badge, Motion Spec, Anatomi Poly-Variant Card, Anatomi Detail Panel (Development/Design), Anatomi Report Article (Blog), Shell & Global Interface States, Strategi Responsif, Dukungan Multi-Bahasa (i18n), dan Checklist Konsistensi Lintas Halaman.
 
 ---
 
@@ -47,11 +52,26 @@ Aturan wajib supaya elemen visual pendukung (bentuk geometris aksen, potongan il
 
 Kairoshi memakai **dua sumbu warna yang berjalan independen** — ini keputusan final untuk mengakhiri ambiguitas antara "warna border card" vs "warna badge di dalamnya":
 
+### 2.0 Base Colors (Foundational)
+
+Warna dasar yang dipakai di seluruh permukaan UI (Client & Blog), independen dari
+sistem Intent/Badge di atas — ini fondasi sebelum warna aksen ditambahkan.
+
+| Token | Warna | Dipakai untuk |
+|---|---|---|
+| `bg-base` | `#111216` | Background utama halaman/section |
+| `bg-surface` | `#17171B` | Background card/panel/dropdown (elevasi 1 tingkat dari base) |
+| `bg-muted` | `#27272A` | Background pill/button sekunder (nav pill, icon button) |
+| `bg-muted-hover` | `#323238` | Hover state untuk `bg-muted` |
+
 ### 2.1 Sumbu 1 — Intent (Border Kartu)
 
 Menandai **kategori besar** konten, konsisten di seluruh grid Projects. Ini axis yang sudah didefinisikan di `cva` variant `intent`. Hover state memakai **border highlight + shadow elevasi lembut** dengan tint warna aksen — bukan efek glow neon yang berkesan sci-fi.
 
 Development dan Design sengaja memakai **satu keluarga warna yang sama** (Indigo), dibedakan lewat tint saja — bukan dua warna kontras tajam seperti versi sebelumnya. Ini membuat sistem warna terasa lebih tenang dan satu-kesatuan:
+
+> Catatan: varian `reports` sudah tidak berlaku di Client — Reports kini adalah web Blog
+> terpisah (lihat Bab 6, dipindah statusnya jadi spec mandiri untuk Blog).
 
 | Intent | Warna | Penanda Hover |
 |---|---|---|
@@ -127,19 +147,21 @@ Arsitektur properti berbasis shadcn/ui (Radix + CVA — Class Variance Authority
 import { cva, type VariantProps } from "class-variance-authority";
 
 const cardVariants = cva(
-  // Base styles: berlaku untuk semua kartu (Swiss Grid & Deep Charcoal Background)
-  "relative w-full overflow-hidden border bg-[#1F1D24] p-6 transition-all duration-150 ease-out font-mono",
+  "relative w-full overflow-hidden border bg-[#17171B] p-6 transition-all duration-150 ease-out font-mono",
   {
     variants: {
       intent: {
         development: "border-[#5C6BC0]/20 hover:border-[#5C6BC0] hover:shadow-md hover:shadow-[#5C6BC0]/10",
         design: "border-[#8676D9]/20 hover:border-[#8676D9] hover:shadow-md hover:shadow-[#8676D9]/10",
-        reports: "border-[#E4E0DC]/10 bg-[#121014] hover:border-[#E4E0DC]/40",
       },
       layout: {
         grid: "flex flex-col justify-between h-[320px]",
         carousel: "flex-shrink-0 w-[280px] md:w-[340px] h-[400px]",
-        list: "flex flex-row items-center justify-between p-4 h-auto", // Cocok untuk log arsip kerja
+        // Catatan: varian `list` sebelumnya dipakai khusus untuk Reports.
+        // Reports sudah dipindah jadi Blog terpisah — pertahankan varian ini
+        // hanya jika Client masih butuh layout list untuk keperluan lain,
+        // atau hapus jika tidak ada pemakaian lain.
+        list: "flex flex-row items-center justify-between p-4 h-auto",
       },
     },
     defaultVariants: {
@@ -168,7 +190,10 @@ const cardVariants = cva(
 
 - **Development** — metadata jumlah view, status badge `ACTIVE`/`COMPLETED`, aksen Slate Indigo, aksi klik memicu **Detail Panel (Split View)** dengan tombol Live Demo & GitHub.
 - **Design** — visual image frame (boleh menembus tepi atas kartu mengikuti aturan Break the Grid Bab 1.3), aksen Soft Violet-Indigo, aksi klik memicu **Detail Panel (Split View)** dengan galeri visual dan tombol resource (Figma/Behance).
-- **Reports** — layout `list`, minim dekorasi, tipografi monospace dominan, badge `RESOLVED`/`ONGOING`, aksi klik **navigasi ke halaman penuh** (bukan Detail Panel) — lihat Bab 6.
+
+> Catatan: varian "Reports" yang sebelumnya ada di sini sudah dipindah menjadi
+> web Blog terpisah — lihat Bab 6 yang kini berstatus spec mandiri untuk Blog,
+> bukan lagi bagian dari grid Projects di Client.
 
 ---
 
@@ -212,7 +237,9 @@ Saat kartu diklik, **card yang diklik tetap terlihat persis di posisinya** (kolo
 
 ### 5.3 Yang Sengaja Ditiadakan
 
-Fitur komentar/diskusi **tidak dipakai** di Detail Panel Development/Design — sudah diputuskan bahwa fitur komentar publik hanya relevan untuk Reports (Bab 6), karena Development/Design bersifat showcase kurasi, bukan konten diskusi terbuka.
+Fitur komentar/diskusi **tidak dipakai** di Detail Panel Development/Design —
+diskusi publik hanya ada di web Blog terpisah (lihat Bab 6), karena
+Development/Design di Client bersifat showcase kurasi, bukan konten diskusi terbuka.
 
 ### 5.4 State Machine saat Membuka Panel
 
@@ -220,9 +247,14 @@ Mengikuti pola state machine Bab 3.3: `IDLE → PROCESSING (skeleton singkat ala
 
 ---
 
-## 6. Component Anatomy C: Report Article Template — Reports
+## 6. Component Anatomy C: Report Article Template — Blog (Web Terpisah)
 
-Reports **sengaja tidak** memakai Detail Panel split-view karena sifatnya publik, panjang, dan naratif (blog-like) — bebas dikunjungi publik dan mendukung diskusi terbuka. Klik kartu Report langsung **navigasi ke halaman penuh** dengan URL sendiri (bukan overlay), supaya bisa di-share dan di-index sebagai artikel mandiri.
+> **Status:** Bab ini sudah tidak lagi menjadi bagian dari Component Anatomy Client.
+> "Reports" kini adalah web Blog mandiri, terpisah dari Client (lihat Docs/architecture
+> untuk detail arsitektur pemisahannya). Spec di bawah ini tetap berlaku sebagai
+> acuan desain resmi untuk struktur halaman artikel di Blog.
+
+Artikel Blog bersifat publik, panjang, dan naratif — mendukung diskusi terbuka lewat komentar. Setiap artikel punya URL mandiri sendiri di web Blog (bukan overlay/split-view seperti Detail Panel Client), supaya bisa di-share dan di-index sebagai artikel independen.
 
 ### 6.1 Struktur Halaman
 
@@ -250,7 +282,7 @@ Header
 | Akses | Hanya dari grid Projects | Bisa diakses publik via link langsung |
 | Komentar | Tidak ada | Ada — bagian dari pengalaman |
 | Panjang konten | Ringkas, terstruktur (metadata-heavy) | Panjang, naratif (Markdown-heavy) |
-| CRUD | Read-only publik | Admin punya editor Markdown terpisah (lihat DESIGN.md Bab 6.2) |
+| CRUD | Read-only publik | Ditulis lewat dashboard admin (form artikel, tersimpan sebagai Markdown di database) | (lihat DESIGN.md Bab 6.2) |
 
 ### 6.3 Comment/Thread — Aturan Ringkas
 
@@ -328,6 +360,10 @@ Split-view dua kolom (Bab 5.1) tidak mungkin dipertahankan di layar sempit. Atur
 - Transisi masuk/keluar tetap pakai token Snappy Entrance/Exit (Bab 3.1) — bukan animasi slide native browser.
 
 ### 8.5 Report Article di Mobile
+
+> Catatan: bagian ini berlaku untuk web Blog, bukan Client. Prinsip Bento Compression
+> (8.3) di sini dipakai sebagai referensi pola yang sama, meski Blog adalah project
+> terpisah dengan breakpoint/grid sendiri.
 
 Karena sudah berbasis halaman penuh sejak awal (bukan split-view), Report Article tidak butuh perubahan pola navigasi di mobile — cukup terapkan Bento Compression (8.3) untuk metadata bar dan pastikan code block bisa horizontal-scroll secara terkontrol (`overflow-x-auto` di dalam elemen `<pre>`, bukan di container artikel).
 

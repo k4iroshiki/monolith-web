@@ -22,7 +22,7 @@ Sistem ini diterjemahkan ke dalam empat halaman utama — Home, About, Contact, 
 
 | Elemen | Spesifikasi | Peran |
 |---|---|---|
-| Background | Warm Charcoal `#1B1920` / Deep Warm Black `#121014` | Latar netral gelap dengan tone hangat — premium dan lembut, bukan "server room" dingin |
+| Background | `#111216` (base) / `#17171B` (surface — card, panel, dropdown) | Latar netral gelap dengan tone hangat — premium dan lembut, bukan "server room" dingin |
 | Aksen tunggal | Slate Indigo `#5C6BC0` | Dipakai ketat hanya untuk elemen interaktif, sehingga pengunjung langsung tahu "ini bisa diklik". Untuk membedakan kategori proyek (lihat DESIGN-SYSTEM.md Bab 2), dipakai satu varian tint yang lebih hangat dari keluarga warna yang sama — bukan warna kedua yang kontras tajam |
 | Teks pendukung | Warm Silver `#E4E0DC` | Kontras yang nyaman dibaca, tidak menyilaukan mata, selaras dengan tone hangat background |
 | Tipografi judul | Bold/condensed | Kehadiran kuat untuk headline, tone percaya diri tanpa terkesan berlebihan |
@@ -133,17 +133,21 @@ Introduction
 
 ## 6. Halaman: PROJECTS — "Project Archive"
 
-Pusat arsip kerja, bercabang ke tiga kategori: Development, Design, dan Reports. Halaman Projects sendiri adalah overview yang mengarahkan ke tiga kategori tersebut.
+Pusat arsip kerja, bercabang ke dua kategori: Development dan Design. Halaman Projects sendiri adalah overview yang mengarahkan ke kedua kategori tersebut.
+
+> **Catatan:** Reports (kategori ketiga di versi sebelumnya) kini adalah web
+> **Blog** yang berdiri sendiri, terpisah dari Client — bukan lagi bagian dari
+> halaman Projects. Blog tetap terhubung secara navigasi (lihat Bab 7 poin 1),
+> tapi arsitekturnya independen. Detail spec Blog ada di Bab 6 `DESIGN-SYSTEM.md`.
 
 ```
 Project Overview
 ├── Development
 ├── Design
-├── Reports
 └── Project Detail
 ```
 
-**Project Overview** — Halaman index yang memperkenalkan tiga kategori, masing-masing dengan preview singkat dan CTA menuju halaman penuhnya.
+**Project Overview** — Halaman index yang memperkenalkan dua kategori, masing-masing dengan preview singkat dan CTA menuju halaman penuhnya.
 
 ### 6.1 Development & Design — Grid + Carousel + Detail Panel
 
@@ -155,27 +159,19 @@ Kedua kategori berbagi pola interaksi yang sama:
   - **Design**: panel menampilkan galeri visual, deskripsi proses, tombol menuju resource (Figma, Behance, dsb).
   - **Development**: panel menampilkan deskripsi teknis, stack yang dipakai, tombol **Live Demo** dan **GitHub**.
 
-### 6.2 Reports — "Project Log"
+### 6.2 Project Detail
 
-Kategori ini sengaja berbeda pola karena kontennya naratif dan panjang, bukan showcase visual:
-
-- Formatnya menyerupai **blog/log kerja**: entri berisi permasalahan yang ditemui, proses penyelesaian, dan pelajaran yang didapat.
-- **Sisi admin (CRUD)**: input konten lewat editor Markdown, memungkinkan struktur teks (heading, code block, list) rapi tanpa perlu editor kaya dari nol.
-- **Sisi publik**: Markdown dirender jadi tampilan terstruktur — heading, blockquote, code snippet dengan syntax highlighting — tetap memakai tipografi monospace untuk data supaya konsisten dengan tone keseluruhan situs.
-- Setiap entri bisa diberi metadata ringan (tanggal, tag topik, status: `RESOLVED` / `ONGOING`).
-
-### 6.3 Project Detail
-
-Baik dari Development, Design, maupun Reports, halaman/panel detail tetap patuh pada sistem visual global: background gelap, aksen tunggal, tipografi condensed untuk judul dan monospace untuk metadata — memastikan konsistensi meski strukturnya beragam (panel overlay vs artikel penuh).
+Baik Development maupun Design, panel detail tetap patuh pada sistem visual global: background gelap, aksen tunggal, tipografi condensed untuk judul dan monospace untuk metadata.
 
 ---
 
 ## 7. Benang Merah Antar Halaman
 
-1. **Bahasa konsisten** — istilah UI final (lihat tabel Bab 8) dipakai berulang, bukan cuma di navbar.
+1. **Bahasa konsisten** — istilah UI final (lihat tabel Bab 8) dipakai berulang, bukan cuma di navbar. Ini juga berlaku untuk link navigasi menuju Blog (lihat poin 5 di bawah).
 2. **Motion vocabulary yang sama** — entrance halus, hover responsif, transisi antar-state yang jelas — dipakai di semua halaman.
 3. **Satu aksen warna** dipakai ketat sebagai penanda interaktivitas di semua halaman.
 4. **Kepadatan informasi terkontrol** — prinsip ruang negatif diterapkan sama ketatnya di semua halaman.
+5. **Transisi ke Blog tetap terasa satu kesatuan** — link navigasi menuju Blog (dari navbar/menu Work → Report) memakai label dan gaya visual yang sama dengan link internal lain, meski secara teknis menuju domain/subdomain terpisah. Pengunjung tidak perlu merasakan "lompatan" ke situs yang benar-benar asing.
 
 ---
 
@@ -193,7 +189,7 @@ Baik dari Development, Design, maupun Reports, halaman/panel detail tetap patuh 
 | Section tools | **TOOLS & STACK** | About, Home |
 | Section pencapaian | **ACHIEVEMENTS** | About |
 | Badge status proyek | `ACTIVE` / `COMPLETED` / `FEATURED` | Projects, Home |
-| Badge status report | `RESOLVED` / `ONGOING` | Reports |
+| Badge status artikel | `RESOLVED` / `ONGOING` | Blog |
 
 **Catatan:** nama "KAIROSHI" dan tagline hero boleh punya karakter bahasa yang khas — itu identitas brand. Tapi label fungsional (tombol, navigasi, badge, microcopy) wajib dipahami dalam hitungan detik tanpa konteks tambahan, dan tidak memakai istilah HUD/militer/sci-fi.
 
