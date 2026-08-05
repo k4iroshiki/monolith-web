@@ -1,0 +1,103 @@
+.base {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-background);
+  transition: all 150ms ease-out;
+  font-family: var(--font-mono);
+}
+
+/* ── Intent ── */
+.intentDevelopment {
+  border-color: color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+.intentDevelopment:hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 15px color-mix(in srgb, var(--color-accent) 15%, transparent);
+}
+
+.intentDesign {
+  border-color: color-mix(in srgb, var(--color-accent-bright) 20%, transparent);
+}
+.intentDesign:hover {
+  border-color: var(--color-accent-bright);
+  box-shadow: 0 0 15px color-mix(in srgb, var(--color-accent-bright) 15%, transparent);
+}
+
+.intentReports {
+  border-color: color-mix(in srgb, var(--color-text-secondary) 10%, transparent);
+  background-color: var(--color-background-deep);
+}
+.intentReports:hover {
+  border-color: color-mix(in srgb, var(--color-text-secondary) 40%, transparent);
+}
+
+.intentSurface {
+  border-color: var(--color-border);
+  background-color: var(--color-background-surface);
+}
+
+.intentElevated {
+  border-color: var(--color-border);
+  background-color: var(--color-background-elevated);
+}
+
+/* ── Layout ── */
+.layoutGrid {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 320px;
+  padding: 1.5rem;
+}
+
+.layoutCarousel {
+  flex-shrink: 0;
+  width: 280px;
+  height: 400px;
+  padding: 1.5rem;
+}
+@media (min-width: 768px) {
+  .layoutCarousel {
+    width: 340px;
+  }
+}
+
+.layoutList {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  height: auto;
+}
+
+.layoutAuto {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+/* ── Sub-components ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
