@@ -3,6 +3,8 @@
    Tailwind v4 — CSS-first config
    ───────────────────────────────────────────────────────────────────────────── */
 
+@source "../../../Packages/ui/src/**/*.{ts,tsx}";
+
 @import "tailwindcss";
 
 /* ── Tailwind v4: gunakan config file untuk backward compat (darkMode, content) */
