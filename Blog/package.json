@@ -11,6 +11,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
+    "@kairoshi/ui": "*",
     "axios": "1.9.0",
     "clsx": "2.1.1",
     "date-fns": "4.1.0",

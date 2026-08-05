@@ -71,5 +71,8 @@
     "node_modules",
     ".next",
     "out"
+  ],
+  "references": [
+    { "path": "../Packages/ui" }
   ]
 }

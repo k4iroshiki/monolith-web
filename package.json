@@ -8,7 +8,8 @@
   "workspaces": [
     "Client",
     "Server",
-    "Blog"
+    "Blog",
+    "Packages/ui"
   ],
   "scripts": {
     "dev": "concurrently \"npm run dev:client\" \"npm run dev:server\" \"npm run dev:blog\"",

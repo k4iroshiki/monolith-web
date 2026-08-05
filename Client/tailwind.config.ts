@@ -10,6 +10,7 @@ const config: Config = {
     "./lib/**/*.{ts,tsx}",
     "./hooks/**/*.{ts,tsx}",
     "./utils/**/*.{ts,tsx}",
+    "../Packages/ui/src/**/*.{ts,tsx}", 
   ],
 
   // Dark mode via class (dikelola next-themes)

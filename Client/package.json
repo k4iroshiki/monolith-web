@@ -11,6 +11,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
+    "@kairoshi/ui": "*",
     "@hookform/resolvers": "3.10.0",
     "@react-three/drei": "10.7.7",
     "@react-three/fiber": "9.1.2",
