@@ -35,6 +35,12 @@ Client/next-env.d.ts
 Server/dist/
 Server/coverage/
 
+# ── Next.js (Blog) ───────────────────────────────────────────────────────────
+Blog/.next/
+Blog/out/
+Blog/.vercel/
+Blog/next-env.d.ts
+
 # ── Build output ─────────────────────────────────────────────────────────────
 dist/
 build/
