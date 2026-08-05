@@ -7,16 +7,19 @@
   "license": "MIT",
   "workspaces": [
     "Client",
-    "Server"
+    "Server",
+    "Blog"
   ],
   "scripts": {
-    "dev": "concurrently \"npm run dev:client\" \"npm run dev:server\"",
+    "dev": "concurrently \"npm run dev:client\" \"npm run dev:server\" \"npm run dev:blog\"",
     "dev:client": "npm run dev --workspace=Client",
     "dev:server": "npm run start:dev --workspace=Server",
-    "build": "npm run build --workspace=Client && npm run build --workspace=Server",
+    "dev:blog": "npm run dev --workspace=Blog",
+    "build": "npm run build --workspace=Client && npm run build --workspace=Server && npm run build --workspace=Blog",
     "build:client": "NODE_ENV=production npm run build --workspace=Client",
     "build:server": "npm run build --workspace=Server",
-    "start": "concurrently \"npm run start --workspace=Client\" \"npm run start:prod --workspace=Server\"",
+    "build:blog": "NODE_ENV=production npm run build --workspace=Blog",
+    "start": "concurrently \"npm run start --workspace=Client\" \"npm run start:prod --workspace=Server\" \"npm run start --workspace=Blog\"",
     "lint": "npm run lint --workspaces",
     "lint:fix": "npm run lint:fix --workspaces",
     "format": "prettier --write \"**/*.{ts,tsx,js,json,md,css}\" --ignore-path .gitignore",
