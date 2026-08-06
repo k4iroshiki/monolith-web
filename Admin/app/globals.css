@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@import "../../Packages/ui/src/styles/theme.css";
+
+@layer base {
+  body {
+    background-color: var(--color-base);
+    color: var(--color-warm-silver);
+    font-family: var(--font-zzz);
+    /* Subtle prima-tinted radial gradient to add warmth to the admin bg */
+    background-image: radial-gradient(
+      ellipse 80% 60% at 60% -10%,
+      rgba(253, 138, 52, 0.04) 0%,
+      transparent 60%
+    );
+    background-attachment: fixed;
+  }
+
+  /* Admin-wide selection color */
+  ::selection {
+    background-color: rgba(253, 138, 52, 0.25);
+    color: #ffffff;
+  }
+
+  /* Smooth scrollbar (webkit) */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-base);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-muted-hover);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-prima-border);
+  }
+}
