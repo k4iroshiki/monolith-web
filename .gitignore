@@ -41,6 +41,12 @@ Blog/out/
 Blog/.vercel/
 Blog/next-env.d.ts
 
+# ── Next.js (Admin) ───────────────────────────────────────────────────────────
+Admin/.next/
+Admin/out/
+Admin/.vercel/
+Admin/next-env.d.ts
+
 # ── Build output ─────────────────────────────────────────────────────────────
 dist/
 build/
