@@ -61,7 +61,7 @@ sistem Intent/Badge di atas — ini fondasi sebelum warna aksen ditambahkan.
 |---|---|---|
 | `bg-base` | `#111216` | Background utama halaman/section |
 | `bg-surface` | `#17171B` | Background card/panel/dropdown (elevasi 1 tingkat dari base) |
-| `bg-muted` | `#27272A` | Background pill/button sekunder (nav pill, icon button) |
+| `bg-muted` | `#FD8A34` | Background pill/button sekunder (nav pill, icon button) |
 | `bg-muted-hover` | `#323238` | Hover state untuk `bg-muted` |
 
 ### 2.1 Sumbu 1 — Intent (Border Kartu)
