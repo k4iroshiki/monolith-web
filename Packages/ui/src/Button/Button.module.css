@@ -23,25 +23,28 @@
 
 .base:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 1px var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-prima);
 }
 
 /* ── Variants ── */
 .variantPrimary {
-  background-color: var(--color-accent);
-  color: #000000;
+  background-color: var(--color-prima);
+  color: #ffffff;
+  box-shadow: 0 4px 16px var(--color-prima-glow);
 }
 .variantPrimary:hover {
-  background-color: var(--color-accent-bright);
+  background-color: var(--color-prima-hover);
+  box-shadow: 0 6px 24px var(--color-prima-glow);
+  transform: translateY(-1px);
 }
 
 .variantOutline {
-  border: 1px solid var(--color-accent);
-  color: var(--color-accent);
+  border: 1px solid var(--color-prima);
+  color: var(--color-prima);
 }
 .variantOutline:hover {
-  background-color: var(--color-accent);
-  color: #000000;
+  background-color: var(--color-prima-muted);
+  border-color: var(--color-prima);
 }
 
 .variantGhost {

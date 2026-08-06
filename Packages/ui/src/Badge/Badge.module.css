@@ -12,43 +12,40 @@
 }
 
 /* ── Intent ── */
-/* NOTE: active & ongoing pakai #F5B942 — beda dari token
-   --color-status-active (#22C55E) dan --color-status-ongoing (#F59E0B).
-   Dipertahankan sesuai kode asli, perlu direkonsiliasi manual nanti. */
 .intentActive {
-  border-color: color-mix(in srgb, #F5B942 40%, transparent);
-  color: #F5B942;
-  background-color: color-mix(in srgb, #F5B942 5%, transparent);
+  border-color: color-mix(in srgb, var(--color-badge-active) 40%, transparent);
+  color: var(--color-badge-active);
+  background-color: color-mix(in srgb, var(--color-badge-active) 8%, transparent);
 }
 
 .intentResolved {
-  border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
-  color: var(--color-accent);
-  background-color: color-mix(in srgb, var(--color-accent) 5%, transparent);
+  border-color: color-mix(in srgb, var(--color-development) 40%, transparent);
+  color: var(--color-development);
+  background-color: color-mix(in srgb, var(--color-development) 8%, transparent);
 }
 
 .intentOngoing {
-  border-color: color-mix(in srgb, #F5B942 40%, transparent);
-  color: #F5B942;
-  background-color: color-mix(in srgb, #F5B942 5%, transparent);
+  border-color: color-mix(in srgb, var(--color-badge-active) 40%, transparent);
+  color: var(--color-badge-active);
+  background-color: color-mix(in srgb, var(--color-badge-active) 8%, transparent);
 }
 
 .intentFeatured {
-  border-color: color-mix(in srgb, var(--color-accent-bright) 40%, transparent);
-  color: var(--color-accent-bright);
-  background-color: color-mix(in srgb, var(--color-accent-bright) 5%, transparent);
+  border-color: color-mix(in srgb, var(--color-design) 40%, transparent);
+  color: var(--color-design);
+  background-color: color-mix(in srgb, var(--color-design) 8%, transparent);
 }
 
 .intentArchived {
   border-color: color-mix(in srgb, var(--color-status-archived) 40%, transparent);
   color: var(--color-status-archived);
-  background-color: color-mix(in srgb, var(--color-status-archived) 5%, transparent);
+  background-color: color-mix(in srgb, var(--color-status-archived) 8%, transparent);
 }
 
 .intentCritical {
-  border-color: color-mix(in srgb, var(--color-status-critical) 40%, transparent);
-  color: var(--color-status-critical);
-  background-color: color-mix(in srgb, var(--color-status-critical) 5%, transparent);
+  border-color: color-mix(in srgb, var(--color-badge-alert) 40%, transparent);
+  color: var(--color-badge-alert);
+  background-color: color-mix(in srgb, var(--color-badge-alert) 8%, transparent);
 }
 
 .intentNeutral {

@@ -43,7 +43,8 @@
   color: var(--color-text-disabled);
 }
 .input:focus {
-  border-color: var(--color-accent);
+  border-color: var(--color-prima);
+  box-shadow: 0 0 0 2px var(--color-prima-muted);
 }
 .input:disabled {
   opacity: 0.4;
@@ -92,7 +93,8 @@
   color: var(--color-text-disabled);
 }
 .textarea:focus {
-  border-color: var(--color-accent);
+  border-color: var(--color-prima);
+  box-shadow: 0 0 0 2px var(--color-prima-muted);
 }
 .textarea:disabled {
   opacity: 0.4;

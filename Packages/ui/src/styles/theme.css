@@ -1,0 +1,143 @@
+@theme {
+  /* Colors — Backgrounds */
+  --color-background:         #111216;
+  --color-background-deep:    #050505;
+  --color-background-surface: #1A1B20;
+  --color-background-elevated:#22242A;
+
+  /* ── Prima — Kairoshi's signature orange accent (#FD8A34) ── */
+  /* Used as the primary interactive accent across Admin & UI components. */
+  --color-prima:              #FD8A34;
+  --color-prima-hover:        #FC7A1E;
+  --color-prima-muted:        rgba(253, 138, 52, 0.12);
+  --color-prima-border:       rgba(253, 138, 52, 0.25);
+  --color-prima-glow:         rgba(253, 138, 52, 0.20);
+
+  /* Colors — Accent (teal — kept for Client/Blog, NOT for Admin primary) */
+  --color-accent:             #14B8A6;
+  --color-accent-bright:      #00F5FF;
+  --color-accent-muted:       #0D8A7D;
+  --color-accent-glow:        #14B8A620;
+
+  /* Colors — Text */
+  --color-text-primary:       #FFFFFF;
+  --color-text-secondary:     #E0E0E0;
+  --color-text-muted:         #9CA3AF;
+  --color-text-disabled:      #4B5563;
+
+  /* Colors — Status */
+  --color-status-active:      #22C55E;
+  --color-status-resolved:    #5C6BC0;
+  --color-status-ongoing:     #F5B942;
+  --color-status-archived:    #6B7280;
+  --color-status-critical:    #EF4444;
+
+  /* Colors — Border */
+  --color-border:             #2A2D35;
+  --color-border-subtle:      #1E2028;
+  --color-border-accent:      rgba(253, 138, 52, 0.25);
+
+  /* ── Kairoshi Design System tokens (AGENTS.md & DESIGN-SYSTEM.md) ── */
+  --color-base:           #111216;
+  --color-surface:        #17171B;
+  --color-muted:          #FD8A34;      /* bg-muted = prima orange pill */
+  --color-muted-hover:    #323238;
+  --color-development:    #5C6BC0;      /* Slate Indigo */
+  --color-design:         #8676D9;      /* Soft Violet-Indigo */
+  --color-badge-active:   #F5B942;      /* Amber — ACTIVE / ONGOING */
+  --color-badge-completed:#5C6BC0;      /* Slate Indigo — COMPLETED / RESOLVED */
+  --color-badge-featured: #8676D9;      /* Violet — FEATURED */
+  --color-badge-alert:    #EF4444;      /* Red — ALERT */
+  --color-warm-silver:    #E4E0DC;      /* Supporting text */
+
+  /* Font Families */
+  --font-heading: var(--font-heading-loaded), Impact, "Arial Narrow", sans-serif;
+  --font-body:    var(--font-body-loaded), Inter, system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  --font-zzz:     "ZZZ", var(--font-heading-loaded), Impact, sans-serif;
+
+  /* Font Sizes — Display */
+  --font-size-display-2xl: 4.5rem;
+  --font-size-display-xl:  3.75rem;
+  --font-size-display-lg:  3rem;
+  --font-size-display-md:  2.25rem;
+  --font-size-display-sm:  1.875rem;
+
+  /* Spacing extras */
+  --spacing-18:        4.5rem;
+  --spacing-22:        5.5rem;
+  --spacing-container: 1280px;
+
+  /* Border Radius */
+  --radius-xs: 0.125rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+
+  /* Shadows — Prima (orange) glow for Admin UI */
+  --shadow-glow-prima:     0 0 20px 4px rgba(253, 138, 52, 0.20);
+  --shadow-glow-prima-lg:  0 0 40px 8px rgba(253, 138, 52, 0.25);
+  --shadow-glow-accent:    0 0 20px 4px #14B8A630;
+  --shadow-glow-accent-lg: 0 0 40px 8px #14B8A640;
+  --shadow-inner-subtle:   inset 0 1px 0 0 rgba(255,255,255,0.05);
+  --shadow-panel:          0 4px 24px 0 rgba(0,0,0,0.6);
+
+  /* Breakpoints */
+  --breakpoint-xs:  480px;
+  --breakpoint-3xl: 1920px;
+}
+
+/* ── Font Face Declarations ─────────────────────────────────────────────────── */
+@font-face {
+  font-family: "ZZZ";
+  src: url("/assets/fonts/ZZZ.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Metropolis";
+  src: url("/assets/fonts/Metropolis-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Base / Reset Styles ────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--color-base, #111216);
+  color: var(--color-text-primary, #FFFFFF);
+  font-family: var(--font-body-loaded), Inter, system-ui, sans-serif;
+  line-height: 1.6;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* ── Z-Index Layers & Common Utilities ────────────────────────────────────────── */
+.z-bottom  { z-index: -10; }
+.z-base    { z-index: 0; }
+.z-sticky  { z-index: 100; }
+.z-overlay { z-index: 200; }
+.z-modal   { z-index: 300; }
+.z-cursor  { z-index: 9999; }
+
+
+@utility font-zzz {
+  font-family: var(--font-zzz);
+}
