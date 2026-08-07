@@ -1,6 +1,7 @@
-import { Bell, Settings, Search } from 'lucide-react';
+import { Bell, Settings, Search, LogOut } from 'lucide-react';
 import Link from 'next/link';
 import styles from './TopNav.module.css';
+import { logoutAction } from '@/lib/actions';
 
 export function TopNav() {
   return (
@@ -37,9 +38,23 @@ export function TopNav() {
           <Bell size={20} />
           <span className={`${styles.alertDot} bg-badge-alert`}></span>
         </button>
+
+        {/* Logout */}
+        <form action={logoutAction}>
+          <button
+            type="submit"
+            className={styles.logoutButton}
+            title="Sign out"
+          >
+            <LogOut size={16} />
+            <span className={styles.logoutLabel}>Sign out</span>
+          </button>
+        </form>
+
         <div className={styles.avatar}>
           <div className={styles.avatarInner}>KR</div>
         </div>
+
       </div>
     </nav>
   );
