@@ -1,0 +1,419 @@
+/* ─── LoginForm — Admin Auth Card ───────────────────────────────────────── */
+
+/* ─── Animations ─────────────────────────────────────────────────────────── */
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15%       { transform: translateX(-8px); }
+  30%       { transform: translateX(7px); }
+  45%       { transform: translateX(-6px); }
+  60%       { transform: translateX(5px); }
+  75%       { transform: translateX(-3px); }
+  90%       { transform: translateX(2px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes error-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Card ───────────────────────────────────────────────────────────────── */
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--color-surface);
+  border: 1px solid rgba(253, 138, 52, 0.12);
+  border-radius: 1.5rem;
+  padding: 2.5rem 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
+  /* Glassmorphism effect */
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+
+  /* Layered shadows — depth + prima glow */
+  box-shadow:
+    0 0 0 1px rgba(253, 138, 52, 0.06),
+    0 8px 40px rgba(0, 0, 0, 0.45),
+    0 32px 80px rgba(0, 0, 0, 0.25),
+    0 0 80px rgba(253, 138, 52, 0.04);
+
+  animation: card-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle top highlight line */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(253, 138, 52, 0.30),
+    transparent
+  );
+  border-radius: 999px;
+}
+
+/* Ambient prima glow top-right corner */
+.card::after {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 138, 52, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Shake animation triggered via JS class add */
+.shake {
+  animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards !important;
+}
+
+/* ─── Logo ────────────────────────────────────────────────────────────────── */
+
+.logoArea {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.logoIcon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-prima-muted);
+  border: 1px solid var(--color-prima-border);
+  box-shadow: 0 0 20px var(--color-prima-glow);
+  flex-shrink: 0;
+}
+
+.logoLetter {
+  font-family: var(--font-zzz);
+  font-size: 1.25rem;
+  color: var(--color-prima);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.logoName {
+  font-family: var(--font-zzz);
+  font-size: 1.25rem;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+}
+
+/* ─── Heading ─────────────────────────────────────────────────────────────── */
+
+.headingArea {
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  font-family: var(--font-zzz);
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.01em;
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--color-warm-silver);
+  opacity: 0.5;
+  letter-spacing: 0.01em;
+}
+
+/* ─── Form ────────────────────────────────────────────────────────────────── */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Field Group ─────────────────────────────────────────────────────────── */
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-warm-silver);
+  opacity: 0.5;
+  padding-left: 0.25rem;
+  transition: opacity 150ms ease;
+}
+
+.fieldGroup:focus-within .label {
+  opacity: 0.9;
+  color: var(--color-prima);
+}
+
+/* ─── Input Wrapper ───────────────────────────────────────────────────────── */
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: var(--color-base);
+  border: 1px solid var(--color-muted-hover);
+  border-radius: 0.875rem;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+
+.inputWrapper:hover {
+  border-color: rgba(253, 138, 52, 0.20);
+}
+
+.inputWrapperFocused {
+  border-color: var(--color-prima-border) !important;
+  box-shadow: 0 0 0 3px var(--color-prima-muted), 0 0 20px rgba(253, 138, 52, 0.08);
+  background-color: rgba(253, 138, 52, 0.02);
+}
+
+.inputWrapperError {
+  border-color: rgba(239, 68, 68, 0.45) !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.08);
+}
+
+.inputWrapperError:is(.inputWrapperFocused) {
+  border-color: rgba(239, 68, 68, 0.65) !important;
+}
+
+/* ─── Input ───────────────────────────────────────────────────────────────── */
+
+.inputIcon {
+  position: absolute;
+  left: 1rem;
+  color: var(--color-warm-silver);
+  opacity: 0.35;
+  pointer-events: none;
+  transition: opacity 150ms ease, color 150ms ease;
+}
+
+.inputWrapperFocused .inputIcon {
+  opacity: 0.8;
+  color: var(--color-prima);
+}
+
+.input {
+  width: 100%;
+  height: 3rem;
+  padding: 0 1rem 0 2.875rem;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+}
+
+.input::placeholder {
+  color: var(--color-warm-silver);
+  opacity: 0.2;
+  letter-spacing: 0.02em;
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Password field has extra right padding for the eye button */
+.inputPassword {
+  padding-right: 3rem;
+}
+
+/* ─── Eye (show/hide password) button ────────────────────────────────────── */
+
+.eyeButton {
+  position: absolute;
+  right: 0.875rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-warm-silver);
+  opacity: 0.35;
+  padding: 0.375rem;
+  border-radius: 0.375rem;
+  transition: opacity 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.eyeButton:hover {
+  opacity: 0.8;
+  color: var(--color-prima);
+  background-color: var(--color-prima-muted);
+}
+
+/* ─── Error Message ───────────────────────────────────────────────────────── */
+
+.errorArea {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: #EF4444;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 200ms ease, transform 200ms ease;
+  padding: 0 0.25rem;
+}
+
+.errorAreaVisible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: error-in 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ─── Submit Button ───────────────────────────────────────────────────────── */
+
+.submitButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+  height: 3rem;
+  margin-top: 0.25rem;
+  border: none;
+  border-radius: 0.875rem;
+  cursor: pointer;
+  font-family: var(--font-zzz);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  overflow: hidden;
+
+  /* Prima orange gradient */
+  background: linear-gradient(135deg, #FD8A34 0%, #E8741A 100%);
+  box-shadow:
+    0 4px 20px rgba(253, 138, 52, 0.35),
+    0 8px 40px rgba(253, 138, 52, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Glass shimmer overlay */
+.submitButton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 50%);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.submitButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 32px rgba(253, 138, 52, 0.45),
+    0 16px 48px rgba(253, 138, 52, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  background: linear-gradient(135deg, #FE9244 0%, #FD8A34 100%);
+}
+
+.submitButton:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 12px rgba(253, 138, 52, 0.30);
+}
+
+.submitButton:disabled {
+  cursor: not-allowed;
+}
+
+.submitButtonLoading {
+  background: linear-gradient(135deg, #CC6F28 0%, #B5611A 100%) !important;
+  box-shadow: 0 4px 16px rgba(253, 138, 52, 0.20) !important;
+  transform: none !important;
+}
+
+/* Arrow icon — slides right on hover */
+.arrowIcon {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.submitButton:hover:not(:disabled) .arrowIcon {
+  transform: translateX(3px);
+}
+
+/* Spinner */
+.spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+/* ─── Footer Note ─────────────────────────────────────────────────────────── */
+
+.footerNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-warm-silver);
+  opacity: 0.25;
+  position: relative;
+  z-index: 1;
+}
