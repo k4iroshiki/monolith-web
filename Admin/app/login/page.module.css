@@ -1,0 +1,184 @@
+/* ─── Login Page — Full-screen auth layout ───────────────────────────────── */
+
+@keyframes watermark-drift {
+  0%   { transform: translateX(0) translateY(0); }
+  33%  { transform: translateX(8px) translateY(-4px); }
+  66%  { transform: translateX(-4px) translateY(6px); }
+  100% { transform: translateX(0) translateY(0); }
+}
+
+@keyframes geom-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.08); }
+}
+
+/* ─── Page Shell ─────────────────────────────────────────────────────────── */
+
+.page {
+  min-height: 100dvh;
+  width: 100%;
+  background-color: var(--color-base);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Subtle vignette */
+  background-image:
+    radial-gradient(ellipse 100% 80% at 50% 0%,   rgba(253, 138, 52, 0.03) 0%, transparent 60%),
+    radial-gradient(ellipse 80%  60% at 100% 100%, rgba(92, 107, 192, 0.04) 0%, transparent 55%);
+}
+
+/* ─── Main Content Area ──────────────────────────────────────────────────── */
+
+.main {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding: 2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── "ADMIN" Watermark ───────────────────────────────────────────────────── */
+
+.watermark {
+  position: absolute;
+  left: -0.04em;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-zzz);
+  font-size: clamp(8rem, 22vw, 22rem);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(253, 138, 52, 0.04);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  animation: watermark-drift 18s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+/* ─── Geometric Accent — Top Right ───────────────────────────────────────── */
+
+.geomTopRight {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.geomSquare {
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid rgba(253, 138, 52, 0.06);
+  border-radius: 0.5rem;
+  position: relative;
+}
+
+/* Each square is offset and rotated slightly for depth */
+.geomSquare:nth-child(1) {
+  transform: rotate(8deg);
+  opacity: 0.8;
+}
+.geomSquare:nth-child(2) {
+  transform: rotate(16deg) translateX(0.5rem);
+  opacity: 0.5;
+  width: 3rem;
+  height: 3rem;
+}
+.geomSquare:nth-child(3) {
+  transform: rotate(24deg) translateX(1rem);
+  opacity: 0.25;
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Inner line detail on first square */
+.geomSquare:nth-child(1)::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(253, 138, 52, 0.08);
+  border-radius: 0.25rem;
+}
+
+/* ─── Ambient Glow ────────────────────────────────────────────────────────── */
+
+.ambientGlowBL {
+  position: absolute;
+  bottom: -8rem;
+  left: -8rem;
+  width: 32rem;
+  height: 32rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(92, 107, 192, 0.06) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+  animation: glow-pulse 8s ease-in-out infinite;
+}
+
+.ambientGlowTR {
+  position: absolute;
+  top: -6rem;
+  right: -6rem;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 138, 52, 0.07) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+  animation: glow-pulse 6s ease-in-out infinite 2s;
+}
+
+/* ─── Grid Dot Pattern ────────────────────────────────────────────────────── */
+
+.gridPattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+
+  /* Radial dot grid */
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+
+  /* Vignette mask so dots fade at edges */
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 80%);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .watermark {
+    font-size: clamp(6rem, 35vw, 10rem);
+    left: 50%;
+    top: 1.5rem;
+    transform: translateX(-50%);
+    opacity: 0.6;
+  }
+
+  .geomTopRight {
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .geomSquare {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
