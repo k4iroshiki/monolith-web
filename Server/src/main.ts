@@ -27,7 +27,7 @@ async function bootstrap() {
   const host = configService.get<string>('app.host', 'localhost');
   const apiPrefix = configService.get<string>('app.apiPrefix', 'api');
   const apiVersion = configService.get<string>('app.apiVersion', 'v1');
-  const corsOrigin = configService.get<string>('cors.origin', 'http://localhost:3000');
+  const corsOrigin = configService.get<string[]>('cors.origin', ['http://localhost:3000']);
 
   // ── Logger ────────────────────────────────────────────────────────────────
   app.useLogger(createWinstonLogger(nodeEnv));

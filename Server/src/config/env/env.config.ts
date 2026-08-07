@@ -33,7 +33,9 @@ export const jwtConfig = registerAs('jwt', () => ({
 }));
 
 export const corsConfig = registerAs('cors', () => ({
-  origin: process.env.CORS_ORIGIN || 'http://localhost:3000',
+  origin: (process.env.CORS_ORIGIN || 'http://localhost:3000')
+    .split(',')
+    .map((o) => o.trim()),
 }));
 
 export const smtpConfig = registerAs('smtp', () => ({
