@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import Link from 'next/link';
-import { X, Search, ArrowUpRight, Rss } from 'lucide-react';
+import { X, Search, ArrowUpRight } from 'lucide-react';
 import styles from './Sidebar.module.css';
 
 interface UpcomingArticle {
@@ -20,6 +20,8 @@ interface LatestArticle {
 }
 
 interface SidebarProps {
+  isOpen: boolean;
+  onClose: () => void;
   upcomingArticles?: UpcomingArticle[];
   latestArticles?: LatestArticle[];
 }
@@ -45,13 +47,11 @@ const DEFAULT_LATEST: LatestArticle[] = [
 ];
 
 export function Sidebar({
+  isOpen,
+  onClose,
   upcomingArticles = DEFAULT_UPCOMING,
   latestArticles = DEFAULT_LATEST,
 }: SidebarProps) {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const onClose = () => setIsOpen(false);
-
   useEffect(() => {
     if (!isOpen) return;
     const original = document.body.style.overflow;
@@ -68,35 +68,10 @@ export function Sidebar({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   return (
     <>
-      {/* Desktop trigger — spine tab, tampil ≥1024px */}
-      <button
-        type="button"
-        className={styles.tab}
-        onClick={() => setIsOpen(true)}
-        aria-label="Show upcoming and latest articles"
-        aria-haspopup="dialog"
-        aria-expanded={isOpen}
-      >
-        <span className={styles.tabTick} />
-      </button>
-
-      {/* Mobile trigger — floating button, tampil <1024px */}
-      <button
-        type="button"
-        className={`${styles.mobileTrigger} ${isOpen ? styles.mobileTriggerHidden : ''}`}
-        onClick={() => setIsOpen(true)}
-        aria-label="Show upcoming and latest articles"
-        aria-haspopup="dialog"
-        aria-expanded={isOpen}
-      >
-        <Rss size={20} />
-        <span className={styles.mobileTriggerDot} aria-hidden="true" />
-      </button>
-
       <div
         className={`${styles.overlay} ${isOpen ? styles.overlayOpen : ''}`}
         onClick={onClose}

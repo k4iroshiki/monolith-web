@@ -2,17 +2,22 @@
 
 import { useState } from 'react';
 import { Sidebar } from '../Sidebar';
+import { TopMobile } from '../tab-mobile/TabMobile';
 import styles from './Tab.module.css';
 
 export function JournalTab() {
   const [isOpen, setIsOpen] = useState(false);
 
+  const onOpen = () => setIsOpen(true);
+  const onClose = () => setIsOpen(false);
+
   return (
     <>
+      {/* Desktop trigger */}
       <button
         type="button"
         className={styles.tab}
-        onClick={() => setIsOpen(true)}
+        onClick={onOpen}
         aria-label="Show upcoming and latest articles"
         aria-haspopup="dialog"
         aria-expanded={isOpen}
@@ -21,7 +26,11 @@ export function JournalTab() {
         <span className={styles.tabTick} />
       </button>
 
-      <Sidebar isOpen={isOpen} onClose={() => setIsOpen(false)} />
+      {/* Mobile trigger — komponen terpisah, sama state */}
+      <TopMobile isOpen={isOpen} onOpen={onOpen} />
+
+      {/* Panel — controlled dari sini */}
+      <Sidebar isOpen={isOpen} onClose={onClose} />
     </>
   );
 }
