@@ -1,0 +1,71 @@
+@keyframes tab-in {
+  from { opacity: 0; transform: translate(-12px, -50%); }
+  to   { opacity: 1; transform: translate(0, -50%); }
+}
+
+.tab {
+  position: fixed;         /* kunci utamanya di sini — bukan absolute lagi */
+  left: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;              /* di bawah Navbar (50) & Sidebar overlay/panel (90/100) */
+  appearance: none;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 0.625rem;
+  border: 1px solid var(--color-muted-hover);
+  border-left: none;
+  border-radius: 0 0.75rem 0.75rem 0;
+  background-color: var(--color-surface);
+  cursor: pointer;
+
+  opacity: 0;
+  animation: tab-in 500ms cubic-bezier(0.76, 0, 0.24, 1) 200ms forwards;
+  transition: box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.tab:hover {
+  border-color: var(--color-prima-border);
+  box-shadow: 0 0 20px var(--color-prima-glow);
+}
+
+.tab:hover .tabText {
+  opacity: 0.8;
+  color: var(--color-prima);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--color-prima);
+  outline-offset: 3px;
+}
+
+.tabText {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  color: var(--color-warm-silver);
+  opacity: 0.45;
+  white-space: nowrap;
+  transition: opacity 200ms ease, color 200ms ease;
+}
+
+.tabTick {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-prima);
+  box-shadow: 0 0 10px var(--color-prima-glow);
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .tab { display: none; } /* sama seperti sebelumnya, disembunyikan di layar sempit */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab { animation: none; opacity: 1; }
+}
