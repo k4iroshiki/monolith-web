@@ -55,7 +55,7 @@ export function DashboardGrid() {
             <div className={styles.iconBox}>
               <span className={styles.pulseDot}></span>
             </div>
-            <span className={`${styles.cardBadge} bg-white/20 text-white border-white/20 font-mono font-bold backdrop-blur-md`}>SYSTEM STATUS</span>
+              <span className={`${styles.cardBadge} ${styles.cardBadgeOnHighlight} font-mono font-bold backdrop-blur-md`}>SYSTEM STATUS</span>
           </div>
           <div>
             <h3 className={`${styles.highlightTitle} font-zzz`}>All Systems Go</h3>
@@ -98,7 +98,7 @@ export function DashboardGrid() {
           </div>
           <div className={styles.progressList}>
             <div className={styles.progressItem}>
-              <div className={`${styles.progressIcon} text-development`} style={{ backgroundColor: 'rgba(92, 107, 192, 0.1)', border: '1px solid rgba(92, 107, 192, 0.2)' }}>
+              <div className={`${styles.progressIcon} text-prima`} style={{ backgroundColor: 'rgba(92, 107, 192, 0.1)', border: '1px solid rgba(92, 107, 192, 0.2)' }}>
                 <CheckCircle size={20} />
               </div>
               <div className={styles.progressContent}>
@@ -107,14 +107,14 @@ export function DashboardGrid() {
                   <span className={`${styles.progressPercent} font-mono`}>85%</span>
                 </div>
                 <div className={styles.progressTrack}>
-                  <div className={styles.progressFill} style={{ width: '85%', backgroundColor: 'var(--color-development)' }}>
+                  <div className={styles.progressFill} style={{ width: '85%', backgroundColor: 'var(--color-prima)' }}>
                     <div className={styles.progressFillInner}></div>
                   </div>
                 </div>
               </div>
             </div>
             <div className={styles.progressItem}>
-              <div className={`${styles.progressIcon} text-design`} style={{ backgroundColor: 'rgba(134, 118, 217, 0.1)', border: '1px solid rgba(134, 118, 217, 0.2)' }}>
+              <div className={`${styles.progressIcon} text-prima`} style={{ backgroundColor: 'rgba(134, 118, 217, 0.1)', border: '1px solid rgba(134, 118, 217, 0.2)' }}>
                 <FileText size={20} />
               </div>
               <div className={styles.progressContent}>
@@ -123,7 +123,7 @@ export function DashboardGrid() {
                   <span className={`${styles.progressPercent} font-mono`}>40%</span>
                 </div>
                 <div className={styles.progressTrack}>
-                  <div className={styles.progressFill} style={{ width: '40%', backgroundColor: 'var(--color-design)' }}>
+                  <div className={styles.progressFill} style={{ width: '40%', backgroundColor: 'var(--color-prima)' }}>
                     <div className={styles.progressFillInner}></div>
                   </div>
                 </div>

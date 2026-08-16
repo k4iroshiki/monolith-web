@@ -197,6 +197,12 @@
   letter-spacing: 0.02em;
 }
 
+.cardBadgeOnHighlight {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
 /* ─── Card Content (centered stat) ──────────────────────────────────────── */
 
 .cardContentCenter {
@@ -333,13 +339,13 @@
 .bar {
   flex: 1;
   border-radius: 4px 4px 0 0;
-  background-color: rgba(253, 138, 52, 0.15);
+  background-color: rgba(253, 138, 52, 0.45);
   transition: all 200ms ease;
   cursor: pointer;
 }
 
 .bar:hover {
-  background-color: rgba(253, 138, 52, 0.6);
+  background-color: rgba(253, 138, 52, 0.75);
   filter: brightness(1.1);
 }
 

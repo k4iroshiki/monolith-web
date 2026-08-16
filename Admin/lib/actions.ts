@@ -25,7 +25,7 @@ export async function loginAction(
     return { error: result.message };
   }
 
-  redirect("/");
+  redirect("/dashboard");
 }
 
 export async function logoutAction(): Promise<void> {
