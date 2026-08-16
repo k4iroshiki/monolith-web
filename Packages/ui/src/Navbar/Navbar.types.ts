@@ -34,10 +34,15 @@ export interface LanguageOption {
   label: string;
 }
 
-export interface NavbarProps {
+export interface NavbarMobileMenuProps {
+  isOpen: boolean;
+  onClose: () => void;
   navItems: NavItem[];
   socialItems?: SocialItem[];
   languageOptions?: LanguageOption[];
-  defaultLanguage?: string;
+  selectedLanguage: string;
+  onSelectLanguage: (code: string) => void;
   showThemeToggle?: boolean;
+  isDarkTheme: boolean;
+  onToggleTheme: () => void;
 }

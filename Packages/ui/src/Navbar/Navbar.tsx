@@ -7,6 +7,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import styles from "./Navbar.module.css";
 import { NavDropdownItem } from "./NavDropDownItems";
 import type { NavbarProps } from "./Navbar.types";
+import { Menu } from "lucide-react";
+import { NavbarMobileMenu } from "./NavbarMobile";
 
 export function Navbar({
   navItems,
@@ -14,7 +16,9 @@ export function Navbar({
   languageOptions,
   defaultLanguage,
   showThemeToggle = false,
+  logoSlot,
 }: NavbarProps) {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState(
     defaultLanguage ?? languageOptions?.[0]?.code ?? ""
@@ -64,7 +68,8 @@ export function Navbar({
   return (
     <header className={styles.header}>
       <div className={styles.container}>
-        <div className={styles.leftSpacer} />
+        <div className={styles.mobileLogo}>{logoSlot}</div>
+        <div className={styles.leftSpacer}>{logoSlot}</div>
 
         <nav aria-label="Main navigation" className={styles.navGroup}>
           {navItems.map((item) =>
@@ -213,7 +218,31 @@ export function Navbar({
             </button>
           )}
         </div>
+        <button
+          type="button"
+          aria-label="Open menu"
+          aria-expanded={isMobileMenuOpen}
+          className={styles.hamburgerButton}
+          onClick={() => setIsMobileMenuOpen(true)}
+        >
+          <Menu size={22} />
+        </button>
       </div>
+      <NavbarMobileMenu
+  isOpen={isMobileMenuOpen}
+  onClose={() => setIsMobileMenuOpen(false)}
+  navItems={navItems}
+  socialItems={socialItems}
+  languageOptions={languageOptions}
+  selectedLanguage={selectedLanguage}
+  onSelectLanguage={(code) => {
+    setSelectedLanguage(code);
+    setIsMobileMenuOpen(false);
+  }}
+  showThemeToggle={showThemeToggle}
+  isDarkTheme={isDarkTheme}
+  onToggleTheme={() => setIsDarkTheme((prev) => !prev)}
+/>
     </header>
   );
 }

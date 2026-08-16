@@ -415,6 +415,40 @@
   white-space: nowrap;
 }
 
+.hamburgerButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: none;
+  background-color: #27272A;
+  color: #ffffff;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+@media (min-width: 1024px) {
+  .hamburgerButton { display: none; }
+}
+
+@media (max-width: 1023px) {
+  .navGroup,
+  .actionsGroup {
+    display: none;
+  }
+}
+
+.mobileLogo {
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .mobileLogo { display: none; }
+}
+
 /* ── Theme Toggle Icon Animation ───────────────────────────────────────────── */
 .themeButton {
   position: relative;
