@@ -33,13 +33,13 @@ const fontBody = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "KAIROSHI — Blog",
-    template: "%s | KAIROSHI Blog",
+    default: "RellVerse",
+    template: "%s | RellVerse",
   },
   description:
-    "Tulisan, laporan, dan pemikiran dari Kairoshi — developer & designer.",
-  authors: [{ name: "Kairoshi" }],
-  creator: "Kairoshi",
+    "Tulisan, laporan, dan pemikiran dari Rellvasha — developer & designer.",
+  authors: [{ name: "Rellvasha" }],
+  creator: "Rellvasha",
   robots: {
     index: true,
     follow: true,

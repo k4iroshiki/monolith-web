@@ -449,6 +449,26 @@
   .mobileLogo { display: none; }
 }
 
+.mobileLogo {
+  display: flex;
+  align-items: center;
+  opacity: 1;
+  transition: opacity 200ms ease;
+}
+
+.mobileLogoHidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .mobileLogo { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobileLogo { transition: none; }
+}
+
 /* ── Theme Toggle Icon Animation ───────────────────────────────────────────── */
 .themeButton {
   position: relative;

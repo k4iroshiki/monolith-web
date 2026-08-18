@@ -20,6 +20,7 @@ export function Navbar({
 }: NavbarProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState(
     defaultLanguage ?? languageOptions?.[0]?.code ?? ""
   );
@@ -59,6 +60,18 @@ export function Navbar({
   const [isDarkTheme, setIsDarkTheme] = useState(true);
 
   useEffect(() => {
+    const SCROLL_THRESHOLD = 12; // px sebelum background muncul
+
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > SCROLL_THRESHOLD);
+    };
+
+    handleScroll(); // cek posisi awal (misal reload di tengah scroll)
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
     return () => {
       if (langCloseTimeoutRef.current) clearTimeout(langCloseTimeoutRef.current);
       if (socialCloseTimeoutRef.current) clearTimeout(socialCloseTimeoutRef.current);
@@ -68,7 +81,9 @@ export function Navbar({
   return (
     <header className={styles.header}>
       <div className={styles.container}>
-        <div className={styles.mobileLogo}>{logoSlot}</div>
+        <div className={`${styles.mobileLogo} ${isScrolled ? styles.mobileLogoHidden : ""}`}>
+  {logoSlot}
+</div>
         <div className={styles.leftSpacer}>{logoSlot}</div>
 
         <nav aria-label="Main navigation" className={styles.navGroup}>
