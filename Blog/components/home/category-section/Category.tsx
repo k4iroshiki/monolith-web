@@ -104,14 +104,24 @@ export default function CategorySection({
     [articles, activeTab, maxPerCategory]
   );
 
+  const categoryCounts = useMemo(() => {
+  return articles.reduce<Record<ArticleCategory, number>>(
+    (acc, article) => {
+      acc[article.category] = (acc[article.category] ?? 0) + 1;
+      return acc;
+    },
+    { development: 0, creativity: 0 }
+  );
+}, [articles]);
+
   return (
     <section className={styles.section} aria-labelledby="featured-articles-heading">
       <div className={styles.topRule} aria-hidden="true" />
       <div className={styles.header}>
         <div>
-          <p className={`${styles.eyebrow} font-mono`}>SELECTED WRITING</p>
+          <p className={`${styles.eyebrow} font-mono`}>BY TOPIC</p>
           <h2 id="featured-articles-heading" className={`${styles.title} font-zzz`}>
-            Featured Articles
+            Explore the Journal
           </h2>
         </div>
 
@@ -122,30 +132,31 @@ export default function CategorySection({
       </div>
 
       <div className={styles.tabs} role="tablist" aria-label="Filter featured articles by category">
-        {TABS.map((tab) => {
-          const meta = CATEGORY_META[tab];
-          const isActive = tab === activeTab;
-          return (
-            <button
-              key={tab}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              className={`${styles.tab} font-mono ${isActive ? styles.tabActive : ''}`}
-              onClick={() => setActiveTab(tab)}
-              style={{ '--tab-accent': meta.accent } as CSSProperties}
-            >
-              {meta.label}
-              {isActive && (
-                <motion.span
-                  layoutId="category-tab-indicator"
-                  className={styles.tabIndicator}
-                  transition={ENTRANCE}
-                />
-              )}
-            </button>
-          );
-        })}
+{TABS.map((tab) => {
+  const meta = CATEGORY_META[tab];
+  const isActive = tab === activeTab;
+  return (
+    <button
+      key={tab}
+      type="button"
+      role="tab"
+      aria-selected={isActive}
+      className={`${styles.tab} font-mono ${isActive ? styles.tabActive : ''}`}
+      onClick={() => setActiveTab(tab)}
+      style={{ '--tab-accent': meta.accent } as CSSProperties}
+    >
+      {meta.label}
+      <span className={styles.tabCount}>{categoryCounts[tab]}</span>
+      {isActive && (
+        <motion.span
+          layoutId="category-tab-indicator"
+          className={styles.tabIndicator}
+          transition={ENTRANCE}
+        />
+      )}
+    </button>
+  );
+})}
       </div>
 
       <div className={styles.body}>
@@ -216,7 +227,6 @@ function ArticleCard({ article, index }: { article: FeaturedArticle; index: numb
         <div className={styles.cardFooter}>
           <span className={`${styles.cardMeta} font-mono`}>
             {formatDate(article.publishedAt)}
-            {article.readTimeMinutes ? ` · ${article.readTimeMinutes} MIN READ` : ''}
           </span>
           <ArrowRight size={16} className={styles.cardAction} aria-hidden="true" />
         </div>

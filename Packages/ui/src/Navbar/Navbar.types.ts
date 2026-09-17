@@ -1,3 +1,4 @@
+import type React from "react";
 import type { LucideIcon } from "lucide-react";
 
 export interface DropdownMenuItem {
@@ -45,4 +46,13 @@ export interface NavbarMobileMenuProps {
   showThemeToggle?: boolean;
   isDarkTheme: boolean;
   onToggleTheme: () => void;
+}
+
+export interface NavbarProps {
+  navItems: NavItem[];
+  socialItems?: SocialItem[];
+  languageOptions?: LanguageOption[];
+  defaultLanguage?: string;
+  showThemeToggle?: boolean;
+  logoSlot?: React.ReactNode;
 }

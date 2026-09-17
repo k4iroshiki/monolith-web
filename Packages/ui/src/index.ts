@@ -6,6 +6,15 @@ export type { InputProps, TextareaProps } from "./Input/Input";
 export { Skeleton, CardSkeleton, ListSkeleton } from "./Skeleton/Skeleton";
 export { Badge, badgeVariants } from "./Badge/Badge";
 export type { BadgeProps } from "./Badge/Badge";
+export { Footer } from "./Footer/Footer";
+export type {
+  FooterProps,
+  FooterLinkItem,
+  FooterLinkGroup,
+  FooterSocialItem,
+  FooterStatus,
+  FooterStatusVariant,
+} from "./Footer/Footer.types";
 export type {
   NavItem,
   NavLinkItem,
