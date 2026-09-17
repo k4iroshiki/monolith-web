@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { BlogNavbar } from "@/components/layout/Navbar";
+import { BlogFooter } from "@/components/layout/Footer";
 import "../styles/globals.css";
 
 // ── Local Font Loaders ────────────────────────────────────────────────────────
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <BlogNavbar />
         <main>{children}</main>
+        <BlogFooter />
       </body>
     </html>
   );
