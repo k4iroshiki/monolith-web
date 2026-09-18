@@ -1,0 +1,41 @@
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.pages {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.button, .pageItem {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 4px;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--color-warm-silver);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button:not(:disabled):hover, .pageItem:hover {
+  background-color: var(--color-surface);
+  color: #fff;
+}
+
+.pageItem.active {
+  background-color: var(--color-slate-indigo);
+  color: #fff;
+}

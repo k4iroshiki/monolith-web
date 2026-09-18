@@ -1,0 +1,43 @@
+.toc {
+  position: sticky;
+  top: 100px;
+  width: 100%;
+}
+
+.title {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-warm-silver);
+  margin-bottom: 1rem;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.listItem {
+  margin: 0;
+}
+
+.link {
+  font-size: 0.875rem;
+  color: var(--color-warm-silver);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  display: block;
+}
+
+.link:hover {
+  color: #fff;
+}
+
+.link.active {
+  color: var(--color-slate-indigo);
+  font-weight: 500;
+}

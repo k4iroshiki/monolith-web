@@ -270,8 +270,8 @@ export function ListingHeader({ category, totalCount }: ListingHeaderProps) {
                   style={{ animationDelay: `${i * 80}ms` }}
                 >
                   {line}
-                  {/* Accent dot on last word, only for filtered view */}
-                  {cfg && i === titleLines.length - 1 && (
+                  {/* Accent dot on last word */}
+                  {i === titleLines.length - 1 && (
                     <span className={`${styles.titleDot} ${accentClass}`} aria-hidden="true">
                       .
                     </span>

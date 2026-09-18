@@ -1,0 +1,63 @@
+.header {
+  padding: 4rem 0 2rem;
+  border-bottom: 1px solid var(--color-surface);
+  margin-bottom: 3rem;
+}
+
+.badgeRow {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-family: var(--font-mono, monospace);
+}
+
+.categoryBadge {
+  background-color: var(--color-surface);
+  color: #fff;
+}
+
+.statusBadge {
+  background-color: rgba(92, 107, 192, 0.1);
+  color: var(--color-slate-indigo);
+  border: 1px solid var(--color-slate-indigo);
+}
+
+.title {
+  font-size: 3rem;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 4rem;
+  }
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--color-warm-silver);
+  font-size: 0.875rem;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.metaDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+}
