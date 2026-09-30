@@ -7,6 +7,9 @@ export { Skeleton, CardSkeleton, ListSkeleton } from "./Skeleton/Skeleton";
 export { Badge, badgeVariants } from "./Badge/Badge";
 export type { BadgeProps } from "./Badge/Badge";
 export { Footer } from "./Footer/Footer";
+export { Button, buttonVariants } from "./Button/Button";
+export type { ButtonProps } from "./Button/Button";
+
 export type {
   FooterProps,
   FooterLinkItem,

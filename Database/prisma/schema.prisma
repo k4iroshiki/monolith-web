@@ -126,14 +126,45 @@ enum ReportStatus {
 
 // ── Post (Blog Article) ───────────────────────────────────────────────────────
 model Post {
-  id          String   @id @default(uuid())
+  id          String       @id @default(cuid())
   title       String
-  slug        String   @unique
-  content     String   @db.Text
-  coverImage  String?  @map("cover_image")
-  published   Boolean  @default(false)
-  createdAt   DateTime @default(now()) @map("created_at")
-  updatedAt   DateTime @updatedAt @map("updated_at")
+  slug        String       @unique
+  excerpt     String
+  content     String       @db.Text
+  coverImage  String?      @map("cover_image")
+  category    PostCategory
+  status      PostStatus   @default(DRAFT)
+  featured    Boolean      @default(false)
+  references  Json[]       @default([])
+  relatedWork Json[]       @default([]) @map("related_work")
+  tags        Tag[]        @relation("PostTags")
+  publishedAt DateTime?    @map("published_at")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
 
   @@map("posts")
+}
+
+enum PostCategory {
+  DEVELOPMENT
+  CREATIVITY
+}
+
+enum PostStatus {
+  DRAFT
+  ACTIVE
+  ONGOING
+  RESOLVED
+  ARCHIVED
+  CRITICAL
+}
+
+// ── Tag ───────────────────────────────────────────────────────────────────────
+model Tag {
+  id    String @id @default(cuid())
+  slug  String @unique
+  label String
+  posts Post[] @relation("PostTags")
+
+  @@map("tags")
 }

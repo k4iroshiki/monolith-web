@@ -33,6 +33,8 @@ import { ProjectsModule } from './modules/projects/projects.module';
 import { ContactModule } from './modules/contact/contact.module';
 import { ReportModule } from './modules/reports/report.module';
 import { HealthModule } from './modules/health/health.module';
+import { PostsModule } from './modules/posts/posts.module';
+import { TagsModule } from './modules/tags/tags.module';
 
 @Module({
   imports: [
@@ -82,6 +84,8 @@ import { HealthModule } from './modules/health/health.module';
     ContactModule,
     ReportModule,
     HealthModule,
+    PostsModule,
+    TagsModule,
   ],
   providers: [
     PrismaService,
