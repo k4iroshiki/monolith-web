@@ -1,7 +1,17 @@
 import { ArrowDownToLine, Calendar, Filter, Plus, FileText, CheckCircle, Activity, LayoutGrid } from 'lucide-react';
+import type { DashboardStats } from '../../lib/api/stats';
 import styles from './DashboardGrid.module.css';
 
-export function DashboardGrid() {
+interface DashboardGridProps {
+  stats: DashboardStats | null;
+}
+
+export function DashboardGrid({ stats }: DashboardGridProps) {
+  const draftCount = stats?.posts.byStatus?.draft ?? 0;
+  const totalPosts = stats?.posts.total ?? 0;
+  const totalProjects = stats?.projects.total ?? 0;
+  const unreadContacts = stats?.contacts.unread ?? 0;
+  const pendingReports = stats?.reports.pending ?? 0;
   return (
     <div className={styles.container}>
       {/* Header Area */}
@@ -41,7 +51,7 @@ export function DashboardGrid() {
           </div>
           <div className={styles.cardContentCenter}>
             <Activity size={52} strokeWidth={1.5} style={{ color: 'var(--color-prima)', opacity: 0.4, marginBottom: '1rem' }} />
-            <div className={`${styles.statValue} font-zzz`}>12</div>
+            <div className={`${styles.statValue} font-zzz`}>{draftCount}</div>
             <p className={`${styles.statLabel} font-mono`}>Pending Review</p>
           </div>
         </div>
@@ -60,7 +70,7 @@ export function DashboardGrid() {
           <div>
             <h3 className={`${styles.highlightTitle} font-zzz`}>All Systems Go</h3>
             <p className="text-sm font-medium text-white/90 leading-relaxed font-body">
-              API, Client, and Blog workspaces are synced. No pending alerts.
+              {totalPosts} articles · {totalProjects} projects · {unreadContacts} unread messages · {pendingReports} pending reports.
             </p>
           </div>
         </div>

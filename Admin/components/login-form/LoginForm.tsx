@@ -10,12 +10,12 @@ const initialState: LoginState = {};
 export function LoginForm() {
   const [state, formAction, isPending] = useActionState(loginAction, initialState);
   const [showPassword, setShowPassword] = useState(false);
-  const [focusedField, setFocusedField] = useState<"username" | "password" | null>(null);
-  const usernameRef = useRef<HTMLInputElement>(null);
+  const [focusedField, setFocusedField] = useState<"email" | "password" | null>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
 
-  // Auto-focus username on mount
+  // Auto-focus email on mount
   useEffect(() => {
-    usernameRef.current?.focus();
+    emailRef.current?.focus();
   }, []);
 
   // Shake card on error
@@ -48,24 +48,24 @@ export function LoginForm() {
       {/* Form */}
       <form action={formAction} className={styles.form} noValidate>
 
-        {/* Username field */}
+        {/* Email field */}
         <div className={styles.fieldGroup}>
-          <label htmlFor="username" className={styles.label}>Username</label>
-          <div className={`${styles.inputWrapper} ${focusedField === "username" ? styles.inputWrapperFocused : ""} ${state.error ? styles.inputWrapperError : ""}`}>
+          <label htmlFor="email" className={styles.label}>Email</label>
+          <div className={`${styles.inputWrapper} ${focusedField === "email" ? styles.inputWrapperFocused : ""} ${state.error ? styles.inputWrapperError : ""}`}>
             <User size={16} className={styles.inputIcon} />
             <input
-              ref={usernameRef}
-              id="username"
-              name="username"
-              type="text"
-              autoComplete="username"
+              ref={emailRef}
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
               autoCapitalize="off"
               spellCheck={false}
               disabled={isPending}
-              onFocus={() => setFocusedField("username")}
+              onFocus={() => setFocusedField("email")}
               onBlur={() => setFocusedField(null)}
               className={styles.input}
-              placeholder="admin username"
+              placeholder="admin@kairoshi.dev"
             />
           </div>
         </div>
