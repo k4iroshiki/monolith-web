@@ -1,71 +1,122 @@
-import { ArticleCard } from '@/components/article/shared/article-card/ArticleCard';
 import { ListingHeader, ListingCategory } from '@/components/article/listing/header/Header';
 import { ArticleHighlight } from '@/components/article/listing/article-highlight/ArticleHighlight';
 import { ArticleList } from '@/components/article/listing/article-list/ArticleList';
+import { EmptyStateWrapper } from '@/components/article/listing/empty-state/EmptyStateWrapper';
+import { getPosts, getTags } from '@/lib/api/posts';
+import type { PostCategory } from '@/types/post';
 import styles from './page.module.css';
 
-// mock sementara — nanti diganti fetch dari CMS/DB
-const MOCK_ARTICLES = [
-  {
-    slug: 'debugging-webgl-grid-distortion',
-    title: 'Debugging the GridDistortion Component',
-    excerpt: 'A WebGL shader that looked fine in isolation started tanking frame rate once mounted inside the About section...',
-    category: 'development' as const,
-    status: 'resolved' as const,
-    date: '18 Sep 2026',
-    readTime: '6 min read',
-    tags: ['webgl', 'performance'],
-  },
-  {
-    slug: 'designing-the-new-portfolio',
-    title: 'Designing the New Portfolio',
-    excerpt: 'How I approached the redesign of my portfolio with a focus on dark mode and subtle animations.',
-    category: 'creativity' as const,
-    status: 'active' as const,
-    date: '10 Sep 2026',
-    readTime: '4 min read',
-    tags: ['design', 'ui'],
-  }
-];
-
 interface ArticlesPageProps {
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{
+    category?: string;
+    tags?: string;
+    search?: string;
+    page?: string;
+  }>;
+}
+
+// Map category dari URL param (lowercase) ke enum Server (uppercase)
+function toPostCategory(value?: string): PostCategory | undefined {
+  if (!value) return undefined;
+  const upper = value.toUpperCase();
+  if (upper === 'DEVELOPMENT' || upper === 'CREATIVITY') return upper;
+  return undefined;
 }
 
 export default async function ArticlesPage({ searchParams }: ArticlesPageProps) {
-  const { category } = await searchParams;
+  const params = await searchParams;
 
-  const filteredArticles = category
-    ? MOCK_ARTICLES.filter((a) => a.category === category)
-    : MOCK_ARTICLES;
+  const category = toPostCategory(params.category);
+  const tagSlugs = params.tags ? params.tags.split(',') : undefined;
+  const search = params.search;
+  const page = params.page ? Number(params.page) : 1;
 
-  const [highlight, ...rest] = filteredArticles;
+  const [postsRes, tagsRes] = await Promise.all([
+    getPosts({
+      category,
+      tags: tagSlugs,
+      search,
+      page,
+      limit: 12,
+    }),
+    getTags(),
+  ]);
+
+  const articles = postsRes.data ?? [];
+  const tags = tagsRes.data ?? [];
+  const totalCount = postsRes.meta?.total ?? 0;
+
+  // Article pertama jadi highlight, sisanya masuk list
+  const [highlight, ...rest] = articles;
+
+  // Map category ke format lowercase yang dipakai komponen UI
+  const uiCategory = params.category?.toLowerCase() as ListingCategory | undefined;
 
   return (
-    <main className={styles.page}>
-      <ListingHeader 
-        category={category as ListingCategory} 
-        totalCount={filteredArticles.length} 
+    <div className={styles.page}>
+      <ListingHeader
+        category={uiCategory}
+        totalCount={totalCount}
       />
 
       <div className={styles.layout}>
         <div className={styles.main}>
-          {highlight && (
-            <ArticleHighlight {...highlight} />
+          {articles.length === 0 ? (
+            <EmptyStateWrapper />
+          ) : (
+            <>
+              {highlight && (
+                <ArticleHighlight
+                  slug={highlight.slug}
+                  title={highlight.title}
+                  excerpt={highlight.excerpt}
+                  category={highlight.category.toLowerCase() as 'development' | 'creativity'}
+                  status={highlight.status.toLowerCase() as any}
+                  date={highlight.publishedAt
+                    ? new Date(highlight.publishedAt).toLocaleDateString('en-GB', {
+                        day: '2-digit', month: 'short', year: 'numeric',
+                      })
+                    : new Date(highlight.createdAt).toLocaleDateString('en-GB', {
+                        day: '2-digit', month: 'short', year: 'numeric',
+                      })}
+                  readTime={highlight.readTime}
+                  tags={highlight.tags.map((t) => t.slug)}
+                  imageUrl={highlight.coverImage ?? undefined}
+                />
+              )}
+
+              <ArticleList
+                articles={rest.map((a) => ({
+                  slug: a.slug,
+                  title: a.title,
+                  excerpt: a.excerpt,
+                  category: a.category.toLowerCase() as 'development' | 'creativity',
+                  status: a.status.toLowerCase() as any,
+                  date: a.publishedAt
+                    ? new Date(a.publishedAt).toLocaleDateString('en-GB', {
+                        day: '2-digit', month: 'short', year: 'numeric',
+                      })
+                    : new Date(a.createdAt).toLocaleDateString('en-GB', {
+                        day: '2-digit', month: 'short', year: 'numeric',
+                      }),
+                  readTime: a.readTime,
+                  tags: a.tags.map((t) => t.slug),
+                  featured: a.featured,
+                }))}
+              />
+            </>
           )}
-
-          <ArticleList articles={rest} />
-
-          {/* pagination — placeholder */}
         </div>
 
-        {/* article-filter sidebar — placeholder */}
+        {/* Filter sidebar — tags tersedia untuk komponen filter */}
         <aside className={styles.sidebar}>
           <div className={styles.sidebarPlaceholder}>
-            Filters (Search, Category) integration needs a Client Component wrap to push router params.
+            {/* TagFilter & CategoryFilter akan dihubungkan di sini
+                menggunakan tag data: {tags.length} tags tersedia */}
+            Filters coming soon — {tags.length} tags available
           </div>
         </aside>
       </div>
-    </main>
+    </div>
   );
 }

@@ -1,53 +1,68 @@
 import { notFound } from 'next/navigation';
+import { getPostBySlug, getAllPostSlugs } from '@/lib/api/posts';
+import { ArticleHeader } from '@/components/article/detail/detail-header/ArticleHeader';
+import { Content } from '@/components/article/detail/content/Content';
+import { TableContent } from '@/components/article/detail/table-content/TableContent';
+import { ArticleResource } from '@/components/article/detail/article-resource/ArticleResource';
+import { Newslatter } from '@/components/article/newslatter/Newslatter';
 import styles from '../page.module.css';
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
 }
 
-// mock sementara karena endpoint NestJS untuk Post belum dibuat
-const MOCK_ARTICLES_DB = [
-  {
-    slug: 'debugging-webgl-grid-distortion',
-    title: 'Debugging the GridDistortion Component',
-    content: 'Ini adalah isi konten artikel tentang WebGL Grid Distortion. Nanti akan diganti dengan fetch dari API NestJS.',
-  }
-];
-
-async function getArticle(slug: string) {
-  const article = MOCK_ARTICLES_DB.find((a) => a.slug === slug);
-  if (!article) return null;
-  return article;
+// Untuk static generation di build time
+export async function generateStaticParams() {
+  const slugs = await getAllPostSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export default async function ArticleDetailPage({ params }: ArticlePageProps) {
   const { slug } = await params;
-  const article = await getArticle(slug);
 
-  if (!article) notFound();
+  let post;
+  try {
+    const res = await getPostBySlug(slug);
+    post = res.data;
+  } catch {
+    notFound();
+  }
+
+  const formattedDate = post.publishedAt
+    ? new Date(post.publishedAt).toLocaleDateString('en-GB', {
+        day: '2-digit', month: 'short', year: 'numeric',
+      })
+    : new Date(post.createdAt).toLocaleDateString('en-GB', {
+        day: '2-digit', month: 'short', year: 'numeric',
+      });
 
   return (
-    <main className={styles.page}>
-      {/* article-header — placeholder */}
-      <div className={styles.headerPlaceholder}>
-        <h1 className="font-zzz">{article.title}</h1>
-      </div>
+    <div className={styles.page}>
+      <ArticleHeader
+        title={post.title}
+        category={post.category.charAt(0) + post.category.slice(1).toLowerCase()}
+        status={post.status.charAt(0) + post.status.slice(1).toLowerCase()}
+        date={formattedDate}
+        readTime={post.readTime}
+      />
 
-      <div className={styles.layout}>
-        {/* table-of-contents — placeholder, nanti sticky kiri */}
-        <aside className={styles.tocPlaceholder}>TOC</aside>
+      <Content
+        sidebar={
+          <TableContent items={[]} />
+        }
+      >
+        {/* Konten markdown dirender di sini — akan dihubungkan ke react-markdown */}
+        <div className="prose">
+          {post.content}
+        </div>
+      </Content>
 
-        {/* content — placeholder, render dari article.content */}
-        <article className={styles.content}>
-          {article.content}
-        </article>
+      <ArticleResource
+        references={post.references}
+        relatedWork={post.relatedWork}
+      />
 
-        {/* comment-rail — placeholder, fixed kanan */}
-        <div className={styles.commentRailPlaceholder}>💬</div>
-      </div>
-
-      {/* article-resources — placeholder */}
-      {/* newsletter — placeholder */}
-    </main>
+      <Newslatter />
+    </div>
   );
 }
