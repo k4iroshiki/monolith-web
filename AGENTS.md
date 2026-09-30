@@ -10,14 +10,15 @@ KairoshiPortfolio adalah monorepo **npm workspaces** (bukan Turborepo/Nx) berisi
 
 | Workspace | Framework | Peran |
 |---|---|---|
-| `Client` | Next.js 15.3.3 | Portofolio publik + dashboard admin (`Client/app/admin`) |
+| `Client` | Next.js 15.3.3 | Portofolio publik |
+| `Admin` | Next.js 15.3.3 | Dashboard admin yang sudah dibuat berbeda web dalam monorepo ini |
 | `Blog` | Next.js 15.3.3 | Web artikel/blog, berdiri sendiri, terpisah dari Client |
 | `Server` | NestJS | API terpusat, dipanggil oleh Client dan Blog |
 | `Database` | Prisma + PostgreSQL | Schema & migration, **bukan workspace npm**, dipakai lewat `Server` |
 
 **Aturan arsitektur yang wajib dipatuhi:**
 - **Blog TIDAK PERNAH connect ke database secara langsung.** Semua data (termasuk artikel) diambil lewat endpoint di `Server`, persis seperti cara `Client` mengambil data sekarang.
-- **Admin masih menyatu di `Client/app/admin`** untuk saat ini (belum dipisah jadi workspace `Admin` sendiri). Ini keputusan sementara — lihat Bab 7 untuk rencana migrasi.
+- **Admin sudah berada di monorepo workspace yang berbeda `Admin`** update terbaru bahwa admin sudah dibuat workspacenya sendiri, bukan jadi satu dengan folder Client yang hanya khusus sebagai web portfolio publik
 - Root `package.json` mengatur workspaces: `["Client", "Server", "Blog"]`. Nama folder **case-sensitive** di Docker/Linux — jangan pernah rename folder tanpa update juga di `workspaces` array dan semua path terkait (`docker-compose.yml`, Dockerfile, dsb).
 
 Detail arsitektur lebih dalam (kalau sudah ditulis): `Docs/architecture/`. **Catatan: folder ini masih kosong per penulisan AGENTS.md ini** — kalau agent butuh detail arsitektur yang belum tercakup di sini, tanyakan ke user, jangan asumsi.
@@ -113,7 +114,6 @@ model Post {
 Jangan berasumsi soal hal-hal ini — konfirmasi ke user dulu kalau pekerjaan menyentuh area ini:
 
 - **Auth/permission** — sistem login untuk dashboard admin belum diketahui/didokumentasikan (JWT manual? NextAuth? Session cookie?). Ini juga memblokir keputusan soal siapa yang boleh comment di artikel Blog.
-- **Migrasi Admin ke workspace terpisah** — saat ini admin masih di `Client/app/admin`. Rencana ke depan: pisah jadi workspace `Admin` sendiri (alasan: bundle size Client publik, kemungkinan pembatasan akses network). Belum dieksekusi.
 - **`Docs/architecture/`** dan **`Docs/database/`** — kosong, belum ditulis. Kalau agent butuh detail arsitektur/schema yang tidak tercakup di AGENTS.md ini, jangan mengarang — tanya user atau baca langsung source code terkait.
 - **i18n untuk Blog** — Client sudah pakai `next-intl` (Bab 9, `DESIGN-SYSTEM.md`). Blog **belum tentu** butuh i18n sejak awal — cek dengan user sebelum menambahkan dependency ini ke `Blog/package.json`.
 
@@ -125,7 +125,7 @@ Jangan berasumsi soal hal-hal ini — konfirmasi ke user dulu kalau pekerjaan me
 - Next.js 15.3.3, App Router **tanpa** folder `src/` (langsung `Client/app/...`).
 - Tailwind v4 + CSS Modules (lihat Bab 2).
 - Dependency kunci: `framer-motion`, `lucide-react`, `lenis` (smooth scroll), `next-themes`, `next-intl`, `@tanstack/react-query`, `zustand`, `react-hook-form` + `zod`.
-- Berisi dashboard admin di `Client/app/admin` (auth: lihat Bab 6).
+- Berisi dashboard admin di `Admin` (auth: lihat Bab 6).
 
 ### `Server/`
 - NestJS, struktur modular standar: `src/common/`, `config/`, `decorators/`, `filters/`, `guards/`, `interceptors/`, `middleware/`, `modules/`, `pipes/`, `utils/`, plus `app.module.ts` dan `main.ts`.
