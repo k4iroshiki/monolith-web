@@ -85,3 +85,21 @@ export async function getAccessToken(): Promise<string | null> {
   const cookieStore = await cookies();
   return cookieStore.get(SESSION_COOKIE)?.value ?? null;
 }
+
+/** Decode JWT payload dan return email + role tanpa verifikasi signature (server-side only) */
+export async function getSessionUser(): Promise<{ email: string; role: string } | null> {
+  const token = await getAccessToken();
+  if (!token) return null;
+
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 3) return null;
+    const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf-8'));
+    return {
+      email: payload.email ?? '',
+      role: payload.role ?? '',
+    };
+  } catch {
+    return null;
+  }
+}

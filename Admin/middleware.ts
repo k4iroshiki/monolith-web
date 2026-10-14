@@ -10,6 +10,7 @@ export function middleware(request: NextRequest) {
     pathname.startsWith("/_next") ||
     pathname.startsWith("/favicon") ||
     pathname.startsWith("/assets") ||
+    pathname.startsWith("/api/") ||   // route handlers internal tidak perlu auth check
     pathname.includes(".")
   ) {
     return NextResponse.next();

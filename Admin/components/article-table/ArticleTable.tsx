@@ -11,10 +11,10 @@ interface ArticleTableProps {
 }
 
 const STATUS_STYLE: Record<string, string> = {
-  ACTIVE: styles.statusPublished,
-  ONGOING: styles.statusPublished,
+  ACTIVE:   styles.statusPublished,
+  ONGOING:  styles.statusPublished,
   RESOLVED: styles.statusPublished,
-  DRAFT: styles.statusDraft,
+  DRAFT:    styles.statusDraft,
   ARCHIVED: styles.statusDraft,
   CRITICAL: styles.statusDraft,
 };
@@ -24,8 +24,7 @@ export function ArticleTable({ articles, meta }: ArticleTableProps) {
 
   function handleSearch(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = e.currentTarget;
-    const search = (form.elements.namedItem('search') as HTMLInputElement).value.trim();
+    const search = (e.currentTarget.elements.namedItem('search') as HTMLInputElement).value.trim();
     const params = new URLSearchParams(window.location.search);
     if (search) params.set('search', search);
     else params.delete('search');
@@ -41,6 +40,7 @@ export function ArticleTable({ articles, meta }: ArticleTableProps) {
 
   return (
     <div className={styles.container}>
+      {/* Header */}
       <div className={styles.headerArea}>
         <div>
           <h1 className={`${styles.title} font-zzz text-white drop-shadow-sm`}>Articles Management</h1>
@@ -57,6 +57,7 @@ export function ArticleTable({ articles, meta }: ArticleTableProps) {
         </button>
       </div>
 
+      {/* Search & filter bar */}
       <form onSubmit={handleSearch} className={styles.actionRow}>
         <div className={styles.searchBox}>
           <Search size={18} className="text-warm-silver/50" />
@@ -65,9 +66,6 @@ export function ArticleTable({ articles, meta }: ArticleTableProps) {
             type="text"
             placeholder="Search articles..."
             className={`${styles.searchInput} text-warm-silver font-body`}
-            defaultValue={typeof window !== 'undefined'
-              ? new URLSearchParams(window.location.search).get('search') ?? ''
-              : ''}
           />
         </div>
         <button type="submit" className={`${styles.filterButton} text-warm-silver font-body`}>
@@ -78,6 +76,7 @@ export function ArticleTable({ articles, meta }: ArticleTableProps) {
         </button>
       </form>
 
+      {/* Table */}
       <div className={styles.tableContainer}>
         {articles.length === 0 ? (
           <div className="py-20 text-center text-warm-silver/40 font-mono text-sm">
@@ -102,7 +101,7 @@ export function ArticleTable({ articles, meta }: ArticleTableProps) {
                     <div className={`${styles.articleSlug} font-mono text-warm-silver/50`}>{article.slug}</div>
                   </td>
                   <td className={styles.td}>
-                    <span className={`${styles.statusBadge} font-mono`} style={{ opacity: 0.7 }}>
+                    <span className="font-mono text-sm text-warm-silver/60">
                       {article.category}
                     </span>
                   </td>
