@@ -14,6 +14,7 @@ export function buildCorsOptions(origin: string | string[]): CorsOptions {
       'Accept',
       'X-Requested-With',
     ],
+    exposedHeaders: ['Content-Range', 'X-Content-Range'],
     credentials: true,
     maxAge: 86400,
   };

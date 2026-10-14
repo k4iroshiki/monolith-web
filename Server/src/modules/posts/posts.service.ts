@@ -53,7 +53,10 @@ export class PostsService {
             : null,
         tags: dto.tagSlugs?.length
           ? {
-              connect: dto.tagSlugs.map((slug) => ({ slug })),
+              connectOrCreate: dto.tagSlugs.map((slug) => ({
+                where: { slug },
+                create: { slug, label: slug },
+              })),
             }
           : undefined,
       },
@@ -202,7 +205,11 @@ export class PostsService {
         ...(isBeingPublished && { publishedAt: new Date() }),
         ...(dto.tagSlugs !== undefined && {
           tags: {
-            set: dto.tagSlugs.map((s) => ({ slug: s })),
+            set: [],
+            connectOrCreate: dto.tagSlugs.map((s) => ({
+              where: { slug: s },
+              create: { slug: s, label: s },
+            })),
           },
         }),
       },

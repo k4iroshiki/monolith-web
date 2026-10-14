@@ -19,10 +19,14 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
+import { PasswordResetService } from './password-reset.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { RefreshTokenDto, TokenResponseDto } from './dto/token.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
+import { ForgotPasswordDto } from './dto/forgot-password.dto';
+import { VerifyResetCodeDto } from './dto/verify-reset.dto';
+import { ResetPasswordDto } from './dto/reset-password.dto';
 import { JwtAuthGuard } from '@/guards';
 import { CurrentUser, Public } from '@/decorators';
 import { ResponseHelper } from '@/common/response';
@@ -30,7 +34,10 @@ import { ResponseHelper } from '@/common/response';
 @ApiTags('Auth')
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) {}
+  constructor(
+    private readonly authService: AuthService,
+    private readonly passwordResetService: PasswordResetService,
+  ) {}
 
   // POST /auth/register
   @Post('register')
@@ -97,5 +104,36 @@ export class AuthController {
   ) {
     const user = await this.authService.updateProfile(userId, dto);
     return ResponseHelper.success(user, 'Profile updated');
+  }
+
+  // POST /auth/password/forgot
+  @Post('password/forgot')
+  @Public()
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({ summary: 'Request a password reset code via email' })
+  @ApiResponse({ status: 204 })
+  async forgotPassword(@Body() dto: ForgotPasswordDto): Promise<void> {
+    await this.passwordResetService.requestCode(dto.email);
+  }
+
+  // POST /auth/password/verify
+  @Post('password/verify')
+  @Public()
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Verify 6-digit code and obtain a short-lived resetToken' })
+  @ApiResponse({ status: 200 })
+  async verifyResetCode(@Body() dto: VerifyResetCodeDto) {
+    const result = await this.passwordResetService.verifyCode(dto.email, dto.code);
+    return ResponseHelper.success(result, 'Code verified');
+  }
+
+  // POST /auth/password/reset
+  @Post('password/reset')
+  @Public()
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({ summary: 'Set a new password using the resetToken' })
+  @ApiResponse({ status: 204 })
+  async resetPassword(@Body() dto: ResetPasswordDto): Promise<void> {
+    await this.passwordResetService.resetPassword(dto.resetToken, dto.password);
   }
 }
