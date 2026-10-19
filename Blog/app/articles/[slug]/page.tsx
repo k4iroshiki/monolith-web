@@ -1,17 +1,18 @@
 import { notFound } from 'next/navigation';
 import { getPostBySlug, getAllPostSlugs } from '@/lib/api/posts';
+import { extractHeadings } from '@/lib/extractHeadings';
 import { ArticleHeader } from '@/components/article/detail/detail-header/ArticleHeader';
 import { Content } from '@/components/article/detail/content/Content';
+import { MarkdownContent } from '@/components/article/detail/content/MarkdownContent';
 import { TableContent } from '@/components/article/detail/table-content/TableContent';
 import { ArticleResource } from '@/components/article/detail/article-resource/ArticleResource';
-import { Newslatter } from '@/components/article/newslatter/Newslatter';
-import styles from '../page.module.css';
+import styles from './page.module.css';
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
 }
 
-// Untuk static generation di build time
+// Static generation di build time
 export async function generateStaticParams() {
   const slugs = await getAllPostSlugs();
   return slugs.map((slug) => ({ slug }));
@@ -28,41 +29,40 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
     notFound();
   }
 
-  const formattedDate = post.publishedAt
-    ? new Date(post.publishedAt).toLocaleDateString('en-GB', {
-        day: '2-digit', month: 'short', year: 'numeric',
-      })
-    : new Date(post.createdAt).toLocaleDateString('en-GB', {
-        day: '2-digit', month: 'short', year: 'numeric',
-      });
+  // Format tanggal
+  const formattedDate = new Date(
+    post.publishedAt ?? post.createdAt,
+  ).toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  });
+
+  // Extract headings dari markdown untuk TOC
+  const tocItems = extractHeadings(post.content);
 
   return (
     <div className={styles.page}>
+      {/* Header editorial */}
       <ArticleHeader
         title={post.title}
-        category={post.category.charAt(0) + post.category.slice(1).toLowerCase()}
-        status={post.status.charAt(0) + post.status.slice(1).toLowerCase()}
+        category={post.category}
+        status={post.status}
         date={formattedDate}
         readTime={post.readTime}
+        coverImage={post.coverImage}
+        tags={post.tags}
       />
 
+      {/* 2-kolom: TOC kiri + konten kanan */}
       <Content
-        sidebar={
-          <TableContent items={[]} />
-        }
+        sidebar={<TableContent items={tocItems} />}
       >
-        {/* Konten markdown dirender di sini — akan dihubungkan ke react-markdown */}
-        <div className="prose">
-          {post.content}
-        </div>
+        <MarkdownContent content={post.content} />
       </Content>
 
-      <ArticleResource
-        references={post.references}
-        relatedWork={post.relatedWork}
-      />
-
-      <Newslatter />
+      {/* Footer resources */}
+      <ArticleResource resources={post.resources} />
     </div>
   );
 }

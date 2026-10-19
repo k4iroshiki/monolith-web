@@ -8,15 +8,20 @@ interface DetailContentProps {
 
 export function Content({ children, sidebar }: DetailContentProps) {
   return (
-    <div className={styles.layout}>
-      {sidebar && (
-        <aside className={styles.sidebar}>
-          {sidebar}
-        </aside>
-      )}
-      <main className={styles.main}>
-        {children}
-      </main>
+    <div className={styles.wrapper}>
+      <div className={styles.layout}>
+        {/* Sidebar TOC — kiri, sticky */}
+        {sidebar && (
+          <aside className={styles.sidebar} aria-label="Table of contents">
+            {sidebar}
+          </aside>
+        )}
+
+        {/* Konten utama artikel */}
+        <article className={styles.main}>
+          {children}
+        </article>
+      </div>
     </div>
   );
 }

@@ -1,32 +1,198 @@
-.layout {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  max-width: 1400px;
-  margin: 0 auto;
+/* ── Content Layout ─────────────────────────────────────────────────────────── */
+
+.wrapper {
+  padding: 4rem 0;
 }
 
-@media (min-width: 1024px) {
+/*
+ * Layout: 1 kolom mobile → 2 kolom di desktop
+ * Sidebar TOC kiri (240px fixed), konten kanan (max 720px readable)
+ */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  align-items: start;
+}
+
+@media (min-width: 1100px) {
   .layout {
-    flex-direction: row;
-    gap: 4rem;
+    grid-template-columns: 220px 1fr;
+    gap: 5rem;
   }
 }
 
-.main {
-  flex: 1;
-  min-width: 0;
-  max-width: 800px;
-}
-
+/* ── Sidebar ──────────────────────────────────────────────────────────────────── */
 .sidebar {
   display: none;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1100px) {
   .sidebar {
     display: block;
-    width: 240px;
-    flex-shrink: 0;
+    position: sticky;
+    top: 6rem;
+    /* Align TOC dengan konten artikel */
+    padding-top: 0.25rem;
   }
+}
+
+/* ── Main content ─────────────────────────────────────────────────────────────── */
+.main {
+  min-width: 0;
+  max-width: 720px;
+}
+
+/* ── Prose styles — artikel markdown ─────────────────────────────────────────── */
+.main :global(.prose) {
+  color: var(--color-warm-silver, #E4E0DC);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* Headings */
+.main :global(.prose h1),
+.main :global(.prose h2),
+.main :global(.prose h3),
+.main :global(.prose h4) {
+  font-family: var(--font-zzz);
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 6rem;
+}
+
+.main :global(.prose h2) {
+  font-size: 1.625rem;
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border, #2A2D35);
+}
+
+.main :global(.prose h3) {
+  font-size: 1.25rem;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.main :global(.prose h4) {
+  font-size: 1rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-warm-silver, #E4E0DC);
+}
+
+/* Paragraphs */
+.main :global(.prose p) {
+  margin-bottom: 1.25rem;
+}
+
+/* Links */
+.main :global(.prose a) {
+  color: var(--color-development, #5C6BC0);
+  text-decoration: underline;
+  text-decoration-color: rgba(92, 107, 192, 0.35);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.main :global(.prose a:hover) {
+  color: #ffffff;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Inline code */
+.main :global(.prose code) {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  padding: 0.15em 0.4em;
+  color: var(--color-warm-silver, #E4E0DC);
+}
+
+/* Code blocks */
+.main :global(.prose pre) {
+  background-color: var(--color-surface, #17171B);
+  border: 1px solid var(--color-border, #2A2D35);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.main :global(.prose pre code) {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Blockquote */
+.main :global(.prose blockquote) {
+  border-left: 3px solid var(--color-development, #5C6BC0);
+  margin: 1.5rem 0;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  color: var(--color-text-muted, #9CA3AF);
+  font-style: normal;
+}
+
+/* Lists */
+.main :global(.prose ul),
+.main :global(.prose ol) {
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.main :global(.prose li) {
+  margin-bottom: 0.375rem;
+}
+
+.main :global(.prose ul li::marker) {
+  color: var(--color-development, #5C6BC0);
+}
+
+/* Horizontal rule */
+.main :global(.prose hr) {
+  border: none;
+  border-top: 1px solid var(--color-border, #2A2D35);
+  margin: 2.5rem 0;
+}
+
+/* Images */
+.main :global(.prose img) {
+  border-radius: 8px;
+  max-width: 100%;
+  margin: 1.5rem 0;
+  border: 1px solid var(--color-border, #2A2D35);
+}
+
+/* Tables */
+.main :global(.prose table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin: 1.5rem 0;
+}
+
+.main :global(.prose th) {
+  text-align: left;
+  padding: 0.625rem 0.875rem;
+  background-color: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--color-border, #2A2D35);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.main :global(.prose td) {
+  padding: 0.625rem 0.875rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }

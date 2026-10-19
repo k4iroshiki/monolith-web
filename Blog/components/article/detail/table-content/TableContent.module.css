@@ -1,43 +1,149 @@
+/* ── TableContent / TOC ─────────────────────────────────────────────────────── */
+
 .toc {
-  position: sticky;
-  top: 100px;
   width: 100%;
 }
 
-.title {
-  font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-warm-silver);
+/* ── Header: label + progress ──────────────────────────────────────────────── */
+
+.header {
   margin-bottom: 1rem;
 }
+
+.label {
+  font-size: 0.6875rem;    /* 11px */
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted, #9CA3AF);
+  margin: 0 0 0.5rem 0;
+}
+
+/* Progress track */
+.progressTrack {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+/* Progress bar — width driven by Framer Motion inline style */
+.progressBar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background-color: var(--color-development, #5C6BC0);
+  border-radius: 9999px;
+  min-width: 2px;
+}
+
+/* ── List ───────────────────────────────────────────────────────────────────── */
 
 .list {
   list-style: none;
   padding: 0;
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+
+  /* Vertical guide line */
+  border-left: 1px solid var(--color-border, #2A2D35);
 }
 
-.listItem {
+.item {
   margin: 0;
 }
 
+/* ── Link row ───────────────────────────────────────────────────────────────── */
+
 .link {
-  font-size: 0.875rem;
-  color: var(--color-warm-silver);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
   text-decoration: none;
-  transition: color 0.2s ease;
-  display: block;
+  padding: 0.35rem 0.5rem 0.35rem 0;
+  transition: color 0.15s ease;
+
+  /* Indentasi via CSS custom property — default h2 = 0 */
+  padding-left: calc(1rem + (var(--toc-indent, 0) * 0.75rem));
 }
 
-.link:hover {
-  color: #fff;
+/* Indent levels via data-level attribute */
+.link[data-level="2"] { --toc-indent: 0; }
+.link[data-level="3"] { --toc-indent: 1; }
+.link[data-level="4"] { --toc-indent: 2; }
+
+.link:hover .text {
+  color: #ffffff;
 }
 
-.link.active {
-  color: var(--color-slate-indigo);
+.link:hover .indicator {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Active state */
+.linkActive .text {
+  color: #ffffff;
   font-weight: 500;
+}
+
+/* ── Indicator line — overlay pada border-left list ────────────────────────── */
+
+.indicator {
+  position: absolute;
+  left: -1px;      /* overlap border-left .list */
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: transparent;
+  transition: background-color 0.2s ease;
+  border-radius: 1px;
+}
+
+.indicatorActive {
+  background-color: var(--color-development, #5C6BC0);
+}
+
+/* ── Text ───────────────────────────────────────────────────────────────────── */
+
+.text {
+  font-size: 0.8125rem;   /* 13px */
+  line-height: 1.5;
+  color: var(--color-text-muted, #9CA3AF);
+  transition: color 0.15s ease;
+
+  /* Truncate teks panjang: max 2 baris */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* H4 — ukuran lebih kecil, warna lebih muted, italic */
+.textH4 {
+  font-size: 0.75rem;     /* 12px */
+  color: #6B7280;
+  font-style: italic;
+}
+
+/* Hover override untuk H4 */
+.link:hover .textH4 {
+  color: var(--color-text-muted, #9CA3AF);
+}
+
+/* Active H4 */
+.linkActive .textH4 {
+  color: #E4E0DC;
+  font-weight: 400; /* tidak bold untuk H4 */
+}
+
+/* ── Read time label ─────────────────────────────────────────────────────────── */
+
+.readTimeLabel {
+  font-size: 0.6875rem;   /* 11px */
+  color: #6B7280;
+  margin-top: 2px;
+  line-height: 1;
+  opacity: 0.8;
 }
