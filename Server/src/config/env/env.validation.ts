@@ -52,4 +52,8 @@ export const envValidationSchema = Joi.object({
   // ── Admin ─────────────────────────────────────────────────────────────────
   ADMIN_EMAIL: Joi.string().email().optional(),
   ADMIN_PASSWORD: Joi.string().allow('').optional(),
+
+  // ── Blog On-Demand Revalidation ───────────────────────────────────────────
+  BLOG_REVALIDATE_URL: Joi.string().uri().optional().allow(''),
+  BLOG_REVALIDATE_SECRET: Joi.string().optional().allow(''),
 });

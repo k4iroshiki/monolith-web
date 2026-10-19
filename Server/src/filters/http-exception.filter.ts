@@ -40,6 +40,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
         if (Array.isArray(res.message)) {
           errors = res.message;
           message = 'Validation failed';
+          this.logger.warn(
+            `Validation failed [${request.method} ${request.url}]: ${JSON.stringify(res.message)}`,
+          );
         } else if (res.errors) {
           errors = res.errors;
         }

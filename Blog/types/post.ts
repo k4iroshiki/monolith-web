@@ -20,9 +20,18 @@ export interface PostTag {
   label: string;
 }
 
-export interface ResourceItem {
-  title: string;
+export type ResourceType =
+  | 'LIVE_DEMO'
+  | 'SOURCE_CODE'
+  | 'ASSETS'
+  | 'DOCUMENTATION'
+  | 'DESIGN'
+  | 'OTHER';
+
+export interface PostResource {
+  type: ResourceType;
   url: string;
+  description?: string;
 }
 
 // ── Response dari GET /posts (listing) ────────────────────────────────────────
@@ -45,8 +54,7 @@ export interface PostSummary {
 // ── Response dari GET /posts/:slug (detail) ───────────────────────────────────
 export interface PostDetail extends PostSummary {
   content: string;
-  references: ResourceItem[];
-  relatedWork: ResourceItem[];
+  resources: PostResource[];
 }
 
 // ── Response dari GET /tags ───────────────────────────────────────────────────

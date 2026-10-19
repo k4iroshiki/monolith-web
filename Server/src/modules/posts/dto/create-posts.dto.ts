@@ -4,6 +4,7 @@
 
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
+  ArrayMaxSize,
   IsArray,
   IsBoolean,
   IsEnum,
@@ -13,16 +14,45 @@ import {
   Matches,
   MaxLength,
   MinLength,
+  ValidateNested,
 } from 'class-validator';
+import { Type } from 'class-transformer';
 import { PostCategory, PostStatus } from '@prisma/client';
 
-export class ResourceItemDto {
-  @IsString()
-  @MaxLength(200)
-  title: string;
+export enum ResourceType {
+  LIVE_DEMO     = 'LIVE_DEMO',
+  SOURCE_CODE   = 'SOURCE_CODE',
+  ASSETS        = 'ASSETS',
+  DOCUMENTATION = 'DOCUMENTATION',
+  DESIGN        = 'DESIGN',
+  OTHER         = 'OTHER',
+}
 
+export class PostResourceItemDto {
+  @ApiProperty({
+    description: 'Resource type',
+    enum: ResourceType,
+    example: ResourceType.LIVE_DEMO,
+  })
+  @IsEnum(ResourceType)
+  type: ResourceType;
+
+  @ApiProperty({
+    description: 'Resource URL',
+    example: 'https://demo.kairoshi.dev/project',
+  })
   @IsUrl()
   url: string;
+
+  @ApiPropertyOptional({
+    description: 'Short description of the resource (optional)',
+    example: 'Live preview of the deployed app',
+    maxLength: 200,
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  description?: string;
 }
 
 export class CreatePostDto {
@@ -66,7 +96,7 @@ export class CreatePostDto {
 
   @ApiPropertyOptional({
     description: 'Cover image URL',
-    example: 'https://cdn.kairoshi.dev/posts/monorepo-cover.jpg',
+    example: 'https://res.cloudinary.com/demo/image/upload/sample.jpg',
   })
   @IsOptional()
   @IsUrl()
@@ -108,18 +138,17 @@ export class CreatePostDto {
   tagSlugs?: string[];
 
   @ApiPropertyOptional({
-    description: 'External references shown at the bottom of the article',
-    example: [{ title: 'npm Workspaces docs', url: 'https://docs.npmjs.com/cli/v7/using-npm/workspaces' }],
+    description: 'Resource links (max 5) — live demo, source code, docs, etc.',
+    type: [PostResourceItemDto],
+    example: [
+      { type: 'LIVE_DEMO', url: 'https://demo.kairoshi.dev', description: 'Live preview' },
+      { type: 'SOURCE_CODE', url: 'https://github.com/kairoshi/portfolio' },
+    ],
   })
   @IsOptional()
   @IsArray()
-  references?: ResourceItemDto[];
-
-  @ApiPropertyOptional({
-    description: 'Related work links shown at the bottom of the article',
-    example: [{ title: 'KairoshiPortfolio on GitHub', url: 'https://github.com/kairoshi/portfolio' }],
-  })
-  @IsOptional()
-  @IsArray()
-  relatedWork?: ResourceItemDto[];
+  @ArrayMaxSize(5, { message: 'Maximum 5 resources allowed per article' })
+  @ValidateNested({ each: true })
+  @Type(() => PostResourceItemDto)
+  resources?: PostResourceItemDto[];
 }

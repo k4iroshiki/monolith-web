@@ -18,6 +18,7 @@ import {
   smtpConfig,
   cloudinaryConfig,
   throttleConfig,
+  blogConfig,
   envValidationSchema,
 } from '@/config/env';
 import { redisCacheConfig } from '@/config/redis';
@@ -51,6 +52,7 @@ import { TagsModule } from './modules/tags/tags.module';
         smtpConfig,
         cloudinaryConfig,
         throttleConfig,
+        blogConfig,
       ],
       validationSchema: envValidationSchema,
       validationOptions: {

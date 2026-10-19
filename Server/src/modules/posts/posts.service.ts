@@ -3,6 +3,7 @@
 // =============================================================================
 
 import { Injectable, Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '@/config/database';
 import { ResponseHelper } from '@/common/response';
 import { ResourceNotFoundException, ResourceAlreadyExistsException } from '@/common/exceptions';
@@ -25,7 +26,46 @@ function calculateReadTime(content: string): string {
 export class PostsService {
   private readonly logger = new Logger(PostsService.name);
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly configService: ConfigService,
+  ) {}
+
+  // ── Blog revalidation webhook ──────────────────────────────────────────────
+  /**
+   * Panggil Blog /api/revalidate setelah mutasi post.
+   * Fire-and-forget: kegagalan di-log tapi tidak menggagalkan respons API.
+   */
+  private async triggerBlogRevalidation(
+    event: 'post.created' | 'post.updated' | 'post.deleted',
+    slug?: string,
+    oldSlug?: string,
+  ): Promise<void> {
+    const revalidateUrl = this.configService.get<string>('blog.revalidateUrl');
+    const revalidateSecret = this.configService.get<string>('blog.revalidateSecret');
+
+    if (!revalidateUrl || !revalidateSecret) {
+      this.logger.warn('BLOG_REVALIDATE_URL or BLOG_REVALIDATE_SECRET not set — skipping revalidation');
+      return;
+    }
+
+    try {
+      const res = await fetch(revalidateUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ secret: revalidateSecret, event, slug, oldSlug }),
+        signal: AbortSignal.timeout(5000),
+      });
+
+      if (!res.ok) {
+        this.logger.warn(`Blog revalidation failed: HTTP ${res.status} for event=${event} slug=${slug} oldSlug=${oldSlug}`);
+      } else {
+        this.logger.log(`Blog revalidated: event=${event} slug=${slug ?? 'n/a'} oldSlug=${oldSlug ?? 'n/a'}`);
+      }
+    } catch (err) {
+      this.logger.warn(`Blog revalidation error: ${String(err)}`);
+    }
+  }
 
   // ── Create post (admin) ────────────────────────────────────────────────────
   async create(dto: CreatePostDto) {
@@ -44,8 +84,7 @@ export class PostsService {
         category: dto.category,
         status: dto.status ?? PostStatus.DRAFT,
         featured: dto.featured ?? false,
-        references: (dto.references as any[]) ?? [],
-        relatedWork: (dto.relatedWork as any[]) ?? [],
+        resources: (dto.resources as any[]) ?? [],
         publishedAt:
           dto.status === PostStatus.ACTIVE ||
           dto.status === PostStatus.ONGOING
@@ -64,6 +103,7 @@ export class PostsService {
     });
 
     this.logger.log(`Post created: ${post.slug}`);
+    void this.triggerBlogRevalidation('post.created', post.slug);
     return ResponseHelper.created(
       this.attachReadTime(post),
       'Post created successfully',
@@ -200,8 +240,7 @@ export class PostsService {
         ...(dto.category !== undefined && { category: dto.category }),
         ...(dto.status !== undefined && { status: dto.status }),
         ...(dto.featured !== undefined && { featured: dto.featured }),
-        ...(dto.references !== undefined && { references: dto.references as any[] }),
-        ...(dto.relatedWork !== undefined && { relatedWork: dto.relatedWork as any[] }),
+        ...(dto.resources !== undefined && { resources: dto.resources as any[] }),
         ...(isBeingPublished && { publishedAt: new Date() }),
         ...(dto.tagSlugs !== undefined && {
           tags: {
@@ -217,6 +256,9 @@ export class PostsService {
     });
 
     this.logger.log(`Post updated: ${updated.slug}`);
+    // Kirim slug lama (existing.slug) agar cache halaman detail lama juga di-invalidate
+    // kalau slug diubah. Kalau slug sama, oldSlug diabaikan di route handler.
+    void this.triggerBlogRevalidation('post.updated', updated.slug, existing.slug);
     return ResponseHelper.success(
       this.attachReadTime(updated),
       'Post updated successfully',
@@ -231,6 +273,7 @@ export class PostsService {
     await this.prisma.post.delete({ where: { slug } });
 
     this.logger.log(`Post deleted: ${slug}`);
+    void this.triggerBlogRevalidation('post.deleted', slug);
     return ResponseHelper.success(null, 'Post deleted successfully');
   }
 

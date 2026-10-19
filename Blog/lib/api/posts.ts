@@ -2,6 +2,7 @@
 // KairoshiPortfolio Blog — Posts & Tags API
 // =============================================================================
 // Fungsi-fungsi ini dipakai di Server Components (fetch langsung saat render).
+// Cache strategy: force-cache + tags → on-demand revalidation via /api/revalidate.
 // Untuk client-side filtering, pakai hooks/use-posts.ts.
 
 import { apiFetch } from './client';
@@ -34,7 +35,8 @@ export async function getPosts(
       sortBy: query.sortBy ?? 'publishedAt',
       sortOrder: query.sortOrder ?? 'desc',
     },
-    next: { revalidate: 60 }, // ISR: revalidate setiap 60 detik
+    cache: 'force-cache',
+    next: { tags: ['posts'] },
   });
 }
 
@@ -46,7 +48,8 @@ export async function getPostBySlug(
   slug: string,
 ): Promise<ApiResponse<PostDetail>> {
   return apiFetch<ApiResponse<PostDetail>>(`/posts/${slug}`, {
-    next: { revalidate: 60 },
+    cache: 'force-cache',
+    next: { tags: ['posts', `post:${slug}`] },
   });
 }
 
@@ -80,6 +83,7 @@ export async function getAllPostSlugs(): Promise<string[]> {
  */
 export async function getTags(): Promise<ApiResponse<TagWithCount[]>> {
   return apiFetch<ApiResponse<TagWithCount[]>>('/tags', {
-    next: { revalidate: 300 }, // tags jarang berubah, cache 5 menit
+    cache: 'force-cache',
+    next: { tags: ['tags'] },
   });
 }

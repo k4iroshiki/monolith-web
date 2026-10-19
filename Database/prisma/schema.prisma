@@ -135,14 +135,22 @@ model Post {
   category    PostCategory
   status      PostStatus   @default(DRAFT)
   featured    Boolean      @default(false)
-  references  Json[]       @default([])
-  relatedWork Json[]       @default([]) @map("related_work")
+  resources   Json[]       @default([])
   tags        Tag[]        @relation("PostTags")
   publishedAt DateTime?    @map("published_at")
   createdAt   DateTime     @default(now()) @map("created_at")
   updatedAt   DateTime     @updatedAt @map("updated_at")
 
   @@map("posts")
+}
+
+enum ResourceType {
+  LIVE_DEMO
+  SOURCE_CODE
+  ASSETS
+  DOCUMENTATION
+  DESIGN
+  OTHER
 }
 
 enum PostCategory {
