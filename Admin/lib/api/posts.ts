@@ -29,10 +29,17 @@ export interface PostSummary {
   updatedAt: string;
 }
 
+export type ResourceType = 'LIVE_DEMO' | 'SOURCE_CODE' | 'ASSETS' | 'DOCUMENTATION' | 'DESIGN' | 'OTHER';
+
+export interface PostResource {
+  type: ResourceType;
+  url: string;
+  description?: string;
+}
+
 export interface PostDetail extends PostSummary {
   content: string;
-  references: { title: string; url: string }[];
-  relatedWork: { title: string; url: string }[];
+  resources: PostResource[];
 }
 
 export interface PaginationMeta {
@@ -76,8 +83,7 @@ export interface CreatePostDto {
   status?: PostStatus;
   featured?: boolean;
   tagSlugs?: string[];
-  references?: { title: string; url: string }[];
-  relatedWork?: { title: string; url: string }[];
+  resources?: PostResource[];
 }
 
 export type UpdatePostDto = Partial<CreatePostDto>;

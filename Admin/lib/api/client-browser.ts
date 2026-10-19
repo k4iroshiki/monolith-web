@@ -57,7 +57,11 @@ export async function apiFetchBrowser<T>(
 
   if (!res.ok) {
     const error = await res.json().catch(() => ({ message: res.statusText }));
-    throw new Error(error?.message ?? `API error: ${res.status}`);
+    // Sertakan detail errors dari class-validator kalau ada
+    const detail = Array.isArray(error?.errors)
+      ? `\n${(error.errors as string[]).join('\n')}`
+      : '';
+    throw new Error((error?.message ?? `API error: ${res.status}`) + detail);
   }
 
   const data = await res.json();
