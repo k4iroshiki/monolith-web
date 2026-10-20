@@ -44,7 +44,7 @@ export type StatusBadge =
 
 // ── Intent (sesuai DESIGN-SYSTEM.md §2.1) ────────────────────────────────────
 
-export type CardIntent = "development" | "design" | "reports";
+export type CardIntent = "development" | "design";
 
 // ── UI Helpers ────────────────────────────────────────────────────────────────
 

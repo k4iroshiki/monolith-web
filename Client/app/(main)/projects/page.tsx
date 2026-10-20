@@ -4,7 +4,7 @@ import { Section, Container } from "@/components/layout";
 
 export const metadata: Metadata = {
   title: "FIELD ARCHIVE",
-  description: "Arsip kerja — Development, Design, dan Reports.",
+  description: "Arsip kerja — Development dan Design.",
 };
 
 const CATEGORIES = [
@@ -18,11 +18,6 @@ const CATEGORIES = [
     label: "DESIGN",
     desc: "Visual work, UI/UX, and design systems",
   },
-  {
-    href: "/projects/reports",
-    label: "REPORTS",
-    desc: "Field logs, troubleshooting, and technical notes",
-  },
 ] as const;
 
 export default function ProjectsPage() {
@@ -34,10 +29,10 @@ export default function ProjectsPage() {
           PROJECTS
         </h1>
         <p className="mt-4 max-w-xl font-mono text-sm text-[#9CA3AF]">
-          Three archives: Development, Design, and Reports.
+          Two archives: Development and Design.
         </p>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-3">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2">
           {CATEGORIES.map(({ href, label, desc }) => (
             <Link
               key={href}

@@ -59,33 +59,3 @@ export function getProjectBadge(status: ProjectStatus): StatusBadge {
 export function getProjectIntent(category: ProjectCategory): CardIntent {
   return category === "DEVELOPMENT" ? "development" : "design";
 }
-
-// ── Report (Blog/Field Log) ───────────────────────────────────────────────────
-
-export type ReportStatus = "RESOLVED" | "ONGOING";
-
-export interface Report {
-  id: string;
-  slug: string;
-  title: string;
-  content: string; // Markdown
-  excerpt: string | null;
-  status: ReportStatus;
-  tags: string[];
-  viewCount: number;
-  createdAt: string;
-  updatedAt: string;
-}
-
-export interface ReportCard
-  extends Pick<
-    Report,
-    | "id"
-    | "slug"
-    | "title"
-    | "excerpt"
-    | "status"
-    | "tags"
-    | "viewCount"
-    | "createdAt"
-  > {}
