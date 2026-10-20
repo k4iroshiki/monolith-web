@@ -34,17 +34,25 @@ graph LR
    - Konfigurasi: Dilindungi kata sandi (`--requirepass`), AOF persistence diaktifkan (`--appendonly yes`).
    - Volume persistent: `kairoshi_redis_data`.
 3. **`server`** (NestJS):
-   - Multi-stage Dockerfile di [`Docker/Server/Dockerfile`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docker/Server).
+   - Multi-stage Dockerfile di [`Docker/Server/Dockerfile`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docker/Server/Dockerfile).
    - Bergantung pada: `postgres` dan `redis` (menunggu kondisi `service_healthy`).
    - Port: `5000`.
-   - Tag profile: `production` (tidak aktif saat development lokal biasa).
+   - Tag profile: `production`.
 4. **`client`** (Next.js 15):
-   - Multi-stage standalone build di [`Docker/Client/Dockerfile`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docker/Client).
+   - Multi-stage build di [`Docker/Client/Dockerfile`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docker/Client/Dockerfile).
    - Port: `3000`.
    - Tag profile: `production`.
-5. **`nginx`** (`nginx:1.27-alpine`):
-   - Reverse proxy terminasi SSL/HTTP, meneruskan request publik ke container internal.
-   - Ports: `80` dan `443`.
+5. **`blog`** (Next.js 15):
+   - Multi-stage build di [`Docker/Blog/Dockerfile`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docker/Blog/Dockerfile).
+   - Port: `3001`.
+   - Tag profile: `production`.
+6. **`admin`** (Next.js 15):
+   - Multi-stage build di [`Docker/Admin/Dockerfile`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docker/Admin/Dockerfile).
+   - Port: `3003`.
+   - Tag profile: `production`.
+7. **`nginx`** (`nginx:1.27-alpine`):
+   - Reverse proxy terminasi HTTP, meneruskan request publik ke container internal (`client`, `blog`, `admin`, `server`).
+   - Ports: `80` (Client & API), `8081` (Blog), `8083` (Admin).
    - Tag profile: `production`.
 
 ---

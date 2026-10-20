@@ -56,32 +56,9 @@ Umum di halaman archive/blog — ajakan subscribe sebelum footer. Aku belum tau 
 
 Sudah ada dan bisa reuse dari package ui, sama seperti navbar
 
-logika dalam penggunaan dan penambahakn fitur diskusi dan kolom komentar pada setiap artikel adalah seperti ini:
+---
 
-User belum login → klik textarea komentar
-  → tampilkan prompt "Login to join the discussion" + tombol Login
-  (textarea di-disable atau diganti CTA, bukan submit lalu baru dicek)
-
-User sudah login → isi textarea → submit
-  → optimistic UI: komentar langsung muncul di list (state lokal)
-  → request ke server (createComment action)
-  → kalau gagal: rollback + tampilkan error toast
-  → kalau sukses: replace optimistic comment dengan data asli dari server (dapat id asli, timestamp server)
-
-  dapat dilihat dari struktur UI nya sendiri:
-
-  CommentSection
-├── CommentCount        ("semisal 24 Comments")
-├── CommentForm          (textarea + submit, atau CTA login kalau belum auth)
-├── CommentList
-│   └── CommentItem × n
-│       ├── avatar (bisa generate dari inisial username kalau gak upload foto)
-│       ├── username + timestamp ("2 hours ago")
-│       ├── content
-│       └── reply button, delete button (kalau own comment)
-└── LoadMoreComments     (pagination kalau komentar banyak — jangan load semua sekaligus)
-
-kemudian untuk struktur akhirnya seperti ini
+Struktur komponen artikel:
 
 components/article/
 ├── shared/                    ← dipakai LISTING & DETAIL
@@ -101,72 +78,15 @@ components/article/
 ├── detail/                    ← khusus halaman /articles/[slug]
 │   ├── detail-header/  
 │   ├── content/
-│   ├── table-of-contents/     (BARU)
-│   ├── article-resources/     (BARU — References & Related Work)
-│   ├── comment-rail/          (BARU)
-│   └── comment-panel/         (BARU)
+│   ├── table-content/         (TOC - Table of Contents)
+│   └── article-resource/      (References & Related Work)
 │
 └── newsletter/                ← dipakai di kedua konteks (opsional)
 
-untuk didalam detail artikel nanti, akan juga dibuat beberapa section kecil seperti kolom komentar sticky dan overlay di sebelah kanan
-
-Collapsed (default): rail tipis nempel di edge kanan viewport (bukan di dalam kolom artikel), isinya cuma ikon komentar + counter, rotasi vertikal atau icon-only
-
-Expanded: panel muncul dari kanan, lebar ~380px, sticky ke viewport (bukan ke posisi scroll artikel), tinggi dibatasi viewport dengan scroll internal — sesuai yang kita rancang sebelumnya.
-
-Overlay, bukan reflow — ini keputusan teknis penting
-
-Waktu expand, panel menimpa ruang kosong di sisi kanan (posisi fixed), bukan mendorong lebar kolom artikel jadi lebih sempit. Alasannya:
-
-Kalau pakai reflow (artikel menyempit tiap kali panel dibuka/tutup), teks yang lagi dibaca user bakal reflow ulang — baris kalimat geser, posisi baca hilang. Ini pengalaman buruk pas lagi fokus baca.
-Overlay lebih ringan dieksekusi — cuma slide-in dari kanan, artikel gak perlu re-render ukurannya.
-css
-
-.commentPanel {
-  position: fixed;
-  right: 0;
-  top: 80px; /* di bawah navbar */
-  width: 380px;
-  height: calc(100vh - 80px);
-  overflow-y: auto;
-  transform: translateX(100%);
-  transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.commentPanel[data-open="true"] {
-  transform: translateX(0);
-}
-
-Konsekuensinya: ini cuma nyaman dipakai kalau layar cukup lebar buat nampung artikel + ruang kosong di kanan tanpa numpuk konten (biasanya mulai nyaman dari ~1280px ke atas). Di bawah itu, otomatis fallback ke drawer mobile yang udah kita rencanain (full-width bottom sheet/overlay), bukan side panel kecil.
-
-kemudian ditambahkannya sistem TOC
-
-Kenapa TOC + Comment
-
-Bedanya sifat dua elemen ini:
-
-	TOC	Comment
-Posisi	Kiri, in-flow (bagian dari lebar layout)	Kanan, position: fixed, di luar flow
-State default	Selalu keliatan	Collapsed jadi rail tipis
-Pengaruh ke lebar artikel	Ambil jatah lebar tetap	Rail tipis doang, panel cuma muncul pas di-expand (overlay, gak dorong artikel)
-
-Karena mereka di sisi berlawanan (TOC kiri, comment rail kanan) dan comment yang expand itu overlay (menimpa, bukan mendorong), gak ada rebutan ruang horizontal antar keduanya:
-
-┌──────┬─────────────────────────┬───┐
-│ TOC  │   Article Content        │💬 │ ← rail tipis, selalu ada
-│ (kiri,│   (tetap lebar konsisten)│24 │
-│ sticky)│                          │   │
-└──────┴─────────────────────────┴───┘
-
-Pas comment di-expand, panel-nya muncul menimpa dari kanan (overlay), TOC di kiri gak kesenggol sama sekali:
-
-┌──────┬───────────────────┬─────────┐
-│ TOC  │   Article Content  │ Comment │ ← overlay, timpa dari kanan
-│      │   (lebar SAMA,     │ Panel   │
-│      │    gak reflow)     │         │
-└──────┴───────────────────┴─────────┘
-
-Satu-satunya syarat: total lebar (TOC + artikel + margin buat comment rail) butuh viewport yang cukup lega — kemungkinan max-width container perlu dinaikin sedikit dari section lain (misal ke 1400px-an), atau TOC di-collapse duluan di breakpoint menengah (TOC hilang/jadi dropdown sebelum comment rail ikut nge-collapse ke mobile drawer). Ini detail responsive yang bisa kita atur belakangan, tapi secara konsep gak ada konflik struktural.
+Sistem Table of Contents (TOC) di Detail Artikel:
+- TOC diletakkan sticky di kiri (`table-content/`), auto-generate dari heading markdown (`h2`/`h3`).
+- Konten artikel (`content/`) berada di kolom utama kanan.
+- Bagian footer artikel memuat References & Related Work (`article-resource/`).
 
 Bagian bawah artikel: Sources / Related Work
 

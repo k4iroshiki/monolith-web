@@ -41,7 +41,7 @@ graph TD
 | Workspace | Port | Framework / Tech | Peran & Tanggung Jawab |
 |---|---|---|---|
 | `Client` | 3000 | Next.js 15.3.3 (App Router), Tailwind v4, CSS Modules, Framer Motion, Three.js/R3F, next-intl, TanStack Query | Portofolio publik pengembang (profil, showcase proyek Development & Design, contact form, terminal-style aesthetic). |
-| `Blog` | 3001 | Next.js 15.3.3 (App Router), Tailwind v4, CSS Modules, Framer Motion, React Markdown, Rehype plugins | Publikasi artikel teknis, catatan arsitektur, dynamic Table of Contents (TOC), comment rail/panel overlay, dan On-Demand ISR. |
+| `Blog` | 3001 | Next.js 15.3.3 (App Router), Tailwind v4, CSS Modules, Framer Motion, React Markdown, Rehype plugins | Publikasi artikel teknis, catatan arsitektur, dynamic Table of Contents (TOC), References & Resources, dan On-Demand ISR. |
 | `Admin` | 3003 | Next.js 15.3.3 (App Router), Tailwind v4, CSS Modules, Server Actions, HttpOnly Session Cookies | Dashboard administrasi terisolasi: manajemen artikel blog, kurasi proyek, triase pesan kontak & laporan bug. |
 | `Server` | 5000 | NestJS 11, Express, Prisma ORM, Redis Keyv, Winston Logger, Swagger, Helmet, Throttler | Central backend engine: autentikasi dual-token JWT, endpoints CRUD, rate limiting, file upload ke Cloudinary, background mailer. |
 | `Packages/ui` | - | React 19, TypeScript, Framer Motion, CVA, Tailwind/CSS | UI kit terdistribusi lokal (`@kairoshi/ui`): Button, Card, Badge, Navbar, Footer, Input, Skeleton. |
@@ -181,7 +181,7 @@ KairoshiPortfolio/
 │   └── middleware.ts          # Proteksi rute berbasis session cookie
 ├── Blog/                      # Web Artikel & Dokumentasi (Next.js 15)
 │   ├── app/                   # App Router: home, articles, articles/[slug], revalidate route
-│   ├── components/            # Komponen artikel (listing, detail, TOC, comment panel, markdown)
+│   ├── components/            # Komponen artikel (listing, detail, TOC, resources, markdown)
 │   ├── hooks/                 # Active section observer, post query hooks
 │   └── lib/api/               # Data fetching client untuk Server API
 ├── Client/                    # Web Portofolio Publik (Next.js 15)

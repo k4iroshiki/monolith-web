@@ -103,11 +103,12 @@ Pola `AnimatePresence` dengan hover delay (`setTimeout` ~150ms sebelum close) da
 
 ---
 
-## 7. Hal yang Masih Terbuka (Butuh Keputusan/Konfirmasi User)
+## 7. Keputusan Arsitektur Terbaru (Final)
 
-- **Sistem Komentar Artikel Blog**: UI comment-rail dan comment-panel sudah dirancang di `Blog`, namun skema database komentar (tabel `Comment`) serta mekanisme login pengguna publik (misal: GitHub OAuth, Google OAuth, atau komentar tamu/anonymous) belum diimplementasikan di `Server`.
-- **i18n untuk Blog**: `Client` menggunakan `next-intl`. `Blog` saat ini belum menggunakan `next-intl`. Konfirmasi ke user jika Blog memerlukan multi-bahasa.
-- **Service Blog & Admin di `docker-compose.yml`**: Saat ini `docker-compose.yml` baru menyertakan service `client`, `server`, `postgres`, `redis`, dan `nginx`. Service untuk `blog` dan `admin` perlu ditambahkan saat persiapan produksi bersama.
+- **Sistem Komentar Artikel Blog Ditiadakan**: Web blog berfokus murni sebagai portal publikasi artikel teknis & engineering log tanpa sistem komentar. Komponen rail & panel komentar telah dihapus dari `Blog`.
+- **i18n Eksklusif untuk Client**: Multi-bahasa (`next-intl`) hanya diterapkan pada `Client` (portofolio publik). `Blog` saat ini beroperasi single-language tanpa `next-intl`.
+- **Penghapusan Total Reports di Client**: Seluruh fungsi dan tipe `Report` pada `Client` telah dibersihkan. Client hanya berfokus pada showcase proyek `DEVELOPMENT` dan `DESIGN`.
+- **Docker Multi-Stage & Orkestrasi Lengkap**: Tersedia multi-stage Dockerfile di folder `Docker/` untuk `Server`, `Client`, `Blog`, dan `Admin`, serta terorkestrasi penuh di `docker-compose.yml` dengan reverse proxy Nginx.
 
 ---
 
