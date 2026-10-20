@@ -1,7 +1,7 @@
 import styles from './Filter.module.css';
 
 interface CategoryFilterProps {
-  categories: { id: string; label: string; count: number }[];
+  categories: { id: string; label: string; count?: number }[];
   selectedCategory?: string;
   onSelect: (id: string) => void;
 }
@@ -18,7 +18,9 @@ export function CategoryFilter({ categories, selectedCategory, onSelect }: Categ
               onClick={() => onSelect(cat.id)}
             >
               <span>{cat.label}</span>
-              <span className={`${styles.count} font-mono`}>{cat.count}</span>
+              {typeof cat.count === 'number' && (
+                <span className={`${styles.count} font-mono`}>{cat.count}</span>
+              )}
             </button>
           </li>
         ))}

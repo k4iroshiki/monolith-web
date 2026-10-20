@@ -1,7 +1,11 @@
+import { Suspense } from 'react';
 import { ListingHeader, ListingCategory } from '@/components/article/listing/header/Header';
 import { ArticleHighlight } from '@/components/article/listing/article-highlight/ArticleHighlight';
 import { ArticleList } from '@/components/article/listing/article-list/ArticleList';
 import { EmptyStateWrapper } from '@/components/article/listing/empty-state/EmptyStateWrapper';
+import { FilterSidebar } from '@/components/article/listing/article-filter/FilterSidebar';
+import { ActiveFiltersBar } from '@/components/article/listing/active-filters/ActiveFiltersBar';
+import { FilterDrawerClient } from '@/components/article/listing/filter-drawer/FilterDrawerClient';
 import { getPosts, getTags } from '@/lib/api/posts';
 import type { PostCategory } from '@/types/post';
 import styles from './page.module.css';
@@ -59,8 +63,20 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
         totalCount={totalCount}
       />
 
+      {/* Mobile filter trigger — hidden di desktop via CSS */}
+      <div className={styles.mobileFilters}>
+        <Suspense fallback={null}>
+          <FilterDrawerClient tags={tags} />
+        </Suspense>
+      </div>
+
       <div className={styles.layout}>
         <div className={styles.main}>
+          {/* Active filter chips — baca URL, reset/hapus filter */}
+          <Suspense fallback={null}>
+            <ActiveFiltersBar tags={tags} />
+          </Suspense>
+
           {articles.length === 0 ? (
             <EmptyStateWrapper />
           ) : (
@@ -108,13 +124,11 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
           )}
         </div>
 
-        {/* Filter sidebar — tags tersedia untuk komponen filter */}
+        {/* Desktop filter sidebar — hidden di mobile via CSS */}
         <aside className={styles.sidebar}>
-          <div className={styles.sidebarPlaceholder}>
-            {/* TagFilter & CategoryFilter akan dihubungkan di sini
-                menggunakan tag data: {tags.length} tags tersedia */}
-            Filters coming soon — {tags.length} tags available
-          </div>
+          <Suspense fallback={null}>
+            <FilterSidebar tags={tags} />
+          </Suspense>
         </aside>
       </div>
     </div>

@@ -22,6 +22,11 @@
   margin: 0;
 }
 
+/* Mobile filter trigger — only visible below 1024px */
+.mobileFilters {
+  display: block;
+}
+
 .layout {
   display: grid;
   grid-template-columns: 1fr 300px;
@@ -63,8 +68,18 @@
   .layout {
     grid-template-columns: 1fr;
   }
-  
+
   .sidebar {
-    position: static;
+    display: none;
+  }
+
+  .mobileFilters {
+    display: block;
+  }
+}
+
+@media (min-width: 1025px) {
+  .mobileFilters {
+    display: none;
   }
 }
