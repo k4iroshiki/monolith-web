@@ -104,9 +104,57 @@ services:
       - Client/.env.local
     environment:
       NODE_ENV: ${NODE_ENV:-production}
-      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://server:5000/api}
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://server:5000/api/v1}
     ports:
       - "${CLIENT_PORT:-3000}:3000"
+    depends_on:
+      - server
+    profiles:
+      - production
+    networks:
+      - kairoshi_network
+
+  # ── Blog (Next.js) — hanya production ─────────────────────────────────────
+  blog:
+    build:
+      context: .
+      dockerfile: Docker/Blog/Dockerfile
+      target: production
+    container_name: kairoshi_blog
+    restart: unless-stopped
+    env_file:
+      - .env
+      - Blog/.env.local
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://server:5000/api/v1}
+      REVALIDATE_SECRET: ${BLOG_REVALIDATE_SECRET}
+    ports:
+      - "${BLOG_PORT:-3001}:3001"
+    depends_on:
+      - server
+    profiles:
+      - production
+    networks:
+      - kairoshi_network
+
+  # ── Admin (Next.js) — hanya production ────────────────────────────────────
+  admin:
+    build:
+      context: .
+      dockerfile: Docker/Admin/Dockerfile
+      target: production
+    container_name: kairoshi_admin
+    restart: unless-stopped
+    env_file:
+      - .env
+      - Admin/.env.local
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      API_URL: ${API_URL:-http://server:5000/api/v1}
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5000/api/v1}
+    ports:
+      - "${ADMIN_PORT:-3003}:3003"
     depends_on:
       - server
     profiles:
@@ -128,6 +176,8 @@ services:
       - nginx_logs:/var/log/nginx
     depends_on:
       - client
+      - blog
+      - admin
       - server
     profiles:
       - production
