@@ -6,22 +6,27 @@ Instruksi ini dibaca otomatis oleh AI coding agent (Antigravity, Claude Code, dl
 
 ## 1. Gambaran Besar
 
-KairoshiPortfolio adalah monorepo **npm workspaces** (bukan Turborepo/Nx) berisi dua aplikasi publik dan satu API terpusat:
+KairoshiPortfolio adalah monorepo **npm workspaces** (bukan Turborepo/Nx) berisi tiga aplikasi web, satu REST API terpusat, dan satu shared package UI:
 
 | Workspace | Framework | Peran |
 |---|---|---|
-| `Client` | Next.js 15.3.3 | Portofolio publik |
-| `Admin` | Next.js 15.3.3 | Dashboard admin yang sudah dibuat berbeda web dalam monorepo ini |
-| `Blog` | Next.js 15.3.3 | Web artikel/blog, berdiri sendiri, terpisah dari Client |
-| `Server` | NestJS | API terpusat, dipanggil oleh Client dan Blog |
-| `Database` | Prisma + PostgreSQL | Schema & migration, **bukan workspace npm**, dipakai lewat `Server` |
+| `Client` | Next.js 15.3.3 | Portofolio publik pengembang (Showcase Development & Design, Three.js, Contact) |
+| `Admin` | Next.js 15.3.3 | Dashboard manajemen internal (Artikel, Kontak, Laporan Bug, Proyek) |
+| `Blog` | Next.js 15.3.3 | Web artikel/blog teknis mandiri (Markdown, Dynamic TOC, Comment Overlay, ISR) |
+| `Server` | NestJS 11.1.3 | API terpusat (Auth, JWT Redis, Endpoints CRUD, Cloudinary CDN, Nodemailer) |
+| `Packages/ui` | React 19 / TS | Shared UI component library (`@kairoshi/ui`) |
+| `Database` | Prisma + PostgreSQL | Skema database terpusat & migrasi (**bukan workspace npm**, dipakai via `Server`) |
 
 **Aturan arsitektur yang wajib dipatuhi:**
-- **Blog TIDAK PERNAH connect ke database secara langsung.** Semua data (termasuk artikel) diambil lewat endpoint di `Server`, persis seperti cara `Client` mengambil data sekarang.
-- **Admin sudah berada di monorepo workspace yang berbeda `Admin`** update terbaru bahwa admin sudah dibuat workspacenya sendiri, bukan jadi satu dengan folder Client yang hanya khusus sebagai web portfolio publik
-- Root `package.json` mengatur workspaces: `["Client", "Server", "Blog"]`. Nama folder **case-sensitive** di Docker/Linux — jangan pernah rename folder tanpa update juga di `workspaces` array dan semua path terkait (`docker-compose.yml`, Dockerfile, dsb).
-
-Detail arsitektur lebih dalam (kalau sudah ditulis): `Docs/architecture/`. **Catatan: folder ini masih kosong per penulisan AGENTS.md ini** — kalau agent butuh detail arsitektur yang belum tercakup di sini, tanyakan ke user, jangan asumsi.
+- **Blog dan Client TIDAK PERNAH connect ke database secara langsung.** Semua data diambil lewat endpoint di `Server`.
+- **Admin beroperasi di workspace mandiri `Admin`**, terhubung ke `Server` melalui Server Actions dan otentikasi Bearer JWT.
+- Root `package.json` mengatur workspaces: `["Client", "Server", "Blog", "Admin", "Packages/ui"]`. Nama folder **case-sensitive** di Docker/Linux — jangan pernah rename folder tanpa update di `workspaces` array dan semua path terkait (`docker-compose.yml`, Dockerfile, dsb).
+- **Dokumentasi Terstruktur Tersedia di `Docs/`:**
+  - 🏛️ **Arsitektur Sistem & Data Flow:** [`Docs/architecture/OVERVIEW.md`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docs/architecture/OVERVIEW.md)
+  - 🗄️ **Skema Database & Redis:** [`Docs/database/SCHEMA.md`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docs/database/SCHEMA.md)
+  - 🔌 **Spesifikasi REST API:** [`Docs/api/SPECIFICATION.md`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docs/api/SPECIFICATION.md)
+  - 🚢 **Deployment & Docker:** [`Docs/deployment/DEPLOYMENT.md`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docs/deployment/DEPLOYMENT.md)
+  - 🎨 **Design System & Visual Spec:** [`Docs/design-system/DESIGN-SYSTEM.md`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docs/design-system/DESIGN-SYSTEM.md) & [`DESIGN.md`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docs/design-system/DESIGN.md)
 
 ---
 
@@ -33,7 +38,7 @@ Ini keputusan sudah final, jangan diubah tanpa konfirmasi eksplisit dari user:
 - **Semua layout, spacing custom, posisi, animasi/transform, breakpoint custom pakai CSS Modules** (`*.module.css`), bukan utility class Tailwind. Alasan: lebih mudah di-maintain untuk kasus non-standar (lihat contoh nyata di `Client/.../Hero.module.css`, pakai `clamp()`, `translateY()`, dll).
 - Jangan campur pola sembarangan — kalau ragu apakah sesuatu masuk "token" atau "layout", defaultkan ke CSS Modules kecuali itu murni warna/ukuran teks/font weight.
 
-### Base Colors (resmi, per revisi terbaru — override versi lama di draft awal)
+### Base Colors (resmi)
 
 | Token | Warna | Dipakai untuk |
 |---|---|---|
@@ -42,7 +47,7 @@ Ini keputusan sudah final, jangan diubah tanpa konfirmasi eksplisit dari user:
 | `bg-muted` | `#27272A` | Background pill/button sekunder |
 | `bg-muted-hover` | `#323238` | Hover state `bg-muted` |
 
-### Intent Colors (kategori Project — Development/Design saja, TIDAK ADA "Reports" lagi)
+### Intent Colors (kategori Project — Development/Design saja)
 
 | Intent | Warna |
 |---|---|
@@ -59,100 +64,56 @@ Ini keputusan sudah final, jangan diubah tanpa konfirmasi eksplisit dari user:
 | `ONGOING` | Amber `#F5B942` |
 | `ALERT` (selektif) | Red `#EF4444` |
 
-Teks pendukung: Warm Silver `#E4E0DC`. Spec lengkap (grid, spacing scale, motion token, anatomi komponen): `Docs/design-system/DESIGN-SYSTEM.md` dan `Docs/design-system/DESIGN.md`.
+Teks pendukung: Warm Silver `#E4E0DC`.
 
 ---
 
 ## 3. Motion / Animasi
 
-- **Framer Motion** — animasi berbasis komponen React dengan state (dropdown navbar, entrance/exit panel, hover micro-interaction). Sudah dipakai di `Navbar.tsx` (Client) untuk dropdown Work/Language/Social.
-- **GSAP** — hanya untuk timeline/scroll-linked kompleks yang tidak terikat lifecycle React murni (belum dipakai di project ini per penulisan dokumen ini).
+- **Framer Motion** — animasi berbasis komponen React dengan state (dropdown navbar, entrance/exit panel, hover micro-interaction).
+- **GSAP** — hanya untuk timeline/scroll-linked kompleks yang tidak terikat lifecycle React murni.
 - **CSS native transition** — micro-interaction ringan (hover border, underline).
 
-Pola `AnimatePresence` dengan hover delay (`setTimeout` ~150ms sebelum close) dan `padding-top` sebagai "jembatan hover" (bukan `margin-top`) adalah konvensi yang sudah dipakai — ikuti pola ini untuk dropdown/popover baru.
+Pola `AnimatePresence` dengan hover delay (`setTimeout` ~150ms sebelum close) dan `padding-top` sebagai jembatan hover (bukan `margin-top`) adalah konvensi resmi untuk dropdown/popover.
 
 ---
 
-## 4. Reports → Blog (Keputusan Arsitektur Penting)
+## 4. Reports → Blog & On-Demand Revalidation
 
-**Riwayat singkat:** "Reports" awalnya dirancang sebagai kategori ketiga di grid Projects (Client), tapi diputuskan untuk dipisah total menjadi web **Blog** mandiri.
-
-- Struktur halaman artikel Blog **wajib mengikuti** "Report Article Template" — `Docs/design-system/DESIGN-SYSTEM.md` Bab 6 (breadcrumb, metadata bar, body markdown-rendered, tag footer, comment/thread section).
-- Client (Projects) sekarang **hanya punya 2 kategori**: Development dan Design. Jangan tambahkan kembali "Reports" sebagai card variant di `cardVariants` (Client) — itu sudah sengaja dihapus.
-- Blog tetap terhubung ke Client secara navigasi (link dari menu "Work" → item "Report" di dropdown Navbar), tapi keduanya adalah **project/deployment terpisah**.
-- **Fitur comment/thread di artikel Blog belum diimplementasikan** dan **butuh keputusan auth terlebih dahulu** (lihat Bab 6).
+- Client (Projects) sekarang **hanya punya 2 kategori**: Development dan Design. "Reports" sudah sengaja dihapus dari variant kartu Client.
+- Blog adalah aplikasi mandiri dengan layout dan On-Demand ISR.
+- Saat ada perubahan artikel di `Admin`, `Server` otomatis memanggil webhook `POST /api/revalidate` ke `Blog` dengan header otentikasi `REVALIDATE_SECRET`, memicu `revalidateTag('posts')`, `revalidateTag('post:slug')`, dan `revalidateTag('tags')`.
 
 ---
 
-## 5. Database (Prisma)
+## 5. Database (Prisma & Redis)
 
-- Schema: `Database/prisma/schema.prisma`.
-- Model `Post` (untuk Blog) — status: **direncanakan, field & struktur sudah didiskusikan tapi cek dulu apakah sudah benar-benar ditambahkan ke schema** sebelum asumsi sudah ada:
-
-```prisma
-model Post {
-  id          String   @id @default(uuid())
-  title       String
-  slug        String   @unique
-  content     String
-  coverImage  String?  @map("cover_image")
-  published   Boolean  @default(false)
-  createdAt   DateTime @default(now()) @map("created_at")
-  updatedAt   DateTime @updatedAt @map("updated_at")
-
-  @@map("posts")
-}
-```
-
-- Script yang tersedia (jalankan dari root): `npm run db:generate`, `npm run db:migrate`, `npm run db:push`, `npm run db:seed`, `npm run db:studio`, `npm run db:reset`.
-- Detail schema lengkap (model lain yang sudah ada sebelum Post): **belum terdokumentasi di `Docs/database/` per penulisan ini — folder masih kosong.** Jangan asumsikan model apa saja yang sudah ada; cek langsung `schema.prisma` atau tanya user.
+- Schema: `Database/prisma/schema.prisma` (lengkap dengan model `User`, `Project`, `Contact`, `Report`, `Post`, dan `Tag`).
+- Skrip root: `npm run db:generate`, `npm run db:migrate`, `npm run db:push`, `npm run db:seed`, `npm run db:studio`, `npm run db:reset`.
+- Redis digunakan untuk session token rotation (`refresh:<userId>`), password reset verification code (`reset:code:<email>`), dan HTTP response caching.
+- Dokumentasi lengkap model dan relasi ada di [`Docs/database/SCHEMA.md`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docs/database/SCHEMA.md).
 
 ---
 
-## 6. Yang Masih Jadi Keputusan Terbuka (Belum Final)
+## 6. Autentikasi yang Telah Diterapkan
 
-Jangan berasumsi soal hal-hal ini — konfirmasi ke user dulu kalau pekerjaan menyentuh area ini:
-
-- **Auth/permission** — sistem login untuk dashboard admin belum diketahui/didokumentasikan (JWT manual? NextAuth? Session cookie?). Ini juga memblokir keputusan soal siapa yang boleh comment di artikel Blog.
-- **`Docs/architecture/`** dan **`Docs/database/`** — kosong, belum ditulis. Kalau agent butuh detail arsitektur/schema yang tidak tercakup di AGENTS.md ini, jangan mengarang — tanya user atau baca langsung source code terkait.
-- **i18n untuk Blog** — Client sudah pakai `next-intl` (Bab 9, `DESIGN-SYSTEM.md`). Blog **belum tentu** butuh i18n sejak awal — cek dengan user sebelum menambahkan dependency ini ke `Blog/package.json`.
+- **Server (`Server/src/modules/auth`)**: Dual JWT Token (`accessToken` masa aktif 7 hari, `refreshToken` 30 hari di Redis). Dilengkapi endpoint registrasi, login, rotasi token, logout (revokasi token di Redis), profil, dan flow reset sandi via kode 6-digit email.
+- **Admin (`Admin/lib/auth.ts`)**: Server Actions memanggil `Server` dan menyimpan token dalam HttpOnly, Secure, SameSite=Lax cookie (`krs_admin_session` dan `krs_admin_refresh`). `middleware.ts` memproteksi rute dashboard internal.
+- Detail endpoint & flow ada di [`Docs/api/SPECIFICATION.md`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docs/api/SPECIFICATION.md).
 
 ---
 
-## 7. Struktur Workspace Detail
+## 7. Hal yang Masih Terbuka (Butuh Keputusan/Konfirmasi User)
 
-### `Client/`
-- Next.js 15.3.3, App Router **tanpa** folder `src/` (langsung `Client/app/...`).
-- Tailwind v4 + CSS Modules (lihat Bab 2).
-- Dependency kunci: `framer-motion`, `lucide-react`, `lenis` (smooth scroll), `next-themes`, `next-intl`, `@tanstack/react-query`, `zustand`, `react-hook-form` + `zod`.
-- Berisi dashboard admin di `Admin` (auth: lihat Bab 6).
-
-### `Server/`
-- NestJS, struktur modular standar: `src/common/`, `config/`, `decorators/`, `filters/`, `guards/`, `interceptors/`, `middleware/`, `modules/`, `pipes/`, `utils/`, plus `app.module.ts` dan `main.ts`.
-- Module baru (misal `posts` untuk Blog) mengikuti pola folder `src/modules/<nama>/` dengan `*.controller.ts`, `*.service.ts`, `*.module.ts` — **konfirmasi pola persis ini ke source code yang sudah ada**, karena penempatan (`src/modules/` vs langsung `src/<nama>/`) belum 100% dipastikan dari sekadar screenshot struktur folder.
-- Prisma diakses lewat `PrismaService` yang di-inject — cek implementasi yang sudah ada sebelum membuat service baru.
-
-### `Blog/`
-- Next.js 15.3.3, disamakan versinya dengan Client (**jangan pakai versi default `create-next-app@latest` yang bisa jadi lebih baru**, misal Next 16).
-- Nama folder **harus** `Blog` (huruf besar konsisten dengan `Client`/`Server`), bukan `blog` — case-sensitive di Linux/Docker meski aman di Windows/macOS saat development.
-- `package.json` name field tetap huruf kecil (`"name": "blog"`) — ini aturan npm, terpisah dari nama folder.
-- Fetch data lewat `NEXT_PUBLIC_API_URL` (pola sama seperti Client di `docker-compose.yml`), **tidak** connect Prisma/database langsung.
-- Dependency kunci: `framer-motion`, `lucide-react`, `next-themes`, `react-markdown` + plugin (`remark-gfm`, `rehype-slug`, `rehype-autolink-headings`, `rehype-highlight`) untuk render `content` artikel.
+- **Sistem Komentar Artikel Blog**: UI comment-rail dan comment-panel sudah dirancang di `Blog`, namun skema database komentar (tabel `Comment`) serta mekanisme login pengguna publik (misal: GitHub OAuth, Google OAuth, atau komentar tamu/anonymous) belum diimplementasikan di `Server`.
+- **i18n untuk Blog**: `Client` menggunakan `next-intl`. `Blog` saat ini belum menggunakan `next-intl`. Konfirmasi ke user jika Blog memerlukan multi-bahasa.
+- **Service Blog & Admin di `docker-compose.yml`**: Saat ini `docker-compose.yml` baru menyertakan service `client`, `server`, `postgres`, `redis`, dan `nginx`. Service untuk `blog` dan `admin` perlu ditambahkan saat persiapan produksi bersama.
 
 ---
 
-## 8. Docker & Deployment
+## 8. Yang TIDAK Boleh Dilakukan Agent Tanpa Konfirmasi
 
-- `docker-compose.yml` di root mengatur services: `postgres`, `redis`, `server`, `client`, `nginx` — semua `client`/`server` di bawah `profiles: production` (tidak jalan otomatis saat `docker compose up -d` biasa, development pakai `npm run dev`).
-- **Service `blog` belum ditambahkan ke `docker-compose.yml`** — kalau perlu deploy Blog, harus ditambahkan meniru pola service `client`, termasuk `Docker/Blog/Dockerfile` baru (belum dibuat).
-- `.gitignore` sudah punya entry khusus untuk `Client/.next/` dll — **pastikan entry serupa untuk `Blog/.next/` sudah ditambahkan** sebelum commit besar pertama Blog.
-
----
-
-## 9. Yang TIDAK Boleh Dilakukan Agent Tanpa Konfirmasi
-
-- Menambahkan kembali "Reports" sebagai card variant di Client (`cardVariants`, `intent`, dsb) — ini sudah sengaja dihapus, keputusan final.
-- Membuat Blog connect langsung ke Prisma/PostgreSQL — wajib lewat Server API.
-- Mengubah versi Next.js/React/Tailwind di salah satu workspace tanpa menyamakan ke workspace lain (risiko inkonsistensi antar-app dalam satu monorepo).
-- Menganggap `Docs/architecture/` atau `Docs/database/` sudah berisi jawaban — keduanya kosong, jangan mengarang isinya.
-- Menambahkan tema HUD/militer/sci-fi ke elemen visual apapun — ini pelanggaran prinsip desain inti Kairoshi (lihat `DESIGN.md` Bab 1).
+- Menambahkan kembali "Reports" sebagai card variant di Client (`cardVariants`, `intent`, dsb).
+- Membuat Blog atau Client connect langsung ke Prisma/PostgreSQL.
+- Mengubah versi Next.js/React/Tailwind di salah satu workspace tanpa menyamakan ke workspace lain.
+- Menambahkan tema HUD/militer/sci-fi ke elemen visual apapun (pelanggaran prinsip desain Kairoshi).
