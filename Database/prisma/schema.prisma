@@ -11,9 +11,8 @@
 // =============================================================================
 
 generator client {
-  provider        = "prisma-client-js"
-  output          = "../../node_modules/.prisma/client"
-  previewFeatures = ["multiSchema"]
+  provider = "prisma-client-js"
+  output   = "../../node_modules/.prisma/client"
 }
 
 datasource db {
@@ -137,11 +136,43 @@ model Post {
   featured    Boolean      @default(false)
   resources   Json[]       @default([])
   tags        Tag[]        @relation("PostTags")
+  seriesPosts SeriesPost[]
   publishedAt DateTime?    @map("published_at")
   createdAt   DateTime     @default(now()) @map("created_at")
   updatedAt   DateTime     @updatedAt @map("updated_at")
 
   @@map("posts")
+}
+
+// ── Series (Case Studies / Article Playlist) ──────────────────────────────────
+model Series {
+  id          String       @id @default(cuid())
+  title       String
+  slug        String       @unique
+  description String       @db.Text
+  coverImage  String?      @map("cover_image")
+  category    PostCategory
+  status      PostStatus   @default(ACTIVE)
+  featured    Boolean      @default(false)
+  posts       SeriesPost[]
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+
+  @@map("series")
+}
+
+model SeriesPost {
+  id        String   @id @default(cuid())
+  seriesId  String   @map("series_id")
+  postId    String   @map("post_id")
+  order     Int      // Urutan part (1, 2, 3, ...)
+  series    Series   @relation(fields: [seriesId], references: [id], onDelete: Cascade)
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([seriesId, postId])
+  @@unique([seriesId, order])
+  @@map("series_posts")
 }
 
 enum ResourceType {
