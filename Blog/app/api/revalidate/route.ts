@@ -3,13 +3,14 @@
 // =============================================================================
 // Endpoint: POST /api/revalidate
 //
-// Dipanggil oleh Server (NestJS) setelah create/update/delete post.
+// Dipanggil oleh Server (NestJS) setelah create/update/delete post atau series.
 // Memvalidasi secret lalu trigger revalidateTag sesuai event.
 //
 // Body JSON yang diharapkan:
 // {
 //   "secret": "...",          ← harus cocok dengan REVALIDATE_SECRET
-//   "event": "post.created" | "post.updated" | "post.deleted",
+//   "event": "post.created" | "post.updated" | "post.deleted" |
+//            "series.created" | "series.updated" | "series.deleted",
 //   "slug": "my-article",     ← slug baru / slug saat ini
 //   "oldSlug": "old-slug"     ← opsional, slug sebelum rename (hanya saat update)
 // }
@@ -18,7 +19,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidateTag } from 'next/cache';
 
-type RevalidateEvent = 'post.created' | 'post.updated' | 'post.deleted';
+type RevalidateEvent =
+  | 'post.created'
+  | 'post.updated'
+  | 'post.deleted'
+  | 'series.created'
+  | 'series.updated'
+  | 'series.deleted';
 
 interface RevalidatePayload {
   secret: string;
@@ -49,37 +56,75 @@ export async function POST(req: NextRequest) {
     'post.created',
     'post.updated',
     'post.deleted',
+    'series.created',
+    'series.updated',
+    'series.deleted',
   ];
   if (!event || !validEvents.includes(event)) {
     return NextResponse.json(
-      { error: 'Invalid event. Expected: post.created | post.updated | post.deleted' },
+      { error: 'Invalid event. Expected: post.created | post.updated | post.deleted | series.created | series.updated | series.deleted' },
       { status: 400 },
     );
   }
 
   try {
     const revalidatedTags: string[] = [];
+    const isPostEvent = event.startsWith('post.');
+    const isSeriesEvent = event.startsWith('series.');
 
-    // Selalu revalidate listing posts
-    revalidateTag('posts');
-    revalidatedTags.push('posts');
+    // ── Post events ──────────────────────────────────────────────────────────
+    if (isPostEvent) {
+      // Selalu revalidate listing posts
+      revalidateTag('posts');
+      revalidatedTags.push('posts');
 
-    // Revalidate detail halaman slug baru/saat ini
-    if (slug) {
-      revalidateTag(`post:${slug}`);
-      revalidatedTags.push(`post:${slug}`);
+      // Revalidate detail halaman slug baru/saat ini
+      if (slug) {
+        revalidateTag(`post:${slug}`);
+        revalidatedTags.push(`post:${slug}`);
+      }
+
+      // Kalau slug berubah saat update → invalidate cache halaman slug lama juga
+      if (event === 'post.updated' && oldSlug && oldSlug !== slug) {
+        revalidateTag(`post:${oldSlug}`);
+        revalidatedTags.push(`post:${oldSlug}`);
+      }
+
+      // Kalau post dibuat/dihapus → revalidate tags (hitungan per tag berubah)
+      if (event === 'post.created' || event === 'post.deleted') {
+        revalidateTag('tags');
+        revalidatedTags.push('tags');
+      }
+
+      // Jika post adalah bagian dari series, revalidate series listing dan
+      // detail series yang mungkin terkait (slug series tidak dikirim untuk
+      // post events, jadi revalidate semua series cache)
+      revalidateTag('series');
+      revalidatedTags.push('series');
     }
 
-    // Kalau slug berubah saat update → invalidate cache halaman slug lama juga
-    if (event === 'post.updated' && oldSlug && oldSlug !== slug) {
-      revalidateTag(`post:${oldSlug}`);
-      revalidatedTags.push(`post:${oldSlug}`);
-    }
+    // ── Series events ────────────────────────────────────────────────────────
+    if (isSeriesEvent) {
+      // Selalu revalidate series listing
+      revalidateTag('series');
+      revalidatedTags.push('series');
 
-    // Kalau post dibuat/dihapus → revalidate tags (hitungan per tag berubah)
-    if (event === 'post.created' || event === 'post.deleted') {
-      revalidateTag('tags');
-      revalidatedTags.push('tags');
+      // Revalidate detail halaman series slug baru/saat ini
+      if (slug) {
+        revalidateTag(`series:${slug}`);
+        revalidatedTags.push(`series:${slug}`);
+      }
+
+      // Kalau slug berubah saat update → invalidate cache halaman slug lama juga
+      if (event === 'series.updated' && oldSlug && oldSlug !== slug) {
+        revalidateTag(`series:${oldSlug}`);
+        revalidatedTags.push(`series:${oldSlug}`);
+      }
+
+      // Revalidate posts listing karena series bisa mempengaruhi post context
+      // (series navigation muncul di artikel detail)
+      revalidateTag('posts');
+      revalidatedTags.push('posts');
     }
 
     return NextResponse.json({

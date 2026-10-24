@@ -6,6 +6,7 @@ import { Content } from '@/components/article/detail/content/Content';
 import { MarkdownContent } from '@/components/article/detail/content/MarkdownContent';
 import { TableContent } from '@/components/article/detail/table-content/TableContent';
 import { ArticleResource } from '@/components/article/detail/article-resource/ArticleResource';
+import { SeriesNavigation } from '@/components/article/detail/series-navigation/SeriesNavigation';
 import styles from './page.module.css';
 
 interface ArticlePageProps {
@@ -63,6 +64,11 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
 
       {/* Footer resources */}
       <ArticleResource resources={post.resources} />
+
+      {/* Series navigation (jika artikel bagian dari series) */}
+      {post.series && (
+        <SeriesNavigation series={post.series} currentSlug={slug} />
+      )}
     </div>
   );
 }

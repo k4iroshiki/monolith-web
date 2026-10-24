@@ -51,10 +51,64 @@ export interface PostSummary {
   updatedAt: string;
 }
 
+export interface SeriesPlaylistPart {
+  order: number;
+  id: string;
+  title: string;
+  slug: string;
+}
+
+export interface PostSeriesContext {
+  id: string;
+  title: string;
+  slug: string;
+  currentOrder: number;
+  totalParts: number;
+  previousPost: { title: string; slug: string } | null;
+  nextPost: { title: string; slug: string } | null;
+  parts: SeriesPlaylistPart[];
+}
+
 // ── Response dari GET /posts/:slug (detail) ───────────────────────────────────
 export interface PostDetail extends PostSummary {
   content: string;
   resources: PostResource[];
+  series?: PostSeriesContext | null;
+}
+
+// ── Series (Case Studies / Article Playlist) ──────────────────────────────────
+export interface SeriesSummary {
+  id: string;
+  title: string;
+  slug: string;
+  description: string;
+  coverImage: string | null;
+  category: PostCategory;
+  status: PostStatus;
+  featured: boolean;
+  totalPosts: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SeriesDetailItem {
+  order: number;
+  post: {
+    id: string;
+    title: string;
+    slug: string;
+    excerpt: string;
+    coverImage: string | null;
+    category: PostCategory;
+    status: PostStatus;
+    publishedAt: string | null;
+    createdAt: string;
+  };
+}
+
+export interface SeriesDetail extends Omit<SeriesSummary, 'totalPosts'> {
+  totalParts: number;
+  parts: SeriesDetailItem[];
 }
 
 // ── Response dari GET /tags ───────────────────────────────────────────────────

@@ -23,6 +23,26 @@ export const BLOG_NAV_ITEMS: NavItem[] = [
     viewAllHref: "/articles",
     viewAllLabel: "View all articles",
   },
+  {
+    type: "dropdown",
+    label: "Series",
+    items: [
+      {
+        title: "Development",
+        description: "Multi-part engineering deep dives and case studies",
+        icon: Code2,
+        href: "/series?category=development",
+      },
+      {
+        title: "Creativity",
+        description: "Sequential design explorations and visual walkthroughs",
+        icon: Palette,
+        href: "/series?category=creativity",
+      },
+    ],
+    viewAllHref: "/series",
+    viewAllLabel: "View all series",
+  },
   { type: "link", label: "About", href: "/about" },
 ];
 
