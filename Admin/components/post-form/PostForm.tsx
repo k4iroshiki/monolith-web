@@ -56,7 +56,22 @@ const postSchema = z.object({
   resources: z.array(resourceSchema).max(MAX_RESOURCES).optional(),
 });
 
-type PostFormValues = z.infer<typeof postSchema>;
+interface PostFormValues {
+  title: string;
+  slug: string;
+  excerpt: string;
+  content: string;
+  coverImage?: string;
+  category: PostCategory;
+  status: PostStatus;
+  featured: boolean;
+  tagSlugs?: string;
+  resources?: {
+    type: ResourceType;
+    url: string;
+    description?: string;
+  }[];
+}
 
 // ── Props ──────────────────────────────────────────────────────────────────────
 
@@ -81,7 +96,7 @@ export function PostForm({ initialData }: PostFormProps) {
     control,
     formState: { errors, isSubmitting },
   } = useForm<PostFormValues>({
-    resolver: zodResolver(postSchema),
+    resolver: zodResolver(postSchema) as any,
     defaultValues: {
       title:      initialData?.title ?? '',
       slug:       initialData?.slug ?? '',
