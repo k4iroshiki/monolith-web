@@ -182,6 +182,58 @@ export class PostsService {
     return ResponseHelper.paginated(data.map(this.attachReadTime), meta);
   }
 
+  // ── Resolve Series Navigation Context ───────────────────────────────────────
+  private async resolveSeriesContext(postId: string) {
+    const seriesItem = await this.prisma.seriesPost.findFirst({
+      where: { postId },
+      include: {
+        series: {
+          include: {
+            posts: {
+              orderBy: { order: 'asc' },
+              include: {
+                post: {
+                  select: {
+                    id: true,
+                    title: true,
+                    slug: true,
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    });
+
+    if (!seriesItem || !seriesItem.series) {
+      return null;
+    }
+
+    const { series, order } = seriesItem;
+    const allParts = series.posts.map((sp) => ({
+      order: sp.order,
+      id: sp.post.id,
+      title: sp.post.title,
+      slug: sp.post.slug,
+    }));
+
+    const currentIndex = allParts.findIndex((p) => p.order === order);
+    const prevPart = currentIndex > 0 ? allParts[currentIndex - 1] : null;
+    const nextPart = currentIndex < allParts.length - 1 ? allParts[currentIndex + 1] : null;
+
+    return {
+      id: series.id,
+      title: series.title,
+      slug: series.slug,
+      currentOrder: order,
+      totalParts: allParts.length,
+      previousPost: prevPart ? { title: prevPart.title, slug: prevPart.slug } : null,
+      nextPost: nextPart ? { title: nextPart.title, slug: nextPart.slug } : null,
+      parts: allParts,
+    };
+  }
+
   // ── Get one post by slug — public ──────────────────────────────────────────
   async findBySlug(slug: string) {
     const post = await this.prisma.post.findUnique({
@@ -196,7 +248,12 @@ export class PostsService {
       throw new ResourceNotFoundException('Post', slug);
     }
 
-    return ResponseHelper.success(this.attachReadTime(post));
+    const seriesContext = await this.resolveSeriesContext(post.id);
+
+    return ResponseHelper.success({
+      ...this.attachReadTime(post),
+      series: seriesContext,
+    });
   }
 
   // ── Get one post by slug — admin (semua status) ────────────────────────────
@@ -207,7 +264,13 @@ export class PostsService {
     });
 
     if (!post) throw new ResourceNotFoundException('Post', slug);
-    return ResponseHelper.success(this.attachReadTime(post));
+
+    const seriesContext = await this.resolveSeriesContext(post.id);
+
+    return ResponseHelper.success({
+      ...this.attachReadTime(post),
+      series: seriesContext,
+    });
   }
 
   // ── Update post (admin) ────────────────────────────────────────────────────

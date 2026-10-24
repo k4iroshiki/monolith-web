@@ -36,6 +36,7 @@ import { ReportModule } from './modules/reports/report.module';
 import { HealthModule } from './modules/health/health.module';
 import { PostsModule } from './modules/posts/posts.module';
 import { TagsModule } from './modules/tags/tags.module';
+import { SeriesModule } from './modules/series/series.module';
 
 @Module({
   imports: [
@@ -88,6 +89,7 @@ import { TagsModule } from './modules/tags/tags.module';
     HealthModule,
     PostsModule,
     TagsModule,
+    SeriesModule,
   ],
   providers: [
     PrismaService,
