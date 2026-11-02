@@ -75,14 +75,31 @@ export async function uploadImageBrowser(file: File): Promise<{ url: string; pub
   const formData = new FormData();
   formData.append('file', file);
 
-  const res = await fetch(`${API_URL}/upload/image`, {
-    method: 'POST',
-    headers: {
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      // Content-Type TIDAK di-set — browser otomatis set multipart boundary
-    },
-    body: formData,
-  });
+  // Timeout 60s — file max 5MB, 60s cukup bahkan di koneksi lambat.
+  // AbortController memastikan fetch tidak gantung selamanya kalau Server hang.
+  const controller = new AbortController();
+  const timeoutMs = 60_000;
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}/upload/image`, {
+      method: 'POST',
+      signal: controller.signal,
+      headers: {
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        // Content-Type TIDAK di-set — browser otomatis set multipart boundary
+      },
+      body: formData,
+    });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      throw new Error(`Upload timed out after ${timeoutMs / 1000}s`);
+    }
+    throw new Error('Network error during upload');
+  } finally {
+    clearTimeout(timeoutId);
+  }
 
   if (!res.ok) {
     const error = await res.json().catch(() => ({ message: res.statusText }));

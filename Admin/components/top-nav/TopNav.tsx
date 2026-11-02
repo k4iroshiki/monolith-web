@@ -12,7 +12,6 @@ const NAV_ITEMS = [
   { href: '/articles',  label: 'Articles' },
   { href: '/series',    label: 'Series' },
   { href: '/contacts',  label: 'Contacts' },
-  { href: '/reports',   label: 'Reports' },
 ];
 
 interface TopNavProps {

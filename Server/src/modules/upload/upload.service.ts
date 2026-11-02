@@ -13,11 +13,17 @@ export class CloudinaryService implements OnModuleInit {
 
   constructor(private readonly configService: ConfigService) {}
 
+  // Upload timeout dalam milidetik (default 120s — lebih longgar dari SDK default 60s)
+  private readonly uploadTimeoutMs = 120_000;
+
   onModuleInit(): void {
     cloudinary.config({
       cloud_name: this.configService.get<string>('cloudinary.cloudName'),
       api_key: this.configService.get<string>('cloudinary.apiKey'),
       api_secret: this.configService.get<string>('cloudinary.apiSecret'),
+      // Override SDK default timeout (60s) — beri waktu lebih untuk file besar
+      // di koneksi lambat tanpa membuat client menunggu terlalu lama.
+      timeout: this.uploadTimeoutMs,
     });
     this.logger.log('Cloudinary configured');
   }
@@ -28,6 +34,17 @@ export class CloudinaryService implements OnModuleInit {
     folder = 'portfolio',
   ): Promise<UploadResponseDto> {
     return new Promise((resolve, reject) => {
+      let settled = false;
+
+      // Safety net: kalau callback tidak pernah dipanggil (mis. network stall),
+      // reject setelah uploadTimeoutMs supaya Promise tidak gantung selamanya.
+      const timer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        uploadStream.destroy(new Error('Cloudinary upload timed out'));
+        reject(new Error(`Cloudinary upload timed out after ${this.uploadTimeoutMs}ms`));
+      }, this.uploadTimeoutMs);
+
       const uploadStream = cloudinary.uploader.upload_stream(
         {
           folder,
@@ -37,6 +54,10 @@ export class CloudinaryService implements OnModuleInit {
           ],
         },
         (error: any, result: UploadApiResponse) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+
           if (error) {
             this.logger.error(`Upload failed: ${error.message}`);
             return reject(new Error(`Cloudinary upload failed: ${error.message}`));
@@ -51,6 +72,17 @@ export class CloudinaryService implements OnModuleInit {
           });
         },
       );
+
+      // Tangani stream-level errors (network reset, DNS failure, dll).
+      // Tanpa ini, error pada stream tidak memicu callback dan Promise gantung.
+      uploadStream.on('error', (streamError: Error) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        this.logger.error(`Stream error during upload: ${streamError.message}`);
+        reject(new Error(`Cloudinary stream error: ${streamError.message}`));
+      });
+
       uploadStream.end(file.buffer);
     });
   }
