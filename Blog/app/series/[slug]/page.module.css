@@ -253,7 +253,7 @@
 }
 
 .partLink:hover {
-  background-color: var(--color-muted);
+  background-color: var(--color-muted-hover);
 }
 
 .partOrder {
