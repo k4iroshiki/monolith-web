@@ -310,6 +310,13 @@
   border-color: rgba(245, 185, 66, 0.22);
 }
 
+/* Status: ACTIVE — Amber (same as ONGOING per AGENTS.md badge spec) */
+.badge--active {
+  color: #F5B942;
+  background-color: rgba(245, 185, 66, 0.1);
+  border-color: rgba(245, 185, 66, 0.22);
+}
+
 /* Category: Development — Slate Indigo */
 .badge--development {
   color: #5C6BC0;
@@ -317,8 +324,8 @@
   border-color: rgba(92, 107, 192, 0.18);
 }
 
-/* Category: Design — Soft Violet-Indigo */
-.badge--design {
+/* Category: Creativity — Soft Violet-Indigo */
+.badge--creativity {
   color: #8676D9;
   background-color: rgba(134, 118, 217, 0.08);
   border-color: rgba(134, 118, 217, 0.18);

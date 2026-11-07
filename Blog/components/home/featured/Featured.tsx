@@ -9,52 +9,21 @@ import styles from './Featured.module.css';
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 export interface FeaturedArticle {
+  id: string;
   title: string;
   excerpt: string;
-  category: 'Development' | 'Design';
-  status: 'RESOLVED' | 'ONGOING';
-  date: string;
-  slug: string;
-  coverImage?: string;
+  category: 'Development' | 'Creativity';
+  status: 'RESOLVED' | 'ONGOING' | 'ACTIVE';
+  date: string;        // pre-formatted, e.g. "Aug 12"
+  slug: string;        // bare slug only — Link href assembled in component
+  coverImage?: string | null;
 }
 
 interface FeaturedProps {
-  articles?: FeaturedArticle[];
+  articles: FeaturedArticle[];
   autoplayInterval?: number;
   enableAutoplay?: boolean;
 }
-
-// ─── Static mock data (replaced by real API data when available) ──────────────
-
-const MOCK_ARTICLES: FeaturedArticle[] = [
-  {
-    title: 'Rethinking the Monorepo: How We Unified Three Apps Without Turborepo',
-    excerpt:
-      'The trade-offs of npm workspaces over orchestration tools — what we gained in simplicity, and what we had to handle ourselves.',
-    category: 'Development',
-    status: 'RESOLVED',
-    date: 'Aug 12',
-    slug: '/articles/monorepo-npm-workspaces',
-  },
-  {
-    title: 'Designing a Badge System That Actually Communicates State',
-    excerpt:
-      'Two independent color axes, one coherent visual language. How dual-axis badge design prevents ambiguity at a glance.',
-    category: 'Design',
-    status: 'RESOLVED',
-    date: 'Jul 28',
-    slug: '/articles/dual-axis-badge-system',
-  },
-  {
-    title: 'NestJS Module Boundaries: Keeping Server Logic From Bleeding',
-    excerpt:
-      'A practical guide to enforcing strict module separation in a NestJS API that serves multiple front-ends simultaneously.',
-    category: 'Development',
-    status: 'ONGOING',
-    date: 'Aug 5',
-    slug: '/articles/nestjs-module-boundaries',
-  },
-];
 
 // ─── Placeholder Pattern (SVG, bukan kotak abu polos) ─────────────────────────
 
@@ -64,6 +33,9 @@ function PlaceholderPattern({ category }: { category: FeaturedArticle['category'
     category === 'Development'
       ? 'rgba(92,107,192,0.08)'
       : 'rgba(134,118,217,0.08)';
+
+  // ─── Note: the else branch covers 'Creativity' — same color family as the
+  // ─── former 'Design' label, just renamed to match the PostCategory enum.
 
   return (
     <div className={styles.placeholder} style={{ backgroundColor: bgColor }}>
@@ -211,9 +183,9 @@ function FeaturedCard({ article, onPrev, onNext, showTapZones }: FeaturedCardPro
           <time className={`${styles.cardDate} font-mono`}>{article.date}</time>
 
           <Link
-            href={article.slug}
+            href={`/articles/${article.slug}`}
             className={styles.cardCta}
-            id={`read-article-${article.slug.replace(/\//g, '-').replace(/^-/, '')}`}
+            id={`read-article-${article.slug.replace(/\//g, '-')}`}
           >
             <span>Read article</span>
             <ArrowRight size={15} className={styles.cardCtaIcon} aria-hidden="true" />
@@ -227,7 +199,7 @@ function FeaturedCard({ article, onPrev, onNext, showTapZones }: FeaturedCardPro
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 export function Featured({
-  articles = MOCK_ARTICLES,
+  articles,
   autoplayInterval = 6000,
   enableAutoplay = true,
 }: FeaturedProps) {
