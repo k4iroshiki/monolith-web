@@ -3,79 +3,64 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Layers } from 'lucide-react';
 import styles from './Category.module.css';
 
 /**
- * FeaturedArticles / Category Section — Blog Home
+ * Series Showcase Section — Blog Home
  * ─────────────────────────────────────────────────────────────────────────
- * Featured/top articles grouped into two categories (Development, Creativity),
- * switched via a tab control — the "typical blog homepage" pattern requested.
+ * Featured series grouped into two categories (Development, Creativity),
+ * switched via a tab control. Each card shows series title, description,
+ * part count, status badge, and cover image (if available).
  *
- * ⚠️ SCHEMA ASSUMPTION
- * `Database/prisma/schema.prisma` → model `Post` (per AGENTS.md Bab 5) currently
- * only has: id, title, slug, content, coverImage, published, createdAt, updatedAt.
- * It does NOT yet have `category`, `excerpt`, or `readTimeMinutes`.
- * This component assumes those fields will exist on the API response (Blog never
- * touches Prisma directly — always via NEXT_PUBLIC_API_URL, per AGENTS.md Bab 1/7).
- * Until the schema/API catches up, pass mapped/derived values from the parent,
- * e.g. `excerpt: post.content.slice(0, 140)`.
+ * Data comes from getFeaturedSeries() → GET /series?featured=true
+ * Blog never touches Prisma directly — always via NEXT_PUBLIC_API_URL
+ * (per AGENTS.md Bab 1/7).
  *
- * USAGE (Server Component parent, e.g. Blog/app/page.tsx):
- *
- *   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/posts/featured`);
- *   const posts: FeaturedArticle[] = await res.json();
- *   return <CategorySection articles={posts} />;
- *
- * Color tokens reused from DESIGN-SYSTEM.md Bab 2 (no new ad-hoc colors):
+ * Color tokens (per DESIGN-SYSTEM.md Bab 2):
  *   development → Slate Indigo #5C6BC0
- *   creativity  → Soft Violet-Indigo #8676D9 (warmer tint, same accent family)
- *   status RESOLVED → #5C6BC0 · ONGOING → Amber #F5B942
+ *   creativity  → Soft Violet-Indigo #8676D9
+ *   status RESOLVED → #5C6BC0 · ONGOING → Amber #F5B942 · ACTIVE → Amber #F5B942
  */
 
-export type ArticleCategory = 'development' | 'creativity';
-export type ArticleStatus = 'RESOLVED' | 'ONGOING';
+export type SeriesCategory = 'development' | 'creativity';
+export type SeriesStatus = 'ACTIVE' | 'ONGOING' | 'RESOLVED';
 
-export interface FeaturedArticle {
+export interface SeriesCardData {
   id: string;
   slug: string;
   title: string;
-  excerpt: string;
-  category: ArticleCategory;
-  status: ArticleStatus;
-  publishedAt: string; // ISO date string
-  readTimeMinutes?: number;
+  description: string;
+  category: SeriesCategory;
+  status: SeriesStatus;
+  totalParts: number;
   coverImage?: string | null;
+  updatedAt: string; // ISO date string
 }
 
-interface CategoryProps {
-  articles: FeaturedArticle[];
-  /** True while the parent is fetching from the Server API. */
-  isLoading?: boolean;
-  /** True if the fetch to the Server API failed. */
-  hasError?: boolean;
-  /** Called when the visitor taps "TRY AGAIN" in the error state. */
-  onRetry?: () => void;
+interface CategorySectionProps {
+  series: SeriesCardData[];
   /** Max cards shown per category. Defaults to 3. */
   maxPerCategory?: number;
-  /** Link target for "view all" — defaults to the archive/category index. */
+  /** Link target for "view all". Defaults to /series. */
   archiveHref?: string;
 }
 
-const TABS: ArticleCategory[] = ['development', 'creativity'];
+const TABS: SeriesCategory[] = ['development', 'creativity'];
 
-const CATEGORY_META: Record<ArticleCategory, { label: string; accent: string }> = {
+const CATEGORY_META: Record<SeriesCategory, { label: string; accent: string }> = {
   development: { label: 'Development', accent: 'var(--color-development)' },
   creativity: { label: 'Creativity', accent: 'var(--color-design)' },
 };
 
-const STATUS_META: Record<ArticleStatus, { label: string; color: string }> = {
-  RESOLVED: { label: 'RESOLVED', color: 'var(--color-badge-completed)' },
+const STATUS_META: Record<SeriesStatus, { label: string; color: string }> = {
+  ACTIVE: { label: 'ACTIVE', color: 'var(--color-badge-active)' },
   ONGOING: { label: 'ONGOING', color: 'var(--color-badge-active)' },
+  RESOLVED: { label: 'RESOLVED', color: 'var(--color-badge-completed)' },
 };
 
-const ENTRANCE = { duration: 0.2, ease: [0.16, 1, 0.3, 1] as const }; // Snappy Entrance token
-const EXIT = { duration: 0.18, ease: [0.4, 0, 1, 1] as const }; // Exit token
+const ENTRANCE = { duration: 0.2, ease: [0.16, 1, 0.3, 1] as const };
+const EXIT = { duration: 0.18, ease: [0.4, 0, 1, 1] as const };
 
 function formatDate(iso: string) {
   try {
@@ -90,81 +75,74 @@ function formatDate(iso: string) {
 }
 
 export default function CategorySection({
-  articles,
-  isLoading = false,
-  hasError = false,
-  onRetry,
+  series,
   maxPerCategory = 3,
-  archiveHref = '/archive',
-}: CategoryProps) {
-  const [activeTab, setActiveTab] = useState<ArticleCategory>('development');
+  archiveHref = '/series',
+}: CategorySectionProps) {
+  const [activeTab, setActiveTab] = useState<SeriesCategory>('development');
 
   const filtered = useMemo(
-    () => articles.filter((article) => article.category === activeTab).slice(0, maxPerCategory),
-    [articles, activeTab, maxPerCategory]
+    () => series.filter((s) => s.category === activeTab).slice(0, maxPerCategory),
+    [series, activeTab, maxPerCategory]
   );
 
   const categoryCounts = useMemo(() => {
-  return articles.reduce<Record<ArticleCategory, number>>(
-    (acc, article) => {
-      acc[article.category] = (acc[article.category] ?? 0) + 1;
-      return acc;
-    },
-    { development: 0, creativity: 0 }
-  );
-}, [articles]);
+    return series.reduce<Record<SeriesCategory, number>>(
+      (acc, s) => {
+        acc[s.category] = (acc[s.category] ?? 0) + 1;
+        return acc;
+      },
+      { development: 0, creativity: 0 }
+    );
+  }, [series]);
 
   return (
-    <section className={styles.section} aria-labelledby="featured-articles-heading">
+    <section className={styles.section} aria-labelledby="series-showcase-heading">
       <div className={styles.topRule} aria-hidden="true" />
       <div className={styles.header}>
         <div>
-          <p className={`${styles.eyebrow} font-mono`}>BY TOPIC</p>
-          <h2 id="featured-articles-heading" className={`${styles.title} font-zzz`}>
-            Explore the Journal
+          <p className={`${styles.eyebrow} font-mono`}>SERIES</p>
+          <h2 id="series-showcase-heading" className={`${styles.title} font-zzz`}>
+            Series Collections
           </h2>
         </div>
 
         <Link href={archiveHref} className={`${styles.viewAll} font-mono`}>
-          <span>VIEW ARCHIVE</span>
+          <span>VIEW ALL</span>
           <ArrowUpRight size={16} className={styles.viewAllArrow} aria-hidden="true" />
         </Link>
       </div>
 
-      <div className={styles.tabs} role="tablist" aria-label="Filter featured articles by category">
-{TABS.map((tab) => {
-  const meta = CATEGORY_META[tab];
-  const isActive = tab === activeTab;
-  return (
-    <button
-      key={tab}
-      type="button"
-      role="tab"
-      aria-selected={isActive}
-      className={`${styles.tab} font-mono ${isActive ? styles.tabActive : ''}`}
-      onClick={() => setActiveTab(tab)}
-      style={{ '--tab-accent': meta.accent } as CSSProperties}
-    >
-      {meta.label}
-      <span className={styles.tabCount}>{categoryCounts[tab]}</span>
-      {isActive && (
-        <motion.span
-          layoutId="category-tab-indicator"
-          className={styles.tabIndicator}
-          transition={ENTRANCE}
-        />
-      )}
-    </button>
-  );
-})}
+      <div className={styles.tabs} role="tablist" aria-label="Filter series by category">
+        {TABS.map((tab) => {
+          const meta = CATEGORY_META[tab];
+          const isActive = tab === activeTab;
+          return (
+            <button
+              key={tab}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              className={`${styles.tab} font-mono ${isActive ? styles.tabActive : ''}`}
+              onClick={() => setActiveTab(tab)}
+              style={{ '--tab-accent': meta.accent } as CSSProperties}
+            >
+              {meta.label}
+              <span className={styles.tabCount}>{categoryCounts[tab]}</span>
+              {isActive && (
+                <motion.span
+                  layoutId="category-tab-indicator"
+                  className={styles.tabIndicator}
+                  transition={ENTRANCE}
+                />
+              )}
+            </button>
+          );
+        })}
       </div>
 
       <div className={styles.body}>
-        {hasError ? (
-          <ErrorState onRetry={onRetry} />
-        ) : isLoading ? (
-          <LoadingState count={maxPerCategory} />
-        ) : filtered.length === 0 ? (
+        {filtered.length === 0 ? (
           <EmptyState categoryLabel={CATEGORY_META[activeTab].label} />
         ) : (
           <AnimatePresence mode="wait">
@@ -180,8 +158,8 @@ export default function CategorySection({
               animate="animate"
               exit="exit"
             >
-              {filtered.map((article, index) => (
-                <ArticleCard key={article.id} article={article} index={index} />
+              {filtered.map((item, index) => (
+                <SeriesCard key={item.id} series={item} index={index} />
               ))}
             </motion.div>
           </AnimatePresence>
@@ -191,9 +169,9 @@ export default function CategorySection({
   );
 }
 
-function ArticleCard({ article, index }: { article: FeaturedArticle; index: number }) {
-  const catMeta = CATEGORY_META[article.category];
-  const statusMeta = STATUS_META[article.status];
+function SeriesCard({ series, index }: { series: SeriesCardData; index: number }) {
+  const catMeta = CATEGORY_META[series.category];
+  const statusMeta = STATUS_META[series.status];
 
   return (
     <motion.article
@@ -203,7 +181,7 @@ function ArticleCard({ article, index }: { article: FeaturedArticle; index: numb
       animate={{ opacity: 1, y: 0 }}
       transition={{ ...ENTRANCE, delay: index * 0.05 }}
     >
-      <Link href={`/articles/${article.slug}`} className={styles.cardLink}>
+      <Link href={`/series/${series.slug}`} className={styles.cardLink}>
         <div className={styles.cardHeader}>
           <span
             className={`${styles.badgeStatus} font-mono`}
@@ -214,19 +192,24 @@ function ArticleCard({ article, index }: { article: FeaturedArticle; index: numb
           <span className={`${styles.badgeCategory} font-mono`}>{catMeta.label.toUpperCase()}</span>
         </div>
 
-        {article.coverImage ? (
+        {series.coverImage ? (
           <div className={styles.cardMedia}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={article.coverImage} alt="" className={styles.cardImage} loading="lazy" />
+            <img src={series.coverImage} alt="" className={styles.cardImage} loading="lazy" />
           </div>
         ) : null}
 
-        <h3 className={`${styles.cardTitle} font-zzz`}>{article.title}</h3>
-        <p className={`${styles.cardExcerpt} font-body`}>{article.excerpt}</p>
+        <h3 className={`${styles.cardTitle} font-zzz`}>{series.title}</h3>
+        <p className={`${styles.cardExcerpt} font-body`}>{series.description}</p>
 
         <div className={styles.cardFooter}>
           <span className={`${styles.cardMeta} font-mono`}>
-            {formatDate(article.publishedAt)}
+            <span className={styles.partCount}>
+              <Layers size={12} />
+              {series.totalParts} {series.totalParts === 1 ? 'part' : 'parts'}
+            </span>
+            <span className={styles.metaDot} aria-hidden="true">·</span>
+            {formatDate(series.updatedAt)}
           </span>
           <ArrowRight size={16} className={styles.cardAction} aria-hidden="true" />
         </div>
@@ -235,43 +218,12 @@ function ArticleCard({ article, index }: { article: FeaturedArticle; index: numb
   );
 }
 
-function LoadingState({ count }: { count: number }) {
-  return (
-    <div className={styles.grid} aria-hidden="true">
-      {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className={styles.skeletonCard}>
-          <div className={styles.skeletonBadgeRow}>
-            <span className={styles.skeletonPill} />
-            <span className={styles.skeletonPill} />
-          </div>
-          <span className={styles.skeletonLine} style={{ width: '85%' }} />
-          <span className={styles.skeletonLine} style={{ width: '60%' }} />
-          <span className={styles.skeletonLineSm} style={{ width: '40%' }} />
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function EmptyState({ categoryLabel }: { categoryLabel: string }) {
   return (
     <div className={styles.stateBox} role="status">
       <p className={`${styles.stateText} font-mono`}>
-        No articles found for {categoryLabel}. Try another category.
+        No series found for {categoryLabel}. Try another category.
       </p>
-    </div>
-  );
-}
-
-function ErrorState({ onRetry }: { onRetry?: () => void }) {
-  return (
-    <div className={styles.stateBox} role="alert">
-      <p className={`${styles.stateText} font-mono`}>Couldn&apos;t load featured articles right now.</p>
-      {onRetry && (
-        <button type="button" className={`${styles.retryButton} font-mono`} onClick={onRetry}>
-          TRY AGAIN
-        </button>
-      )}
     </div>
   );
 }
