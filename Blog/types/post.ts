@@ -44,6 +44,7 @@ export interface PostSummary {
   category: PostCategory;
   status: PostStatus;
   featured: boolean;
+  expectedDate: string | null;  // Tanggal rilis yang dijadwalkan (untuk artikel ONGOING)
   tags: PostTag[];
   readTime: string;       // dihitung Server dari panjang content
   publishedAt: string | null;

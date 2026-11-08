@@ -134,6 +134,7 @@ model Post {
   category    PostCategory
   status      PostStatus   @default(DRAFT)
   featured    Boolean      @default(false)
+  expectedDate DateTime?   @map("expected_date")  // Tanggal rilis yang dijadwalkan untuk artikel ONGOING
   resources   Json[]       @default([])
   tags        Tag[]        @relation("PostTags")
   seriesPosts SeriesPost[]

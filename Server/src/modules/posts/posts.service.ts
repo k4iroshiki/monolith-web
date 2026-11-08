@@ -84,6 +84,7 @@ export class PostsService {
         category: dto.category,
         status: dto.status ?? PostStatus.DRAFT,
         featured: dto.featured ?? false,
+        expectedDate: dto.expectedDate ? new Date(dto.expectedDate) : null,
         resources: (dto.resources as any[]) ?? [],
         publishedAt:
           dto.status === PostStatus.ACTIVE ||
@@ -303,6 +304,7 @@ export class PostsService {
         ...(dto.category !== undefined && { category: dto.category }),
         ...(dto.status !== undefined && { status: dto.status }),
         ...(dto.featured !== undefined && { featured: dto.featured }),
+        ...(dto.expectedDate !== undefined && { expectedDate: dto.expectedDate ? new Date(dto.expectedDate) : null }),
         ...(dto.resources !== undefined && { resources: dto.resources as any[] }),
         ...(isBeingPublished && { publishedAt: new Date() }),
         ...(dto.tagSlugs !== undefined && {

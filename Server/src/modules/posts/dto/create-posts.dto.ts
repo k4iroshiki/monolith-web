@@ -7,6 +7,7 @@ import {
   ArrayMaxSize,
   IsArray,
   IsBoolean,
+  IsDateString,
   IsEnum,
   IsOptional,
   IsString,
@@ -126,6 +127,14 @@ export class CreatePostDto {
   @IsOptional()
   @IsBoolean()
   featured?: boolean;
+
+  @ApiPropertyOptional({
+    description: 'Expected release date for ONGOING articles (ISO 8601)',
+    example: '2026-12-01T00:00:00.000Z',
+  })
+  @IsOptional()
+  @IsDateString()
+  expectedDate?: string;
 
   @ApiPropertyOptional({
     description: 'Tag slugs to attach to this post',
