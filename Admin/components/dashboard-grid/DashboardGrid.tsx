@@ -62,7 +62,6 @@ interface DashboardGridProps {
 /* ─── Constants & helpers ───────────────────────────────────────────────── */
 
 const ROUTE_NEW_PROJECT = '/projects/new';
-const ROUTE_NEW_REPORT = '/reports/new';
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ');
 
@@ -504,9 +503,6 @@ export function DashboardGrid({
                 <div className={styles.actionGrid}>
                   <Link href={ROUTE_NEW_PROJECT} className={cx(styles.actionBtn, styles.actionPrimary, 'font-zzz')}>
                     <Plus size={18} strokeWidth={2.5} /> New Project
-                  </Link>
-                  <Link href={ROUTE_NEW_REPORT} className={cx(styles.actionBtn, styles.actionMuted, 'font-zzz')}>
-                    <FileText size={18} /> Write Report
                   </Link>
                   <button
                     type="button"
