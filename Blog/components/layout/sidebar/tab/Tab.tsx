@@ -1,11 +1,16 @@
 "use client";
 
 import { useState } from 'react';
-import { Sidebar } from '../Sidebar';
+import { Sidebar, type UpcomingArticle, type LatestArticle } from '../Sidebar';
 import { TopMobile } from '../tab-mobile/TabMobile';
 import styles from './Tab.module.css';
 
-export function JournalTab() {
+interface JournalTabProps {
+  latestArticles: LatestArticle[];
+  upcomingArticles: UpcomingArticle[];
+}
+
+export function JournalTab({ latestArticles, upcomingArticles }: JournalTabProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const onOpen = () => setIsOpen(true);
@@ -30,7 +35,12 @@ export function JournalTab() {
       <TopMobile isOpen={isOpen} onOpen={onOpen} />
 
       {/* Panel — controlled dari sini */}
-      <Sidebar isOpen={isOpen} onClose={onClose} />
+      <Sidebar
+        isOpen={isOpen}
+        onClose={onClose}
+        latestArticles={latestArticles}
+        upcomingArticles={upcomingArticles}
+      />
     </>
   );
 }

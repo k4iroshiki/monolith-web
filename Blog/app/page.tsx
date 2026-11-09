@@ -3,7 +3,7 @@ import { JournalTab } from "@/components/layout/sidebar/tab/Tab";
 import { Featured, type FeaturedArticle } from "@/components/home/featured/Featured";
 import { ShortAbout } from "@/components/home/short-about/ShortAbout";
 import CategorySection, { type SeriesCardData } from "@/components/home/category-section/Category";
-import { getFeaturedPosts } from "@/lib/api/posts";
+import { getFeaturedPosts, getPosts } from "@/lib/api/posts";
 import { getFeaturedSeries } from "@/lib/api/series";
 import type { PostSummary, SeriesSummary } from "@/types/post";
 
@@ -61,10 +61,11 @@ function mapToSeriesCards(series: SeriesSummary[]): SeriesCardData[] {
 }
 
 export default async function Home() {
-  // ── Featured carousel + Series showcase (real API data, parallel) ────────
-  const [featuredRes, seriesRes] = await Promise.allSettled([
+  // ── Featured carousel + Series showcase + Sidebar data (parallel) ────────
+  const [featuredRes, seriesRes, postsRes] = await Promise.allSettled([
     getFeaturedPosts(5),
     getFeaturedSeries(6),
+    getPosts({ limit: 10, sortBy: 'publishedAt', sortOrder: 'desc' }),
   ]);
 
   const featuredArticles =
@@ -77,9 +78,40 @@ export default async function Home() {
       ? mapToSeriesCards(seriesRes.value.data ?? [])
       : [];
 
+  // ── Sidebar: split latest (ACTIVE/RESOLVED) and upcoming (ONGOING) ───────
+  const allPosts = postsRes.status === 'fulfilled' ? (postsRes.value.data ?? []) : [];
+
+  const formatDateShort = (iso: string) =>
+    new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short' }).format(new Date(iso));
+
+  const sidebarLatest = allPosts
+    .filter((p) => p.status === 'ACTIVE' || p.status === 'RESOLVED')
+    .slice(0, 2)
+    .map((p) => ({
+      id: p.id,
+      title: p.title,
+      slug: p.slug,
+      status: p.status as 'RESOLVED' | 'ACTIVE',
+      publishedAt: formatDateShort(p.publishedAt ?? p.createdAt),
+      imageUrl: p.coverImage ?? undefined,
+    }));
+
+  const sidebarUpcoming = allPosts
+    .filter((p) => p.status === 'ONGOING')
+    .slice(0, 2)
+    .map((p) => ({
+      id: p.id,
+      title: p.title,
+      expectedDate: p.expectedDate ? formatDateShort(p.expectedDate) : 'Soon',
+      imageUrl: p.coverImage ?? undefined,
+    }));
+
   return (
     <>
-      <JournalTab />
+      <JournalTab
+        latestArticles={sidebarLatest}
+        upcomingArticles={sidebarUpcoming}
+      />
       <Hero />
       {featuredArticles.length > 0 && <Featured articles={featuredArticles} />}
       <ShortAbout />

@@ -5,16 +5,18 @@ import Link from 'next/link';
 import { X, Search, ArrowUpRight } from 'lucide-react';
 import styles from './Sidebar.module.css';
 
-interface UpcomingArticle {
+export interface UpcomingArticle {
+  id: string;
   title: string;
   expectedDate: string;
   imageUrl?: string;
 }
 
-interface LatestArticle {
+export interface LatestArticle {
+  id: string;
   title: string;
   slug: string;
-  status: 'RESOLVED' | 'ONGOING';
+  status: 'RESOLVED' | 'ONGOING' | 'ACTIVE';
   publishedAt: string;
   imageUrl?: string;
 }
@@ -22,35 +24,15 @@ interface LatestArticle {
 interface SidebarProps {
   isOpen: boolean;
   onClose: () => void;
-  upcomingArticles?: UpcomingArticle[];
-  latestArticles?: LatestArticle[];
+  upcomingArticles: UpcomingArticle[];
+  latestArticles: LatestArticle[];
 }
-
-const DEFAULT_UPCOMING: UpcomingArticle[] = [
-  { title: 'Rebuilding the auth flow from scratch', expectedDate: 'Aug 22' },
-  { title: 'What broke when we moved to Turbopack', expectedDate: 'Aug 28' },
-];
-
-const DEFAULT_LATEST: LatestArticle[] = [
-  {
-    title: 'Notes on structuring a monorepo UI package',
-    slug: '/articles/monorepo-ui-package',
-    status: 'RESOLVED',
-    publishedAt: 'Aug 12',
-  },
-  {
-    title: 'Why our dashboard skeleton mirrors the real layout',
-    slug: '/articles/skeleton-loading-states',
-    status: 'ONGOING',
-    publishedAt: 'Aug 8',
-  },
-];
 
 export function Sidebar({
   isOpen,
   onClose,
-  upcomingArticles = DEFAULT_UPCOMING,
-  latestArticles = DEFAULT_LATEST,
+  upcomingArticles,
+  latestArticles,
 }: SidebarProps) {
   useEffect(() => {
     if (!isOpen) return;
@@ -110,7 +92,7 @@ export function Sidebar({
             <span className={`${styles.sectionLabel} font-mono`}>Upcoming</span>
             <div className={styles.upcomingList}>
               {upcomingArticles.map((item) => (
-                <div key={item.title} className={styles.upcomingItem}>
+                <div key={item.id} className={styles.upcomingItem}>
                   <div className={styles.cardThumb}>
                     {item.imageUrl ? (
                       <img src={item.imageUrl} alt="" className={styles.cardThumbImg} />
@@ -132,7 +114,7 @@ export function Sidebar({
             <span className={`${styles.sectionLabel} font-mono`}>Latest</span>
             <div className={styles.latestList}>
               {latestArticles.map((item) => (
-                <Link key={item.slug} href={item.slug} onClick={onClose} className={styles.latestItem}>
+                <Link key={item.id} href={`/articles/${item.slug}`} onClick={onClose} className={styles.latestItem}>
                   <div className={styles.cardThumb}>
                     {item.imageUrl ? (
                       <img src={item.imageUrl} alt="" className={styles.cardThumbImg} />
