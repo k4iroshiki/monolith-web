@@ -1,4 +1,4 @@
-# KairoshiPortfolio — Monorepo
+# Portfolio — Monorepo
 
 > **High-Performance Proxy Terminal & Portfolio Monorepo**  
 > An engineering showcase, technical blog portal, and administrative control center orchestrated with native npm workspaces.
