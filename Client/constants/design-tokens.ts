@@ -13,11 +13,12 @@ export const COLORS = {
     surface: "#1A1B20",
     elevated: "#22242A",
   },
-  accent: {
-    DEFAULT: "#14B8A6",
-    bright: "#00F5FF",
-    muted: "#0D8A7D",
-    glow: "#14B8A620",
+  prima: {
+    DEFAULT: "#FD8A34",
+    hover: "#FC7A1E",
+    muted: "rgba(253, 138, 52, 0.12)",
+    border: "rgba(253, 138, 52, 0.25)",
+    glow: "rgba(253, 138, 52, 0.20)",
   },
   text: {
     primary: "#FFFFFF",
@@ -26,18 +27,27 @@ export const COLORS = {
     disabled: "#4B5563",
   },
   status: {
-    // ACTIVE badge sesuai DESIGN-SYSTEM.md §2.2 — Amber, bukan green
-    active:   "#F5B942",
-    resolved: "#14B8A6",
-    ongoing:  "#F5B942",
+    active:   "#F5B942",    // Amber — ACTIVE / ONGOING (badge)
+    resolved: "#5C6BC0",    // Slate Indigo — RESOLVED / COMPLETED
+    ongoing:  "#F5B942",    // Amber
     archived: "#6B7280",
     critical: "#EF4444",
-    featured: "#00F5FF",
+    featured: "#8676D9",    // Soft Violet-Indigo — FEATURED
   },
+  intent: {
+    development: "#5C6BC0",
+    design:      "#8676D9",
+  },
+  muted: {
+    DEFAULT: "#27272A",     // abu — pill/button sekunder
+    hover:   "#323238",
+    pill:    "#FD8A34",     // prima pill (prima orange)
+  },
+  warmSilver: "#E4E0DC",
   border: {
     DEFAULT: "#2A2D35",
     subtle: "#1E2028",
-    accent: "#14B8A640",
+    accent: "rgba(253, 138, 52, 0.25)",
   },
 } as const;
 

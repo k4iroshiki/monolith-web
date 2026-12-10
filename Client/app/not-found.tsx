@@ -14,9 +14,9 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="mt-2 border border-[#14B8A6] px-6 py-2 font-mono text-xs tracking-widest text-[#14B8A6] uppercase transition-colors hover:bg-[#14B8A6] hover:text-black"
+        className="mt-2 border border-[#FD8A34] px-6 py-2 font-mono text-xs tracking-widest text-[#FD8A34] uppercase transition-colors hover:bg-[#FD8A34] hover:text-black"
       >
-        [ RETURN_TO_COMMAND_CENTER ]
+        [ RETURN TO MAIN ]
       </Link>
     </div>
   );

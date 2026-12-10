@@ -37,15 +37,15 @@ export default function ProjectsPage() {
             <Link
               key={href}
               href={href}
-              className="group border border-[#2A2D35] bg-[#1A1B20] p-6 transition-colors hover:border-[#14B8A6]"
+              className="group border border-[#2A2D35] bg-[#1A1B20] p-6 transition-colors hover:border-[#FD8A34]"
             >
-              <p className="font-mono text-xs tracking-widest text-[#14B8A6]">
+              <p className="font-mono text-xs tracking-widest text-[#FD8A34]">
                 {label}
               </p>
               <p className="mt-2 font-mono text-sm text-[#9CA3AF] group-hover:text-white transition-colors">
                 {desc}
               </p>
-              <span className="mt-4 block font-mono text-xs text-[#4B5563] group-hover:text-[#14B8A6] transition-colors">
+              <span className="mt-4 block font-mono text-xs text-[#4B5563] group-hover:text-[#FD8A34] transition-colors">
                 VIEW ARCHIVE →
               </span>
             </Link>

@@ -15,19 +15,19 @@ export default function Error({ error, reset }: ErrorProps) {
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-[#111216] px-4 text-center">
       <p className="font-mono text-xs tracking-widest text-[#9CA3AF] uppercase">
-        [SIGNAL_LOST]
+        Error
       </p>
       <h2 className="font-mono text-2xl font-bold tracking-tight text-white">
-        ERR_UNEXPECTED_FAILURE
+        Something went wrong
       </h2>
       <p className="max-w-sm font-mono text-sm text-[#9CA3AF]">
-        {error.message || "Terjadi kesalahan sistem yang tidak terduga."}
+        {error.message || "An unexpected error occurred."}
       </p>
       <button
         onClick={reset}
-        className="mt-2 border border-[#14B8A6] px-6 py-2 font-mono text-xs tracking-widest text-[#14B8A6] uppercase transition-colors hover:bg-[#14B8A6] hover:text-black"
+        className="mt-2 border border-[#FD8A34] px-6 py-2 font-mono text-xs tracking-widest text-[#FD8A34] uppercase transition-colors hover:bg-[#FD8A34] hover:text-black"
       >
-        [ RE_ESTABLISH_SIGNAL ]
+        Try Again
       </button>
     </div>
   );
