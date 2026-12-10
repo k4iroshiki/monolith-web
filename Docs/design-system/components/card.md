@@ -1,48 +1,93 @@
-# Component — Poly-Variant Card
+# Component — Card
 
-> Migrasi dari `archive/DESIGN-SYSTEM.md` Bab 4.
+> Sumber kebenaran: `Packages/ui/src/Card/Card.tsx` + `Card.module.css`
+> (`@kairoshi/ui`). Dipakai di Client, Blog, dan Admin via shared package.
+>
+> **Update 2026-12-11** — Spec ditulis ulang mengikuti komponen nyata
+> (bukan spec lama yang belum terimplementasi). Lihat TODO #10.
 
-Basis: satu komponen `<Card/>` (pola shadcn/ui — Radix + CVA) yang menjelma
-variant berbeda tanpa duplikasi basis kode.
+## API Komponen
 
-> ⚠️ Catatan audit: `cardVariants` **tidak ditemukan** di
-> `Client/components/**` (grep 0 hasil). Kemungkinan sudah dihapus bersama
-> pembersihan Reports, atau belum pernah dibuat. Sebelum menulis ulang spec
-> ini, identifikasi komponen kartu yang benar-benar dipakai Client saat ini →
-> TODO #10.
+```tsx
+import { Card } from "@kairoshi/ui";
 
-## Skema anatomi (spec)
-
-```
-+--------------------------------------------------------------+
-| [Badge: STATUS]                        [Badge: TYPE/TAG]     |  Header Area
-|--------------------------------------------------------------|
-|                 TITLE (Bold/Condensed)                        |  Core Content
-|--------------------------------------------------------------|
-| [Tech Stack Chips]                        [Action Trigger ->] |  Footer Area
-+--------------------------------------------------------------+
+<Card intent="development" layout="grid">
+  <Card.Header>...</Card.Header>
+  <Card.Body>...</Card.Body>
+  <Card.Footer>...</Card.Footer>
+</Card>
 ```
 
-- Satu kartu maksimal 1 badge intent (kiri) + 1 badge status (kanan) + opsional view-count.
-- Font kartu: `font-mono` untuk metadata, heading condensed untuk title.
+Sub-komponen `Card.Header`, `Card.Body`, `Card.Footer` adalah wrapper div
+dengan styling dasar dari `Card.module.css`. Semua menerima `className` dan
+props HTML standar.
 
-## Varian intent (2 yang berlaku di Client)
+## Prop: `intent`
 
-| Intent | Warna border/aksen | Hover |
-|---|---|---|
-| `development` | Slate Indigo `#5C6BC0` | border solid + shadow elevasi tipis tint |
-| `design` | Soft Violet-Indigo `#8676D9` | idem |
+Mengontrol warna border dan hover shadow. Default: `surface`.
 
-Varian `reports` **sudah tidak berlaku di Client** (Reports = Blog mandiri).
-Layout `list` hanya dipertahankan bila masih ada pemakaian lain.
+| Value | Border awal | Border hover | Shadow hover |
+|---|---|---|---|
+| `development` | Slate Indigo `#5C6BC0` × 20% | Slate Indigo solid | `0 4px 20px` indigo × 12% |
+| `design` | Violet-Indigo `#8676D9` × 20% | Violet-Indigo solid | `0 4px 20px` violet × 12% |
+| `surface` | `--color-border` (#2A2D35) | — | — |
+| `elevated` | `--color-border` (#2A2D35) | — | — |
+| `reports` | ~~deprecated~~ — jangan dipakai di Client |
 
-## Layout variant
+> `intent="reports"` masih ada di CSS tapi **tidak boleh dipakai di Client**.
+> Reports adalah entitas Admin internal. Lihat DECISIONS.md #6.
 
-- `grid` — `flex flex-col justify-between h-[320px]`
-- `carousel` — `flex-shrink-0 w-[280px] md:w-[340px] h-[400px]`
-- `list` — baris horizontal `p-4 h-auto` (status: opsional, lihat atas)
+## Prop: `layout`
 
-## Detail per intent
+Mengontrol dimensi dan arah flex container.
 
-- **Development** — view count, badge `ACTIVE`/`COMPLETED`, aksen Slate Indigo, klik → detail project dengan tombol Live Demo & GitHub.
-- **Design** — image frame (boleh break-the-grid tepi atas), aksen Violet-Indigo, klik → detail dengan galeri visual + tombol resource (Figma/Behance).
+| Value | Dimensi | Padding | Flex |
+|---|---|---|---|
+| `grid` | `h-320px`, `w-100%` | `1.5rem` | `column`, `justify: space-between` |
+| `carousel` | `w-280px` (md: `340px`), `h-400px` | `1.5rem` | — |
+| `list` | `h-auto` | `1rem` | `row`, `justify: space-between` |
+| `auto` | `w-100%`, tinggi mengikuti konten | `1.5rem` | `column` |
+
+Default: `auto`.
+
+## Anatomi visual
+
+```
+┌─────────────────────────────────────────────┐
+│  Card.Header                                │  ← flex row, space-between
+│    [Badge intent]        [Badge status]     │
+├─────────────────────────────────────────────┤
+│  Card.Body                                  │  ← flex column, gap 0.5rem
+│    Title                                    │
+│    Description / meta                       │
+├─────────────────────────────────────────────┤
+│  Card.Footer                                │  ← flex row, space-between
+│    [Tech chips / meta]       [Action →]     │  ← margin-top: auto
+└─────────────────────────────────────────────┘
+```
+
+- Font seluruh kartu: `var(--font-mono)`.
+- Background default: `var(--color-background)` (`#111216`).
+- `intent="surface"` → background `var(--color-background-surface)` (`#1A1B20`).
+- `intent="elevated"` → background `var(--color-background-elevated)` (`#22242A`).
+- Transition hover: `all 150ms ease-out`.
+
+## Pemakaian badge di dalam kartu
+
+Gunakan komponen `<Badge>` (dari `@kairoshi/ui` atau `Client/components/ui/button/Badge.tsx`):
+
+| Konteks | Badge intent |
+|---|---|
+| Kategori Development | tidak ada badge — gunakan `intent="development"` di Card |
+| Kategori Design | tidak ada badge — gunakan `intent="design"` di Card |
+| Status proyek aktif | `active` (Amber) |
+| Status selesai | `resolved` (Slate Indigo) |
+| Proyek unggulan | `featured` (Violet) |
+| Status berjalan | `ongoing` (Amber) |
+
+## Konvensi penggunaan di Client
+
+- Kartu proyek di halaman `/projects` memakai `intent="development"` atau `intent="design"` sesuai kategori proyek.
+- Layout `grid` untuk tampilan grid statis, `carousel` untuk scroll horizontal.
+- `layout="list"` dipertahankan untuk kemungkinan tampilan list di Admin.
+- Jangan memakai `intent="reports"` di Client.
