@@ -1,25 +1,51 @@
 # Motion Spec
 
-> Migrasi dari `archive/DESIGN-SYSTEM.md` Bab 3, disesuaikan konvensi AGENTS.md.
+> Sumber kebenaran: `Client/components/motion/fade/FadeUp.tsx`,
+> `Client/components/motion/reveal/Reveal.tsx`, dan `AGENTS.md`.
+>
+> **Update 2026-12-11** — Keyframes CRT dihapus. Nilai durasi/easing
+> diverifikasi dari file komponen nyata.
 
-## Token motion (spec)
+## Token motion (nilai terverifikasi)
 
-| Interaksi | Durasi | Easing | Tujuan |
+| Komponen / Interaksi | Durasi | Easing | Sumber |
 |---|---|---|---|
-| Page Intro Reveal | 400ms | `[0.76, 0, 0.24, 1]` (Expo custom) | Reveal tipografi hero — halus, bukan glitch |
-| Snappy Entrance | 200ms | `[0.16, 1, 0.3, 1]` (Ease Out Quart) | UI/card muncul tegas |
-| Micro-Hover | 150ms | `[0.25, 1, 0.5, 1]` (squash & stretch halus) | Hover tombol/chip responsif |
-| Exit / Slide-Out | 180ms | `[0.4, 0, 1, 1]` (Ease In Sine) | Panel menutup |
+| `FadeUp` entrance | `200ms` (0.2s) | `[0.16, 1, 0.3, 1]` Ease Out Quart | `FadeUp.tsx` |
+| `Reveal` clip-path sweep | `600ms` (0.6s) | `[0.77, 0, 0.18, 1]` custom | `Reveal.tsx` |
+| `TextReveal` per karakter | `200ms` per char | `[0.16, 1, 0.3, 1]` | `FadeUp.tsx` (TextReveal) |
+| Stagger delay antar child | `80ms` default | — | `FadeUp.tsx` (Stagger) |
+| Stagger delay awal | `100ms` default | — | `FadeUp.tsx` (Stagger) |
+| Hover delay dropdown close | `~150ms` | — | Konvensi AGENTS.md |
+| Exit / slide-out panel | `180ms` | `[0.4, 0, 1, 1]` Ease In | spec — belum diverifikasi di komponen |
+
+> Nilai "spec" di baris terakhir belum dicocokkan ke file komponen. Verifikasi
+> saat mengimplementasikan detail panel.
+
+## Komponen motion yang tersedia
+
+Lokasi: `Client/components/motion/`
+
+| Export | File | Fungsi |
+|---|---|---|
+| `FadeUp` | `fade/FadeUp.tsx` | Wrapper entrance fade + translateY ke atas |
+| `Stagger` | `fade/FadeUp.tsx` | Container stagger untuk animasi berurutan |
+| `FadeUpItem` | `fade/FadeUp.tsx` | Child dari `Stagger` |
+| `StaggerList` | `fade/FadeUp.tsx` | Shorthand list dengan stagger |
+| `Reveal` | `reveal/Reveal.tsx` | Clip-path sweep (left/right/up/down) |
+| `TextReveal` | `reveal/Reveal.tsx` | Karakter per karakter reveal |
+
+Semua komponen memakai `whileInView` + `viewport={{ once: true, margin: "-50px" }}` —
+animasi hanya berjalan sekali saat elemen masuk viewport.
 
 ## Library mapping
 
-- **Framer Motion** — animasi berbasis state React (entrance/exit, panel open/close, hover micro-interaction, popover).
-- **GSAP** — timeline/scroll-linked kompleks yang tidak terikat lifecycle React (hero intro, scroll-linked).
-- **CSS native transition** — micro-interaction ringan (border hover, underline).
+- **Framer Motion** — animasi berbasis state React (entrance/exit, panel open/close, hover micro-interaction, popover, semua komponen `motion/`).
+- **GSAP** — timeline/scroll-linked kompleks yang tidak terikat lifecycle React (hero intro, scroll-linked parallax).
+- **CSS native transition** — micro-interaction ringan (border hover, underline, `transition: all 150ms ease-out`).
 
 ## Dropdown/popover — konvensi resmi
 
-Pola `AnimatePresence` + hover delay (`setTimeout` ±150ms sebelum close) +
+`AnimatePresence` + hover delay (`setTimeout` ±150ms sebelum close) +
 `padding-top` sebagai jembatan hover (bukan `margin-top`).
 
 ## State machine komponen
@@ -36,25 +62,17 @@ PROCESSING (skeleton / loading singkat)
 RESOLVED (konfirmasi visual + micro-feedback)
 ```
 
-Dipakai ulang di: Interactive Contact Form, Detail Panel (transisi antar card
-dalam panel memakai Exit 180ms lalu Snappy Entrance 200ms berurutan, bukan
-cross-fade).
+Dipakai di: Interactive Contact Form, Detail Panel. Transisi antar card dalam
+panel: Exit 180ms → Snappy Entrance 200ms berurutan, bukan cross-fade.
 
-## Keyframes yang ada di kode (inventaris, bukan rekomendasi)
-
-Didefinisikan di `Client/styles/globals.css` / theme area:
+## Keyframes di globals.css (Client)
 
 | Keyframe | Durasi | Status |
 |---|---|---|
-| `crt-on` | 0.6s | ⚠️ Tema CRT — larangan prinsip, lihat TODO #1 |
-| `scan-line` | 3s loop | ⚠️ idem |
-| `glitch` | 0.4s loop | ⚠️ idem |
-| `glow-pulse` | 2s | Netral |
-| `fade-up` | 0.5s | Netral |
-| `reveal-left` | 0.6s `cubic-bezier(0.77,0,0.18,1)` | Netral — reveal tipografi |
-
-Sebelum memakai token durasi/easing dari tabel pertama pada komponen baru,
-verifikasi nilai yang benar-benar dipakai di `Client/components/motion/**`
-(ada subfolder `transition`, `fade`, `reveal`, `magnetic`, `cursor`) — lalu
-perbarui dokumen ini dengan angka terverifikasi. Sampai itu, tabel di atas
-berstatus spec.
+| `glow-pulse` | 2s | Aktif — orange glow pulse |
+| `fade-up` | 0.5s | Aktif — CSS fallback untuk FadeUp |
+| `reveal-left` | 0.6s `cubic-bezier(0.77,0,0.18,1)` | Aktif — CSS fallback untuk Reveal |
+| `shimmer` | — | Aktif — skeleton loading |
+| ~~`crt-on`~~ | — | **Dihapus** 2026-12-11 |
+| ~~`scan-line`~~ | — | **Dihapus** 2026-12-11 |
+| ~~`glitch`~~ | — | **Dihapus** 2026-12-11 |
