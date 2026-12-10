@@ -22,11 +22,12 @@ KairoshiPortfolio adalah monorepo **npm workspaces** (bukan Turborepo/Nx) berisi
 - **Admin beroperasi di workspace mandiri `Admin`**, terhubung ke `Server` melalui Server Actions dan otentikasi Bearer JWT.
 - Root `package.json` mengatur workspaces: `["Client", "Server", "Blog", "Admin", "Packages/ui"]`. Nama folder **case-sensitive** di Docker/Linux — jangan pernah rename folder tanpa update di `workspaces` array dan semua path terkait (`docker-compose.yml`, Dockerfile, dsb).
 - **Dokumentasi Terstruktur Tersedia di `Docs/`:**
-  - 🏛️ **Arsitektur Sistem & Data Flow:** [`Docs/architecture/OVERVIEW.md`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docs/architecture/OVERVIEW.md)
-  - 🗄️ **Skema Database & Redis:** [`Docs/database/SCHEMA.md`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docs/database/SCHEMA.md)
-  - 🔌 **Spesifikasi REST API:** [`Docs/api/SPECIFICATION.md`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docs/api/SPECIFICATION.md)
-  - 🚢 **Deployment & Docker:** [`Docs/deployment/DEPLOYMENT.md`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docs/deployment/DEPLOYMENT.md)
-  - 🎨 **Design System & Visual Spec:** [`Docs/design-system/DESIGN-SYSTEM.md`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docs/design-system/DESIGN-SYSTEM.md) & [`DESIGN.md`](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docs/design-system/DESIGN.md)
+  - 🏛️ **Arsitektur Sistem & Data Flow:** [`Docs/architecture/OVERVIEW.md`](Docs/architecture/OVERVIEW.md)
+  - 🗄️ **Skema Database & Redis:** [`Docs/database/SCHEMA.md`](Docs/database/SCHEMA.md)
+  - 🔌 **Spesifikasi REST API:** [`Docs/api/SPECIFICATION.md`](Docs/api/SPECIFICATION.md)
+  - 🚢 **Deployment & Docker:** [`Docs/deployment/DEPLOYMENT.md`](Docs/deployment/DEPLOYMENT.md)
+  - 🌿 **Git Workflow & Branching:** [`Docs/git/WORKFLOW.md`](Docs/git/WORKFLOW.md)
+  - 🎨 **Design System (modular):** mulai dari [`Docs/design-system/README.md`](Docs/design-system/README.md) — principles, foundations/tokens, motion, components, pages, copywriting, decisions, plus [`TODO-KONFIRMASI.md`](Docs/design-system/TODO-KONFIRMASI.md) (pertanyaan terbuka untuk user, jangan diselesaikan agent). Dokumen lama (`DESIGN.md`, `DESIGN-SYSTEM.md`) diarsipkan di `Docs/design-system/archive/` dan tidak lagi jadi acuan.
 
 ---
 
