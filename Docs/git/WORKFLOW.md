@@ -1,88 +1,92 @@
-# Git Workflow — KairoshiPortfolio
+# Git Workflow — Monolith Web
 
 > Panduan branching dan commit untuk solo developer. Tujuannya satu: `main`
-> selalu dalam kondisi bersih dan bisa di-deploy kapan saja, sementara
-> pekerjaan aktif terisolasi di branch sendiri.
+> selalu dalam kondisi bersih dan bisa di-deploy kapan saja.
 
 ---
 
-## Prinsip Dasar
-
-- **`main` adalah branch production.** Tidak ada commit langsung ke `main` —
-  semua perubahan masuk lewat branch kerja yang di-merge setelah selesai.
-- Branch kerja bersifat **tematik dan singkat**: satu branch per fitur/fix/task,
-  di-merge begitu selesai, lalu dihapus.
-- Commit message mengikuti format **Conventional Commits** agar log mudah dibaca
-  dan changelog bisa digenerate otomatis bila dibutuhkan.
-
----
-
-## Struktur Branch
+## Branch Tetap
 
 ```
-main                          ← production, selalu bersih
-  └── feat/client-restyle     ← fitur baru
-  └── fix/token-muted-color   ← bugfix atau koreksi token
-  └── docs/git-workflow       ← perubahan dokumentasi saja
-  └── refactor/card-component ← refactor tanpa perubahan fitur
-  └── chore/deps-update       ← dependency/tooling update
+main      ← production. Hanya menerima merge dari staging.
+staging   ← integrasi aktif. Tempat semua pekerjaan harian dikumpulkan
+            sebelum naik ke main.
 ```
 
-### Prefix Branch
-
-| Prefix | Kapan dipakai |
-|---|---|
-| `feat/` | Fitur baru atau perubahan fungsional (UI baru, endpoint baru, halaman baru) |
-| `fix/` | Bugfix, koreksi visual, perbaikan token/style |
-| `docs/` | Perubahan dokumen saja (Docs/, AGENTS.md, README.md) |
-| `refactor/` | Restrukturisasi kode tanpa mengubah perilaku |
-| `chore/` | Dependency update, tooling, konfigurasi build |
-
-Nama branch: **lowercase, kata dipisah `-`**, spesifik tapi singkat.
-Contoh: `feat/view-count-ip`, `fix/client-teal-cleanup`, `docs/design-tokens`.
+**Aturan satu-satunya:** jangan commit langsung ke `main`. Semua perubahan
+masuk lewat `staging`, baik secara langsung maupun via feature branch.
 
 ---
 
-## Alur Kerja Harian
+## Alur Kerja Harian (Sebagian Besar Pekerjaan)
 
-### 1. Mulai pekerjaan baru
+Untuk perubahan rutin — style, komponen, konten, bugfix kecil, update dokumen —
+commit langsung ke `staging` sudah cukup.
 
 ```bash
-# Pastikan main lokal up-to-date
-git checkout main
-git pull origin main
+git checkout staging
+git pull origin staging
 
-# Buat branch kerja
-git checkout -b feat/nama-fitur
-```
+# ... kerjakan perubahan ...
 
-### 2. Commit selama bekerja
-
-Commit sesering yang masuk akal — lebih baik kecil dan sering daripada satu
-commit besar di akhir. Setiap commit harus dalam kondisi project masih bisa
-jalan (tidak ada broken import, tidak ada syntax error).
-
-```bash
 git add .
-git commit -m "feat(client): hapus keyframes crt-on dan token teal"
+git commit -m "fix(client): ganti warna border card development"
+
+git push origin staging
 ```
 
-### 3. Selesai — merge ke main
+Tidak perlu buat branch baru untuk setiap perubahan kecil.
+
+---
+
+## Feature Branch (Opsional, untuk Isolasi)
+
+Buat feature branch hanya kalau pekerjaan membutuhkan isolasi nyata:
+
+- Fitur besar yang butuh beberapa sesi kerja dan belum siap masuk staging
+- Eksperimen yang mungkin tidak jadi dipakai
+- Perubahan yang menyentuh banyak file sekaligus dan berisiko conflict
 
 ```bash
-# Update main terbaru dulu (penting kalau ada perubahan lain)
+# Dari staging (bukan main)
+git checkout staging
+git checkout -b feat/view-count-ip
+
+# ... kerjakan ...
+
+git checkout staging
+git merge feat/view-count-ip --no-ff
+git push origin staging
+git branch -d feat/view-count-ip
+```
+
+Kalau ternyata tidak jadi, branch cukup dihapus tanpa efek ke staging atau main.
+
+---
+
+## Naik ke Production (staging → main)
+
+Lakukan ini kalau staging sudah stabil dan siap deploy:
+
+```bash
 git checkout main
 git pull origin main
-
-# Merge branch kerja
-git merge feat/nama-fitur --no-ff
-# --no-ff mempertahankan riwayat branch di log
-
-# Push ke remote
+git merge staging --no-ff -m "release: <deskripsi singkat perubahan>"
 git push origin main
+```
 
-# Hapus branch lokal yang sudah selesai
-git branch -d feat/nama-fitur
+Tidak ada aturan kapan harus naik ke main — bisa setelah satu fitur besar
+selesai, atau setelah beberapa perubahan kecil terkumpul.
+
+---
+
+## Setup Awal (sekali saja)
+
+Kalau branch `staging` belum ada di remote:
+
+```bash
+git checkout -b staging
+git push origin staging
 ```
 
 ---
@@ -90,111 +94,52 @@ git branch -d feat/nama-fitur
 ## Format Commit Message
 
 ```
-<type>(<scope>): <deskripsi singkat>
-
-[body — opsional, bila perlu penjelasan lebih]
+<type>(<scope>): <short description>
 ```
 
 ### Type
 
-| Type | Kapan |
+| Type | When |
 |---|---|
-| `feat` | Fitur atau perubahan fungsional baru |
-| `fix` | Bugfix |
-| `docs` | Hanya dokumen |
-| `style` | Perubahan CSS/visual tanpa mengubah logika |
-| `refactor` | Restrukturisasi kode |
-| `chore` | Dependency, tooling, konfigurasi |
-| `test` | Unit test |
+| `feat` | New feature or functional change |
+| `fix` | Bug fix or visual correction |
+| `style` | CSS/visual change with no logic impact |
+| `refactor` | Code restructuring, no behavior change |
+| `docs` | Documentation only |
+| `chore` | Dependency, tooling, config |
 
-### Scope (opsional tapi dianjurkan)
+### Scope (optional, recommended)
 
-Nama workspace yang terpengaruh: `client`, `blog`, `admin`, `server`,
-`packages-ui`, `database`, `docs`, `root`.
+Workspace yang terpengaruh: `client`, `blog`, `admin`, `server`, `packages-ui`,
+`database`, `docs`, `root`.
 
-### Contoh
-
-```bash
-# Satu scope
-git commit -m "fix(client): hapus keyframes crt-on glitch scan-line"
-git commit -m "feat(server): tambah endpoint view count dengan dedup IP"
-git commit -m "style(packages-ui): rename color-muted ke abu #27272A"
-git commit -m "docs(root): tambah panduan git workflow"
-
-# Multi-scope (gunakan wildcard)
-git commit -m "refactor(*): konsolidasi token surface ke background-surface"
-
-# Dengan body
-git commit -m "fix(client): ganti aksen teal ke prima orange
-
-Menghapus 91 pemakaian #14B8A6 dan #00F5FF di globals.css Client.
-Semua token accent diganti ke --color-prima (#FD8A34) agar konsisten
-dengan Blog dan Admin. Lihat TODO-KONFIRMASI #1 dan #6."
-```
-
----
-
-## Menangani Uncommitted Changes Saat Harus Pindah Branch
-
-Kalau ada perubahan yang belum siap di-commit tapi perlu pindah ke branch lain:
+### Examples
 
 ```bash
-# Simpan sementara
-git stash push -m "wip: deskripsi singkat"
-
-# Pindah dan kerjakan hal lain
-git checkout fix/nama-lain
-
-# Kembali dan ambil stash
-git checkout feat/nama-fitur
-git stash pop
+git commit -m "fix(client): replace teal border with prima orange on card hover"
+git commit -m "feat(server): add view count endpoint with IP dedup"
+git commit -m "style(packages-ui): update badge resolved color to indigo"
+git commit -m "docs: update tokens.md after Blok A cleanup"
+git commit -m "chore(root): update next.js to 15.3.4 across all workspaces"
 ```
-
----
-
-## Situasi Khusus
-
-### Lanjut dari kondisi saat ini (banyak uncommitted changes di main)
-
-Kondisi project saat ini: ada perubahan aktif di `main` yang belum di-commit
-(perubahan `AGENTS.md`, `README.md`, file design-system baru). Cara migrasinya:
-
-```bash
-# 1. Stash semua perubahan yang ada
-git stash push -m "wip: design-system restrukturisasi + agen docs"
-
-# 2. Buat branch yang sesuai
-git checkout -b docs/design-system-restructure
-
-# 3. Ambil stash ke branch baru
-git stash pop
-
-# 4. Commit
-git add .
-git commit -m "docs(design-system): restrukturisasi modular dari DESIGN.md"
-
-# 5. Merge ke main
-git checkout main
-git merge docs/design-system-restructure --no-ff
-git push origin main
-git branch -d docs/design-system-restructure
-```
-
-### Perbaikan kecil yang mendesak langsung di main (hotfix)
-
-Kalau benar-benar tidak bisa menunggu (mis. typo di production yang langsung
-kelihatan), buat branch `fix/hotfix-nama` dari main, kerjakan, merge, push.
-Tetap tidak commit langsung ke main.
 
 ---
 
 ## Referensi Cepat
 
 ```bash
-git checkout main && git pull origin main      # sinkron main
-git checkout -b feat/nama                      # mulai branch baru
-git add . && git commit -m "..."               # commit
-git checkout main && git merge feat/nama --no-ff  # merge
-git push origin main                           # push
-git branch -d feat/nama                        # hapus branch lokal
+# Kerja harian
+git checkout staging && git pull origin staging
+git add . && git commit -m "..."
+git push origin staging
+
+# Feature branch (kalau perlu isolasi)
+git checkout staging && git checkout -b feat/nama
+# ... selesai ...
+git checkout staging && git merge feat/nama --no-ff
+git push origin staging && git branch -d feat/nama
+
+# Naik ke production
+git checkout main && git merge staging --no-ff -m "release: ..."
+git push origin main
 ```
