@@ -124,7 +124,8 @@ For complete and detailed technical specifications, explore the [`Docs/`](file:/
 - 🗄️ [**Database & Cache Architecture**](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docs/database/SCHEMA.md) — Comprehensive Prisma schema, entity relations, Redis caching patterns, and CLI commands.
 - 🔌 [**REST API Specifications**](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docs/api/SPECIFICATION.md) — Endpoints reference, response envelopes, pagination, JWT auth, and error handling.
 - 🚢 [**DevOps & Deployment**](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docs/deployment/DEPLOYMENT.md) — Docker containerization, multi-stage builds, environment variables matrix, and production setups.
-- 🎨 [**Design Philosophy**](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docs/design-system/DESIGN.md) & [**Design System Spec**](file:///home/kairoshiki/Projects/KairoshiPortfolio/Docs/design-system/DESIGN-SYSTEM.md) — Swiss typography, grid system, dual-axis color system, motion tokens, and CSS Modules convention.
+- 🌿 [**Git Workflow & Branching**](Docs/git/WORKFLOW.md) — Branch naming, commit message convention, merge flow, and how to migrate existing uncommitted changes off main.
+- 🎨 [**Design System (modular)**](Docs/design-system/README.md) — Start from the index: principles, color/typography/grid tokens, motion spec, component anatomy, per-app page specs, copywriting glossary, protected decisions, and an open-confirmation TODO list. Legacy documents are archived in [`Docs/design-system/archive/`](Docs/design-system/archive/README.md).
 
 ---
 
