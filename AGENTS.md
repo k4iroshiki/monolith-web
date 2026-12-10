@@ -44,9 +44,10 @@ Ini keputusan sudah final, jangan diubah tanpa konfirmasi eksplisit dari user:
 | Token | Warna | Dipakai untuk |
 |---|---|---|
 | `bg-base` | `#111216` | Background utama halaman/section |
-| `bg-surface` | `#17171B` | Background card/panel/dropdown |
+| `bg-surface` | `#1A1B20` | Background card/panel/dropdown |
 | `bg-muted` | `#27272A` | Background pill/button sekunder |
 | `bg-muted-hover` | `#323238` | Hover state `bg-muted` |
+| `prima-pill` | `#FD8A34` | Prima orange pill — aksen interaktif, CTA, highlight |
 
 ### Intent Colors (kategori Project — Development/Design saja)
 

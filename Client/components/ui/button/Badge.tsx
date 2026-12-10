@@ -8,14 +8,14 @@ const badgeVariants = cva(
   {
     variants: {
       intent: {
-        /** Status badge: ACTIVE — Amber sesuai DESIGN-SYSTEM.md §2.2 */
+        /** Status badge: ACTIVE — Amber */
         active:   "border-[#F5B942]/40 text-[#F5B942] bg-[#F5B942]/5",
-        /** Status badge: COMPLETED / RESOLVED */
-        resolved: "border-[#14B8A6]/40 text-[#14B8A6] bg-[#14B8A6]/5",
+        /** Status badge: COMPLETED / RESOLVED — Slate Indigo */
+        resolved: "border-[#5C6BC0]/40 text-[#5C6BC0] bg-[#5C6BC0]/5",
         /** Status badge: ONGOING — Amber */
         ongoing:  "border-[#F5B942]/40 text-[#F5B942] bg-[#F5B942]/5",
-        /** Status badge: FEATURED */
-        featured: "border-[#00F5FF]/40 text-[#00F5FF] bg-[#00F5FF]/5",
+        /** Status badge: FEATURED — Soft Violet-Indigo */
+        featured: "border-[#8676D9]/40 text-[#8676D9] bg-[#8676D9]/5",
         /** Status badge: ARCHIVED */
         archived: "border-[#6B7280]/40 text-[#6B7280] bg-[#6B7280]/5",
         /** Status badge: ALERT/CRITICAL */

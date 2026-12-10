@@ -7,9 +7,6 @@
 
 @import "tailwindcss";
 
-/* ── Tailwind v4: gunakan config file untuk backward compat (darkMode, content) */
-@config "../tailwind.config.ts";
-
 /* ── Plugin: @tailwindcss/typography ─────────────────────────────────────────── */
 @plugin "@tailwindcss/typography";
 
@@ -21,11 +18,12 @@
   --color-background-surface: #1A1B20;
   --color-background-elevated:#22242A;
 
-  /* Colors — Accent */
-  --color-accent:             #14B8A6;
-  --color-accent-bright:      #00F5FF;
-  --color-accent-muted:       #0D8A7D;
-  --color-accent-glow:        #14B8A620;
+  /* Colors — Prima (orange signature) */
+  --color-prima:              #FD8A34;
+  --color-prima-hover:        #FC7A1E;
+  --color-prima-muted:        rgba(253, 138, 52, 0.12);
+  --color-prima-border:       rgba(253, 138, 52, 0.25);
+  --color-prima-glow:         rgba(253, 138, 52, 0.20);
 
   /* Colors — Text */
   --color-text-primary:       #FFFFFF;
@@ -33,22 +31,38 @@
   --color-text-muted:         #9CA3AF;
   --color-text-disabled:      #4B5563;
 
-  /* Colors — Status */
-  --color-status-active:      #22C55E;
-  --color-status-resolved:    #14B8A6;
-  --color-status-ongoing:     #F59E0B;
+  /* Colors — Status & Badge */
+  --color-status-resolved:    #5C6BC0;
+  --color-status-ongoing:     #F5B942;
   --color-status-archived:    #6B7280;
   --color-status-critical:    #EF4444;
+  --color-badge-active:       #F5B942;
+  --color-badge-completed:    #5C6BC0;
+  --color-badge-featured:     #8676D9;
+  --color-badge-alert:        #EF4444;
+
+  /* Colors — Intent */
+  --color-development:        #5C6BC0;
+  --color-design:             #8676D9;
+
+  /* Colors — Surface & Muted */
+  --color-base:               #111216;
+  --color-surface:            #1A1B20;
+  --color-muted:              #27272A;
+  --color-muted-hover:        #323238;
+  --color-prima-pill:         #FD8A34;
+  --color-warm-silver:        #E4E0DC;
 
   /* Colors — Border */
   --color-border:             #2A2D35;
   --color-border-subtle:      #1E2028;
-  --color-border-accent:      #14B8A640;
+  --color-border-accent:      rgba(253, 138, 52, 0.25);
 
   /* Font Families */
   --font-heading: var(--font-heading-loaded), Impact, "Arial Narrow", sans-serif;
   --font-body:    var(--font-body-loaded), Inter, system-ui, sans-serif;
   --font-mono:    "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  --font-zzz:     "ZZZ", var(--font-heading-loaded), Impact, sans-serif;
 
   /* Font Sizes — Display */
   --font-size-display-2xl: 4.5rem;
@@ -68,16 +82,12 @@
   --radius-3xl: 1.5rem;
 
   /* Shadows */
-  --shadow-glow-accent:    0 0 20px 4px #14B8A630;
-  --shadow-glow-accent-lg: 0 0 40px 8px #14B8A640;
-  --shadow-glow-cyan:      0 0 20px 4px #00F5FF30;
+  --shadow-glow-prima:     0 0 20px 4px rgba(253, 138, 52, 0.20);
+  --shadow-glow-prima-lg:  0 0 40px 8px rgba(253, 138, 52, 0.25);
   --shadow-inner-subtle:   inset 0 1px 0 0 rgba(255,255,255,0.05);
   --shadow-panel:          0 4px 24px 0 rgba(0,0,0,0.6);
 
   /* Keyframes */
-  --animate-crt-on:       crt-on 0.6s ease-out forwards;
-  --animate-scan-line:    scan-line 3s linear infinite;
-  --animate-glitch:       glitch 0.4s steps(1) infinite;
   --animate-glow-pulse:   glow-pulse 2s ease-in-out infinite;
   --animate-fade-up:      fade-up 0.5s ease-out forwards;
   --animate-reveal-left:  reveal-left 0.6s cubic-bezier(0.77, 0, 0.18, 1) forwards;
@@ -105,29 +115,9 @@
 }
 
 /* ── Keyframe Definitions ───────────────────────────────────────────────────── */
-@keyframes crt-on {
-  0%   { opacity: 0; transform: scaleY(0.02) scaleX(1.1); filter: brightness(3); }
-  10%  { opacity: 1; transform: scaleY(1.05) scaleX(1.02); filter: brightness(2); }
-  20%  { transform: scaleY(0.98) scaleX(1); filter: brightness(1.5); }
-  100% { transform: scaleY(1) scaleX(1); filter: brightness(1); }
-}
-
-@keyframes scan-line {
-  0%   { transform: translateY(-100%); }
-  100% { transform: translateY(100vh); }
-}
-
-@keyframes glitch {
-  0%, 100% { transform: translate(0); filter: none; }
-  20%       { transform: translate(-2px, 1px); filter: hue-rotate(90deg); }
-  40%       { transform: translate(2px, -1px); filter: hue-rotate(-90deg); }
-  60%       { transform: translate(-1px, 2px); filter: hue-rotate(45deg); }
-  80%       { transform: translate(1px, -2px); filter: hue-rotate(-45deg); }
-}
-
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 4px 1px #14B8A640; }
-  50%       { box-shadow: 0 0 12px 3px #14B8A680; }
+  0%, 100% { box-shadow: 0 0 4px 1px rgba(253, 138, 52, 0.25); }
+  50%       { box-shadow: 0 0 12px 3px rgba(253, 138, 52, 0.45); }
 }
 
 @keyframes shimmer {
@@ -178,12 +168,12 @@ code, kbd, samp, pre {
 
 /* Focus visible — aksesibilitas */
 :focus-visible {
-  outline: 2px solid #14B8A6;
+  outline: 2px solid #FD8A34;
   outline-offset: 2px;
   border-radius: 2px;
 }
 
-/* Scrollbar styling — dark terminal aesthetic */
+/* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -199,12 +189,12 @@ code, kbd, samp, pre {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #14B8A6;
+  background: #FD8A34;
 }
 
 /* Selection styling */
 ::selection {
-  background: #14B8A640;
+  background: rgba(253, 138, 52, 0.25);
   color: #FFFFFF;
 }
 
@@ -242,9 +232,8 @@ code, kbd, samp, pre {
 .font-mono    { font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace; }
 
 /* Glow utilities */
-.glow-accent    { box-shadow: 0 0 20px 4px #14B8A630; }
-.glow-accent-lg { box-shadow: 0 0 40px 8px #14B8A640; }
-.glow-cyan      { box-shadow: 0 0 20px 4px #00F5FF30; }
+.glow-prima    { box-shadow: 0 0 20px 4px rgba(253, 138, 52, 0.20); }
+.glow-prima-lg { box-shadow: 0 0 40px 8px rgba(253, 138, 52, 0.25); }
 
 /* Glassmorphism — navbar */
 .glass-navbar {
@@ -261,8 +250,8 @@ code, kbd, samp, pre {
 .bg-caution-stripe {
   background: repeating-linear-gradient(
     45deg,
-    #14B8A610 0,
-    #14B8A610 1px,
+    rgba(253, 138, 52, 0.06) 0,
+    rgba(253, 138, 52, 0.06) 1px,
     transparent 0,
     transparent 50%
   );
@@ -277,9 +266,9 @@ code, kbd, samp, pre {
   background-size: 32px 32px;
 }
 
-/* Radial accent gradient */
-.bg-radial-accent {
-  background: radial-gradient(circle at center, #14B8A615 0%, transparent 70%);
+/* Radial prima gradient */
+.bg-radial-prima {
+  background: radial-gradient(circle at center, rgba(253, 138, 52, 0.08) 0%, transparent 70%);
 }
 
 /* Break-the-grid helper */
@@ -302,22 +291,6 @@ code, kbd, samp, pre {
   background-image: url("/assets/images/noise.png");
   opacity: 0.03;
   pointer-events: none;
-}
-
-/* CRT scanline overlay */
-.crt-scanlines::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.08) 2px,
-    rgba(0, 0, 0, 0.08) 4px
-  );
-  pointer-events: none;
-  z-index: 1;
 }
 
 /* Monospace label kecil — metadata terminal */

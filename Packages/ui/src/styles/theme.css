@@ -26,7 +26,6 @@
   --color-text-disabled:      #4B5563;
 
   /* Colors — Status */
-  --color-status-active:      #22C55E;
   --color-status-resolved:    #5C6BC0;
   --color-status-ongoing:     #F5B942;
   --color-status-archived:    #6B7280;
@@ -39,9 +38,10 @@
 
   /* ── Kairoshi Design System tokens (AGENTS.md & DESIGN-SYSTEM.md) ── */
   --color-base:           #111216;
-  --color-surface:        #17171B;
-  --color-muted:          #FD8A34;      /* bg-muted = prima orange pill */
+  --color-surface:        #1A1B20;      /* selaras dengan --color-background-surface */
+  --color-muted:          #27272A;      /* bg-muted = abu — pill/button sekunder */
   --color-muted-hover:    #323238;
+  --color-prima-pill:     #FD8A34;      /* prima orange pill — CTA/aksen interaktif */
   --color-development:    #5C6BC0;      /* Slate Indigo */
   --color-design:         #8676D9;      /* Soft Violet-Indigo */
   --color-badge-active:   #F5B942;      /* Amber — ACTIVE / ONGOING */

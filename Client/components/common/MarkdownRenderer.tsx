@@ -28,16 +28,16 @@ export function MarkdownRenderer({ content, className }: MarkdownRendererProps) 
         // Override tipografi
         "prose-headings:font-mono prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-white",
         "prose-p:font-mono prose-p:text-[#E0E0E0] prose-p:leading-relaxed",
-        "prose-a:text-[#14B8A6] prose-a:no-underline hover:prose-a:text-[#00F5FF]",
+        "prose-a:text-[#FD8A34] prose-a:no-underline hover:prose-a:text-[#FC7A1E]",
         // Blockquote — border kiri aksen
-        "prose-blockquote:border-l-[#14B8A6] prose-blockquote:border-l-2 prose-blockquote:bg-[#1A1B20] prose-blockquote:px-4 prose-blockquote:py-1 prose-blockquote:not-italic prose-blockquote:text-[#9CA3AF]",
+        "prose-blockquote:border-l-[#5C6BC0] prose-blockquote:border-l-2 prose-blockquote:bg-[#1A1B20] prose-blockquote:px-4 prose-blockquote:py-1 prose-blockquote:not-italic prose-blockquote:text-[#9CA3AF]",
         // Code inline
-        "prose-code:font-mono prose-code:text-[#14B8A6] prose-code:bg-[#1A1B20] prose-code:px-1 prose-code:py-0.5 prose-code:rounded-sm prose-code:text-sm prose-code:before:content-none prose-code:after:content-none",
+        "prose-code:font-mono prose-code:text-[#FD8A34] prose-code:bg-[#1A1B20] prose-code:px-1 prose-code:py-0.5 prose-code:rounded-sm prose-code:text-sm prose-code:before:content-none prose-code:after:content-none",
         // Code block
         "prose-pre:bg-[#050505] prose-pre:border prose-pre:border-[#2A2D35] prose-pre:rounded-none prose-pre:overflow-x-auto",
         // List
         "prose-ul:text-[#E0E0E0] prose-ol:text-[#E0E0E0]",
-        "prose-li:marker:text-[#14B8A6]",
+        "prose-li:marker:text-[#5C6BC0]",
         // HR
         "prose-hr:border-[#2A2D35]",
         // Strong
