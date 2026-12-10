@@ -2,72 +2,89 @@
 
 > Sumber utama: `Packages/ui/src/styles/theme.css` (shared), `Client/styles/globals.css`,
 > `Blog/styles/globals.css`, `Admin/app/globals.css`. Semua nilai di bawah
-> ditarik langsung dari file-file tersebut kecuali diberi catatan lain.
+> ditarik langsung dari file-file tersebut.
+>
+> **Update 2026-12-11** — Token teal/cyan dan CRT dihapus dari Client. Semua
+> app kini memakai identitas prima orange + indigo. Lihat `DECISIONS.md` untuk
+> log keputusan.
 
 ## 1. Arsitektur token
 
 - `Packages/ui/src/styles/theme.css` — blok `@theme` berisi seluruh token shared. Di-import oleh **Blog** dan **Admin** lewat `@import "../../Packages/ui/src/styles/theme.css"`.
-- `Client/styles/globals.css` — punya blok `@theme` sendiri yang **menduplikasi sebagian token** theme.css, plus token tambahan (keyframes, font ZZZ/Metropolis).
-- Konsekuensi: nilai bisa berbeda antara Client dan Blog/Admin. Selisih yang terdeteksi dicatat di `TODO-KONFIRMASI.md`.
+- `Client/styles/globals.css` — blok `@theme` sendiri yang mencerminkan token shared plus token tambahan (keyframes, font ZZZ/Metropolis). Sejak 2026-12-11, nilainya selaras dengan theme.css.
+- `Client/tailwind.config.ts` **sudah dihapus** — Tailwind v4 CSS-first tidak memerlukan config file.
 
 ## 2. Warna — token shared (`theme.css`)
 
-### Background & teks
+### Background
 
 | Token | Nilai | Keterangan |
 |---|---|---|
-| `--color-base` / `--color-background` | `#111216` | Background utama halaman |
+| `--color-base` / `--color-background` | `#111216` | Background utama halaman/section |
 | `--color-background-deep` | `#050505` | Level paling gelap |
-| `--color-background-surface` / `--color-surface` | `#1A1B20` / `#17171B` | Dua token "surface" berbeda nilai → lihat TODO #4 |
-| `--color-background-elevated` | `#22242A` | Permukaan paling tinggi |
-| `--color-muted` | `#FD8A34` | ⚠️ di kode = oranye prima, **bukan** abu `#27272A` → lihat TODO #2 |
-| `--color-muted-hover` | `#323238` | Hover state muted |
-| `--color-warm-silver` | `#E4E0DC` | Teks pendukung (39+ pemakaian di Blog/Packages-ui) |
-| `--color-text-primary/secondary/muted/disabled` | `#FFFFFF` / `#E0E0E0` / `#9CA3AF` / `#4B5563` | Skala teks |
+| `--color-background-surface` / `--color-surface` | `#1A1B20` | Background card/panel/dropdown — **satu nilai** |
+| `--color-background-elevated` | `#22242A` | Permukaan paling tinggi (modal, drawer) |
 
-### Prima — oranye signature (Admin & Blog)
+### Teks
+
+| Token | Nilai |
+|---|---|
+| `--color-text-primary` | `#FFFFFF` |
+| `--color-text-secondary` | `#E0E0E0` |
+| `--color-text-muted` | `#9CA3AF` |
+| `--color-text-disabled` | `#4B5563` |
+| `--color-warm-silver` | `#E4E0DC` |
+
+### Prima — oranye signature (semua app)
 
 | Token | Nilai |
 |---|---|
 | `--color-prima` | `#FD8A34` |
 | `--color-prima-hover` | `#FC7A1E` |
-| `--color-prima-muted` | `rgba(253,138,52,0.12)` |
-| `--color-prima-border` | `rgba(253,138,52,0.25)` |
-| `--color-prima-glow` | `rgba(253,138,52,0.20)` |
+| `--color-prima-muted` | `rgba(253, 138, 52, 0.12)` |
+| `--color-prima-border` | `rgba(253, 138, 52, 0.25)` |
+| `--color-prima-glow` | `rgba(253, 138, 52, 0.20)` |
+| `--color-prima-pill` | `#FD8A34` | aksen interaktif / CTA pill |
 
-Dipakai: selection color Blog & Admin, scrollbar, radial-gradient halaman Admin,
-aksen UI utama Admin. Blog memakai `#FD8A34` di ±97 titik CSS.
+Dipakai: selection color, scrollbar, radial-gradient Admin, aksen UI utama, hover border.
 
-### Accent — teal/cyan (Client, dipertahankan di theme.css "NOT for Admin primary")
+### Surface & muted
 
-| Token | Nilai |
-|---|---|
-| `--color-accent` | `#14B8A6` |
-| `--color-accent-bright` | `#00F5FF` |
-| `--color-accent-muted` | `#0D8A7D` |
-| `--color-accent-glow` | `#14B8A620` |
+| Token | Nilai | Keterangan |
+|---|---|---|
+| `--color-muted` | `#27272A` | Background pill/button sekunder (abu) |
+| `--color-muted-hover` | `#323238` | Hover state muted |
 
-Client memakai teal/cyan di ±91 titik; indigo `#5C6BC0`/`#8676D9`/`#F5B942`
-hanya ±12 titik. → Konflik dengan dokumen lama "satu aksen Slate Indigo": TODO #1.
+### Intent — kategori proyek
 
-### Status & badge (dua set token berbeda)
+| Token | Nilai | Dipakai untuk |
+|---|---|---|
+| `--color-development` | `#5C6BC0` | Slate Indigo — kategori Development |
+| `--color-design` | `#8676D9` | Soft Violet-Indigo — kategori Design |
 
-| Token | Nilai |
-|---|---|
-| `--color-status-active` | `#22C55E` (hijau) |
-| `--color-status-resolved` / `--color-badge-completed` / `--color-development` | `#5C6BC0` (Slate Indigo) |
-| `--color-status-ongoing` / `--color-badge-active` | `#F5B942` (Amber) |
-| `--color-status-archived` | `#6B7280` |
-| `--color-status-critical` / `--color-badge-alert` | `#EF4444` |
-| `--color-design` | `#8676D9` (Soft Violet-Indigo) |
-| `--color-badge-featured` | `#8676D9` |
+### Status & badge
 
-Dua nama token untuk konsep yang sama (mis. `status-active` hijau vs
-`badge-active` amber) → TODO #3.
+| Token | Nilai | Dipakai untuk |
+|---|---|---|
+| `--color-badge-active` | `#F5B942` | Amber — badge ACTIVE / ONGOING |
+| `--color-badge-completed` | `#5C6BC0` | Slate Indigo — badge COMPLETED / RESOLVED |
+| `--color-badge-featured` | `#8676D9` | Violet — badge FEATURED |
+| `--color-badge-alert` | `#EF4444` | Red — badge ALERT / CRITICAL |
+| `--color-status-resolved` | `#5C6BC0` | Status resolved |
+| `--color-status-ongoing` | `#F5B942` | Status ongoing |
+| `--color-status-archived` | `#6B7280` | Status archived |
+| `--color-status-critical` | `#EF4444` | Status critical |
+
+> `--color-status-active: #22C55E` (hijau) **sudah dihapus**. Badge ACTIVE memakai
+> `--color-badge-active: #F5B942` (amber).
 
 ### Border
 
-`--color-border: #2A2D35` · `--color-border-subtle: #1E2028` · `--color-border-accent: rgba(253,138,52,0.25)`
+| Token | Nilai |
+|---|---|
+| `--color-border` | `#2A2D35` |
+| `--color-border-subtle` | `#1E2028` |
+| `--color-border-accent` | `rgba(253, 138, 52, 0.25)` |
 
 ## 3. Tipografi
 
@@ -76,19 +93,18 @@ Dua nama token untuk konsep yang sama (mis. `status-active` hijau vs
 | Heading | `var(--font-heading-loaded)`, fallback Impact / Arial Narrow | theme.css |
 | Body | Inter, system-ui | theme.css |
 | Monospace | JetBrains Mono / Fira Code | theme.css |
-| Identitas | **ZZZ** (custom TTF, weight 400–900) — body font di Blog & Admin | theme.css, `Blog/styles/globals.css` |
+| **Identitas (ZZZ)** | ZZZ (custom TTF, weight 400–900) — body font di Blog & Admin | theme.css |
 | Display bold | Metropolis-Bold (OTF) | theme.css |
 
-Font face ZZZ & Metropolis dideklarasikan di theme.css dan globals.css Client.
-Pemakaian ZZZ sebagai body Blog/Admin → TODO #5.
+Font ZZZ sebagai body font Blog & Admin adalah **keputusan identitas yang disengaja**, bukan eksperimen. Jangan diganti.
 
 Ukuran display: `2xl 4.5rem` · `xl 3.75rem` · `lg 3rem` · `md 2.25rem` · `sm 1.875rem`.
-Judul wajib fluid: `font-size: clamp(2.5rem, 8vw, 6rem);` (spec lama, tetap berlaku).
+Judul wajib fluid: `font-size: clamp(2.5rem, 8vw, 6rem)`.
 
 ## 4. Spacing & grid
 
 - Skala: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 px (8pt makro, 4pt mikro).
-- Extra token Tailwind: `--spacing-18: 4.5rem`, `--spacing-22: 5.5rem`, `--spacing-container: 1280px`.
+- Extra token: `--spacing-18: 4.5rem`, `--spacing-22: 5.5rem`, `--spacing-container: 1280px`.
 
 ### Breakpoints
 
@@ -126,13 +142,14 @@ Kelas `.z-bottom` s.d. `.z-cursor` sudah terdefinisi di theme.css.
 ## 6. Radius & shadow
 
 - Radius: `xs 0.125rem` · `2xl 1rem` · `3xl 1.5rem`.
-- Shadow: `--shadow-glow-prima` (orange), `--shadow-glow-accent` (teal), `--shadow-glow-cyan`, `--shadow-inner-subtle`, `--shadow-panel: 0 4px 24px 0 rgba(0,0,0,0.6)`.
+- Shadow:
+  - `--shadow-glow-prima: 0 0 20px 4px rgba(253, 138, 52, 0.20)`
+  - `--shadow-glow-prima-lg: 0 0 40px 8px rgba(253, 138, 52, 0.25)`
+  - `--shadow-inner-subtle: inset 0 1px 0 0 rgba(255,255,255,0.05)`
+  - `--shadow-panel: 0 4px 24px 0 rgba(0,0,0,0.6)`
 
-## 7. Aturan styling per AGENTS.md (berlaku)
+## 7. Aturan styling (berlaku)
 
-- Tailwind v4 hanya untuk token warna & tipografi dasar.
+- Tailwind v4 hanya untuk token warna & tipografi dasar. Tidak ada `tailwind.config.ts`.
 - Layout, spacing custom, posisi, animasi/transform, breakpoint custom → **CSS Modules** (`*.module.css`).
 - Bila ragu sesuatu "token" atau "layout", default ke CSS Modules.
-
-> ⚠️ `Client/tailwind.config.ts` masih ada (dipakai via `@config` di globals.css
-> Client) meski AGENTS.md menyatakan tidak perlu config file → TODO #7.
