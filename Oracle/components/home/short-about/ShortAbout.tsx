@@ -38,7 +38,7 @@ const itemVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: [0.76, 0, 0.24, 1] },
+    transition: { duration: 0.4, ease: [0.76, 0, 0.24, 1] as [number, number, number, number] },
   },
 };
 
@@ -90,7 +90,7 @@ export function ShortAbout() {
               role="listitem"
               variants={itemVariants}
               whileHover={{ y: -2 }}
-              transition={{ duration: 0.15, ease: [0.25, 1, 0.5, 1] }}
+              transition={{ duration: 0.15, ease: [0.25, 1, 0.5, 1] as [number, number, number, number] }}
             >
               <div className={styles.pillarHeader}>
                 <span className={styles.pillarIcon} aria-hidden="true">
