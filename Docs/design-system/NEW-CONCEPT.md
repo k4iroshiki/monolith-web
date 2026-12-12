@@ -1,3 +1,5 @@
+> **Referensi saja.** Hanya bahasa simbol yang diadopsi (`foundations/symbols.md`). Palet dan aturan lain tidak berlaku.
+
 # Design Direction — Mythological Cosmic Architecture
 
 ## 1. Core Visual Identity

@@ -1,45 +1,39 @@
-# 00 — Prinsip Desain Kairoshi
+# 00 — Prinsip Desain
 
-> Migrasi dari `archive/DESIGN.md` Bab 1. Bagian "kenapa", bukan "bagaimana".
+**Ancient symbolism. Cosmic atmosphere. Modern engineering.**
 
-## Premis
+## Dua lapisan visual
 
-Kairoshi adalah situs portofolio profesional — diperlakukan seperti website
-profesional pada umumnya, dengan kualitas visual, komponen, dan animasi yang
-ditingkatkan. Peningkatan datang dari **kejelasan struktur dan presisi
-eksekusi**, bukan objek dekoratif rumit atau tema fiksi.
-
-## Referensi dan batasannya
-
-| Referensi | Yang diambil | Yang TIDAK diambil |
+| Lapisan | Tugas | Wujud |
 |---|---|---|
-| Zenless Zone Zero (ZZZ) | Cara UI menyusun informasi: rapi, terstruktur, hierarki jelas, elemen interaktif mudah dikenali | Tema HUD, elemen taktis/militer, nuansa gaming/sci-fi |
-| Neverness to Everness (NTE) | Bentuk layout: proporsi lapang, tipografi tenang, nuansa premium dewasa | Struktur narasi atau tema dunia game |
-| Swiss Design / editorial modern | Fungsi di atas dekorasi, grid disiplin, ruang negatif cukup | — |
+| Technical / Architectural | Struktur dan hierarki | Grid hairline, border 1px, sudut tajam, nomor section, metadata monospace |
+| Cosmic / Luminous | Atmosfer dan penekanan | Aurora, gradien biru-cyan, glass dan liquid glass secukupnya |
 
-## Larangan keras (berlaku untuk semua app)
+Jangan terapkan keduanya ke semua komponen. Struktur datang dari lapisan teknis; atmosfer hanya pada titik penting.
 
-- Tidak ada framing "kamu sedang login ke sistem operator", efek boot-up, layar rusak, istilah command-line, atau HUD.
-- Tidak ada tema militer/sci-fi pada elemen visual maupun microcopy.
-- Setiap elemen visual punya alasan struktural untuk hadir.
-- Label fungsional (tombol, navigasi, badge, microcopy) harus dipahami dalam hitungan detik tanpa konteks tambahan.
+## Lakukan
 
-> ⚠️ **Catatan audit 2026-12-04:** kode `Aether/styles/globals.css` saat ini
-> masih memuat keyframes `crt-on`, `glitch`, `scan-line`, dan warna neon cyan
-> `#00F5FF` — bertentangan dengan larangan di atas. Status konflik ini ada di
-> `TODO-KONFIRMASI.md` item #1. Sampai user memutuskan, jangan menambah
-> pemakaian baru efek-efek tersebut, dan jangan juga menghapusnya tanpa konfirmasi.
+- Satu palet global untuk ketiga app.
+- Bedakan app lewat komposisi, hierarki tipografi, kepadatan, dan intensitas efek.
+- Utamakan keterbacaan dan aksesibilitas.
+- Beri alasan struktural untuk setiap elemen dekoratif.
 
-## Motion sebagai bahasa
+## Jangan
 
-Setiap animasi menegaskan perubahan state (transisi, sukses, loading), punya
-bobot (squash & stretch halus), terasa presisi dan disengaja. Bukan dekorasi
-tanpa makna, bukan juga linear/fade generik ala template.
+- Membuat palet brand terpisah per app.
+- Memaksakan grid ATLAS ke ORACLE.
+- Memberi glass pada semua komponen atau menganimasikan semua background.
+- Memakai kartu SaaS serba membulat.
+- Memakai tema HUD/militer: boot-up, layar rusak, glitch, scan-line, gaya command-line.
+- Menulis anotasi teknis palsu (ID, koordinat, status) yang tidak mewakili data nyata.
 
-## Konsistensi antar app
+## Boleh
 
-Home, About, Contact, dan Projects di Aether harus terasa sebagai satu produk
-visual. Link navigasi menuju Oracle memakai label dan gaya visual yang sama dengan
-link internal — pengunjung tidak boleh merasakan "lompatan" ke situs asing.
-Atlas dan Oracle boleh punya karakter masing-masing, tapi tetap memakai token
-fondasi dari `Packages/ui`.
+Nomor section, label kategori, timestamp, dan ID dalam monospace, **selama isinya informasi nyata** dan label fungsionalnya langsung dipahami.
+
+## Aksesibilitas
+
+- Kontras 4,5:1 untuk teks normal; 3:1 untuk teks besar dan batas komponen interaktif.
+- Semua aksi bisa dipakai lewat keyboard dengan fokus terlihat.
+- Status tidak hanya dibedakan lewat warna.
+- `prefers-reduced-motion` dihormati di ketiga app.
