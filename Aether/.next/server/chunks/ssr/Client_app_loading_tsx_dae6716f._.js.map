@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 7, "column": 0}, "map": {"version":3,"sources":["file:///mnt/data/Projects/KairoshiPortfolio/Client/app/loading.tsx"],"sourcesContent":["export default function Loading() {\n  return (\n    <div className=\"flex min-h-dvh flex-col items-center justify-center gap-4 bg-[#111216]\">\n      <p className=\"font-mono text-xs tracking-widest text-[#FD8A34] uppercase animate-pulse\">\n        Loading...\n      </p>\n      <div className=\"flex gap-1\">\n        {[0, 1, 2].map((i) => (\n          <span\n            key={i}\n            className=\"block h-1 w-6 bg-[#FD8A34] opacity-40 animate-pulse\"\n            style={{ animationDelay: `${i * 0.15}s` }}\n          />\n        ))}\n      </div>\n    </div>\n  );\n}\n"],"names":[],"mappings":";;;;;AAAe,SAAS;IACtB,qBACE,8OAAC;QAAI,WAAU;;0BACb,8OAAC;gBAAE,WAAU;0BAA2E;;;;;;0BAGxF,8OAAC;gBAAI,WAAU;0BACZ;oBAAC;oBAAG;oBAAG;iBAAE,CAAC,GAAG,CAAC,CAAC,kBACd,8OAAC;wBAEC,WAAU;wBACV,OAAO;4BAAE,gBAAgB,GAAG,IAAI,KAAK,CAAC,CAAC;wBAAC;uBAFnC;;;;;;;;;;;;;;;;AAQjB","debugId":null}}]
-}

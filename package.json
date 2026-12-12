@@ -18,7 +18,7 @@
     "dev:server": "npm run start:dev --workspace=Server",
     "dev:oracle": "npm run dev --workspace=Oracle",
     "dev:atlas": "npm run dev --workspace=Atlas",
-    "build": "npm run build --workspace=Aether && npm run build --workspace=Server && npm run build --workspace=Oracle && npm run build --workspace=Atlas",
+    "build": "npm run build:aether && npm run build:server && npm run build:oracle && npm run build:atlas",
     "build:aether": "NODE_ENV=production npm run build --workspace=Aether",
     "build:server": "npm run build --workspace=Server",
     "build:oracle": "NODE_ENV=production npm run build --workspace=Oracle",

@@ -1,1 +1,0 @@
-self.__NEXT_FONT_MANIFEST="{\n  \"app\": {\n    \"[project]/Client/app/(main)/page\": [\n      \"static/media/Metropolis_Bold-s.p.2e51c1dd.otf\",\n      \"static/media/ZZZ-s.p.14398c35.ttf\"\n    ]\n  },\n  \"appUsingSizeAdjust\": true,\n  \"pages\": {},\n  \"pagesUsingSizeAdjust\": false\n}"
