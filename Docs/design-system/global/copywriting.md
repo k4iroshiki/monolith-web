@@ -26,7 +26,7 @@
 | `ACTIVE` | Amber `#F5B942` (spec) | Project development berjalan |
 | `COMPLETED` | Slate Indigo `#5C6BC0` | Project selesai |
 | `FEATURED` | Soft Violet-Indigo `#8676D9` | Project unggulan |
-| `RESOLVED` | Slate Indigo | Artikel blog tuntas |
+| `RESOLVED` | Slate Indigo | Artikel Oracle tuntas |
 | `ONGOING` | Amber | Artikel berjalan |
 | `ALERT` | Red `#EF4444` | Selektif — perlu perhatian |
 
@@ -40,8 +40,10 @@
 | Development | `LIVE DEMO`, `GITHUB` |
 | Design | `FIGMA`, `BEHANCE` |
 
-## Terjemahan badge (Client i18n)
+## Terjemahan badge (Aether i18n)
 
 `ACTIVE → AKTIF` · `COMPLETED → SELESAI` · dst — badge ikut locale, jangan
-dibiarkan Inggris saat UI Indonesia. Semua string via translation key
-(`Client/messages/en.json`, `id.json`), tidak hardcode.
+dibiarkan Inggris saat UI Indonesia. - `en` / `id`, files in `Aether/messages/*.json`, locale prefix routing, `hreflang`.
+- Status badges translated (`AKTIF`, `SELESAI`, etc.).
+- Fallback locale → English. Dates via `Intl.DateTimeFormat`.
+- **Aether only.** Oracle is single-language.

@@ -104,7 +104,7 @@ Menyimpan kredensial akun administratif sistem.
 - `createdAt` & `updatedAt`: Timestamp audit otomatis.
 
 ### 2.2 Model `Project` (Tabel: `projects`)
-Menyimpan portofolio karya pengembang (Development dan Design showcase) yang ditampilkan pada aplikasi `Client`.
+Menyimpan portofolio karya pengembang (Development dan Design showcase) yang ditampilkan pada aplikasi `Aether`.
 - `id` (String, PK, CUID).
 - `slug` (String, Unique): Slug ramah-URL (misal: `kairoshi-portfolio`).
 - `title` (String): Judul proyek.
@@ -118,12 +118,12 @@ Menyimpan portofolio karya pengembang (Development dan Design showcase) yang dit
 - `order` (Int, default: `0`): Urutan display dalam bento grid.
 - `status` (ProjectStatus Enum):
   - `DRAFT`: Proyek dalam persiapan, tidak tampil di publik.
-  - `PUBLISHED`: Tampil di publik pada `Client`.
+  - `PUBLISHED`: Tampil di publik pada `Aether`.
   - `ARCHIVED`: Diarsipkan dari listing publik.
 - `publishedAt` (DateTime, Nullable).
 
 ### 2.3 Model `Post` (Tabel: `posts`)
-Menyimpan artikel dan catatan teknis untuk aplikasi `Blog`.
+Menyimpan artikel dan catatan teknis untuk aplikasi `Oracle`.
 - `id` (String, PK, CUID).
 - `title` (String): Judul artikel.
 - `slug` (String, Unique): Slug unik artikel (e.g. `building-monorepo-npm-workspaces`).
@@ -140,20 +140,20 @@ Menyimpan artikel dan catatan teknis untuk aplikasi `Blog`.
   - `RESOLVED`: Catatan/laporan teknis yang masalahnya sudah terpecahkan.
   - `ARCHIVED`: Artikel lawas yang diarsipkan.
   - `CRITICAL`: Isu atau analisis pasca-insiden yang membutuhkan perhatian khusus.
-- `featured` (Boolean, default: `false`): Ditampilkan pada section "Featured Article" di halaman utama Blog.
+- `featured` (Boolean, default: `false`): Ditampilkan pada section "Featured Article" di halaman utama Oracle.
 - `resources` (Json[], default: `[]`): Array referensi terstruktur (e.g. link dokumentasi, repo, live demo).
 - `tags` (Relasi Many-to-Many ke model `Tag`).
 - `publishedAt` (DateTime, Nullable): Waktu publikasi artikel pertama kali.
 
 ### 2.4 Model `Tag` (Tabel: `tags`)
-Topik/kategori spesifik untuk memfilter artikel Blog.
+Topik/kategori spesifik untuk memfilter artikel Oracle.
 - `id` (String, PK, CUID).
 - `slug` (String, Unique): Identifier URL tag (misal: `nextjs`, `docker`, `typescript`).
 - `label` (String): Label teks display (misal: `Next.js 15`).
 - `posts` (Relasi Many-to-Many balik ke `Post`).
 
 ### 2.5 Model `Contact` (Tabel: `contacts`)
-Menyimpan pesan yang dikirimkan oleh pengunjung melalui formulir kontak di `Client`.
+Menyimpan pesan yang dikirimkan oleh pengunjung melalui formulir kontak di `Aether`.
 - `id` (String, PK, CUID).
 - `name` (String): Nama pengirim.
 - `email` (String): Alamat email pengirim.

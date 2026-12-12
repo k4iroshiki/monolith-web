@@ -1,0 +1,25 @@
+/* [project]/Client/app/fontheading_9d68e4c6.module.css [app-client] (css) */
+@font-face {
+  font-family: fontHeading;
+  src: url("../media/ZZZ-s.p.14398c35.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: fontHeading Fallback;
+  src: local(Arial);
+  ascent-override: 80.48%;
+  descent-override: 18.27%;
+  line-gap-override: 0.0%;
+  size-adjust: 136.31%;
+}
+
+.fontheading_9d68e4c6-module__Fz_Ozq__className {
+  font-family: fontHeading, fontHeading Fallback, Impact, Arial Narrow, sans-serif;
+}
+
+.fontheading_9d68e4c6-module__Fz_Ozq__variable {
+  --font-heading-loaded: "fontHeading", "fontHeading Fallback", Impact, Arial Narrow, sans-serif;
+}
+
+/*# sourceMappingURL=Client_app_fontheading_9d68e4c6_module_css_f9ee138c._.single.css.map*/

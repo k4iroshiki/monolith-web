@@ -1,0 +1,25 @@
+/* [project]/Client/app/fontbody_be0078cb.module.css [app-client] (css) */
+@font-face {
+  font-family: fontBody;
+  src: url("../media/Metropolis_Bold-s.p.2e51c1dd.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: fontBody Fallback;
+  src: local(Arial);
+  ascent-override: 70.65%;
+  descent-override: 18.22%;
+  line-gap-override: 0.0%;
+  size-adjust: 112.52%;
+}
+
+.fontbody_be0078cb-module__D7l_xa__className {
+  font-family: fontBody, fontBody Fallback, Inter, system-ui, sans-serif;
+}
+
+.fontbody_be0078cb-module__D7l_xa__variable {
+  --font-body-loaded: "fontBody", "fontBody Fallback", Inter, system-ui, sans-serif;
+}
+
+/*# sourceMappingURL=Client_app_fontbody_be0078cb_module_css_f9ee138c._.single.css.map*/

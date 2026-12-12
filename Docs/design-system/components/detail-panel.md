@@ -7,7 +7,7 @@
 Spec lama: **split master-detail view** (card sticky kiri, panel kanan; bukan
 modal, bukan pindah halaman; mobile = full-screen takeover).
 
-Kode nyata: Client punya route `app/(main)/projects/[slug]/` — detail project
+Kode nyata: Aether punya route `app/(main)/projects/[slug]/` — detail project
 adalah **halaman penuh dengan URL sendiri**, bukan split panel.
 
 → Sampai user memutuskan, treat halaman `[slug]` sebagai implementasi sah, dan
@@ -32,4 +32,4 @@ Transisi antar entry: Exit 180ms → Snappy Entrance 200ms berurutan.
 ## Yang sengaja tidak ada
 
 - Komentar/diskusi di detail Development/Design — showcase kurasi, bukan konten diskusi.
-- Sistem komentar Blog juga sudah dihapus total (lihat `DECISIONS.md`).
+- Sistem komentar Oracle juga sudah dihapus total (lihat `DECISIONS.md`).

@@ -30,7 +30,7 @@ git pull origin staging
 # ... kerjakan perubahan ...
 
 git add .
-git commit -m "fix(client): ganti warna border card development"
+git commit -m "fix(aether): ganti warna border card development"
 
 git push origin staging
 ```
@@ -110,13 +110,13 @@ git push origin staging
 
 ### Scope (optional, recommended)
 
-Workspace yang terpengaruh: `client`, `blog`, `admin`, `server`, `packages-ui`,
+Workspace yang terpengaruh: `aether`, `oracle`, `atlas`, `server`, `packages-ui`,
 `database`, `docs`, `root`.
 
 ### Examples
 
 ```bash
-git commit -m "fix(client): replace teal border with prima orange on card hover"
+git commit -m "fix(aether): replace teal border with prima orange on card hover"
 git commit -m "feat(server): add view count endpoint with IP dedup"
 git commit -m "style(packages-ui): update badge resolved color to indigo"
 git commit -m "docs: update tokens.md after Blok A cleanup"

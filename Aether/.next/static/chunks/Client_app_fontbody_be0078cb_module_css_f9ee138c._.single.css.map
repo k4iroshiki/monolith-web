@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/Client/app/fontbody_be0078cb.module.css"],"sourcesContent":["@font-face {\n    font-family: 'fontBody';\n    src: url('@vercel/turbopack-next/internal/font/local/font?{%22path%22:%22../assets/fonts/Metropolis-Bold.otf%22,%22preload%22:true,%22has_size_adjust%22:true}') format('opentype');\n    font-display: swap;\n    \n}\n\n@font-face {\n    font-family: 'fontBody Fallback';\n    src: local(\"Arial\");\n    ascent-override: 70.65%;\ndescent-override: 18.22%;\nline-gap-override: 0.00%;\nsize-adjust: 112.52%;\n\n}\n\n.className {\n    font-family: 'fontBody', 'fontBody Fallback', Inter, system-ui, sans-serif;\n    \n}\n.variable {\n    --font-body-loaded: 'fontBody', 'fontBody Fallback', Inter, system-ui, sans-serif;\n}\n\n"],"names":[],"mappings":"AAAA;;;;;;AAOA;;;;;;;;;AAUA;;;;AAIA"}}]
+}

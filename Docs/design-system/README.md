@@ -28,9 +28,9 @@ Docs/design-system/
 │   ├── card.md             # poly-variant card (intent + layout)
 │   └── detail-panel.md     # detail project (dev/design)
 ├── pages/
-│   ├── client.md           # Home, About, Contact, Projects
-│   ├── blog.md             # web artikel mandiri
-│   └── admin.md            # dashboard internal
+│   ├── aether.md           # Home, About, Contact, Projects
+│   ├── oracle.md           # web artikel mandiri
+│   └── atlas.md            # dashboard internal
 ├── global/
 │   └── copywriting.md      # glossary istilah UI final + badge label
 ├── DECISIONS.md            # keputusan final (dilindungi)

@@ -1,0 +1,11 @@
+{
+  "pages": {},
+  "app": {
+    "[project]/Client/app/_not-found/page": [
+      "static/media/Metropolis_Bold-s.p.2e51c1dd.otf",
+      "static/media/ZZZ-s.p.14398c35.ttf"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pagesUsingSizeAdjust": false
+}

@@ -1,7 +1,7 @@
 # Motion Spec
 
-> Sumber kebenaran: `Client/components/motion/fade/FadeUp.tsx`,
-> `Client/components/motion/reveal/Reveal.tsx`, dan `AGENTS.md`.
+> Sumber kebenaran: `Aether/components/motion/fade/FadeUp.tsx`,
+> `Aether/components/motion/reveal/Reveal.tsx`, dan `AGENTS.md`.
 >
 > **Update 2026-12-11** — Keyframes CRT dihapus. Nilai durasi/easing
 > diverifikasi dari file komponen nyata.
@@ -23,7 +23,7 @@
 
 ## Komponen motion yang tersedia
 
-Lokasi: `Client/components/motion/`
+Lokasi: `Aether/components/motion/`
 
 | Export | File | Fungsi |
 |---|---|---|
@@ -36,6 +36,9 @@ Lokasi: `Client/components/motion/`
 
 Semua komponen memakai `whileInView` + `viewport={{ once: true, margin: "-50px" }}` —
 animasi hanya berjalan sekali saat elemen masuk viewport.
+
+> Subfolder `transition/`, `magnetic/`, `cursor/` **tidak ada** di Aether saat ini
+> (verified 2026-12-11). Komponen-komponen tersebut belum diimplementasikan.
 
 ## Library mapping
 
@@ -65,7 +68,7 @@ RESOLVED (konfirmasi visual + micro-feedback)
 Dipakai di: Interactive Contact Form, Detail Panel. Transisi antar card dalam
 panel: Exit 180ms → Snappy Entrance 200ms berurutan, bukan cross-fade.
 
-## Keyframes di globals.css (Client)
+## Keyframes di globals.css (Aether)
 
 | Keyframe | Durasi | Status |
 |---|---|---|

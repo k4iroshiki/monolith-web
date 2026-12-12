@@ -1,18 +1,18 @@
 # Foundations — Token & Grid
 
-> Sumber utama: `Packages/ui/src/styles/theme.css` (shared), `Client/styles/globals.css`,
-> `Blog/styles/globals.css`, `Admin/app/globals.css`. Semua nilai di bawah
+> Sumber utama: `Packages/ui/src/styles/theme.css` (shared), `Aether/styles/globals.css`,
+> `Oracle/styles/globals.css`, `Atlas/app/globals.css`. Semua nilai di bawah
 > ditarik langsung dari file-file tersebut.
 >
-> **Update 2026-12-11** — Token teal/cyan dan CRT dihapus dari Client. Semua
+> **Update 2026-12-11** — Token teal/cyan dan CRT dihapus dari Aether. Semua
 > app kini memakai identitas prima orange + indigo. Lihat `DECISIONS.md` untuk
 > log keputusan.
 
 ## 1. Arsitektur token
 
-- `Packages/ui/src/styles/theme.css` — blok `@theme` berisi seluruh token shared. Di-import oleh **Blog** dan **Admin** lewat `@import "../../Packages/ui/src/styles/theme.css"`.
-- `Client/styles/globals.css` — blok `@theme` sendiri yang mencerminkan token shared plus token tambahan (keyframes, font ZZZ/Metropolis). Sejak 2026-12-11, nilainya selaras dengan theme.css.
-- `Client/tailwind.config.ts` **sudah dihapus** — Tailwind v4 CSS-first tidak memerlukan config file.
+- `Packages/ui/src/styles/theme.css` — blok `@theme` berisi seluruh token shared. Di-import oleh **Oracle** dan **Atlas** lewat `@import "../../Packages/ui/src/styles/theme.css"`.
+- `Aether/styles/globals.css` — blok `@theme` sendiri yang mencerminkan token shared plus token tambahan (keyframes, font ZZZ/Metropolis). Sejak 2026-12-11, nilainya selaras dengan theme.css.
+- `Aether/tailwind.config.ts` **sudah dihapus** — Tailwind v4 CSS-first tidak memerlukan config file.
 
 ## 2. Warna — token shared (`theme.css`)
 
@@ -46,7 +46,7 @@
 | `--color-prima-glow` | `rgba(253, 138, 52, 0.20)` |
 | `--color-prima-pill` | `#FD8A34` | aksen interaktif / CTA pill |
 
-Dipakai: selection color, scrollbar, radial-gradient Admin, aksen UI utama, hover border.
+Dipakai: selection color, scrollbar, radial-gradient Atlas, aksen UI utama, hover border.
 
 ### Surface & muted
 
@@ -93,10 +93,10 @@ Dipakai: selection color, scrollbar, radial-gradient Admin, aksen UI utama, hove
 | Heading | `var(--font-heading-loaded)`, fallback Impact / Arial Narrow | theme.css |
 | Body | Inter, system-ui | theme.css |
 | Monospace | JetBrains Mono / Fira Code | theme.css |
-| **Identitas (ZZZ)** | ZZZ (custom TTF, weight 400–900) — body font di Blog & Admin | theme.css |
+| **Identitas (ZZZ)** | ZZZ (custom TTF, weight 400–900) — body font di Oracle & Atlas | theme.css |
 | Display bold | Metropolis-Bold (OTF) | theme.css |
 
-Font ZZZ sebagai body font Blog & Admin adalah **keputusan identitas yang disengaja**, bukan eksperimen. Jangan diganti.
+Font ZZZ sebagai body font Oracle & Atlas adalah **keputusan identitas yang disengaja**, bukan eksperimen. Jangan diganti.
 
 Ukuran display: `2xl 4.5rem` · `xl 3.75rem` · `lg 3rem` · `md 2.25rem` · `sm 1.875rem`.
 Judul wajib fluid: `font-size: clamp(2.5rem, 8vw, 6rem)`.

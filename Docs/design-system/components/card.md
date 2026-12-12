@@ -1,7 +1,7 @@
 # Component — Card
 
 > Sumber kebenaran: `Packages/ui/src/Card/Card.tsx` + `Card.module.css`
-> (`@kairoshi/ui`). Dipakai di Client, Blog, dan Admin via shared package.
+> (`@kairoshi/ui`). Dipakai di Aether, Oracle, dan Atlas via shared package.
 >
 > **Update 2026-12-11** — Spec ditulis ulang mengikuti komponen nyata
 > (bukan spec lama yang belum terimplementasi). Lihat TODO #10.
@@ -32,10 +32,10 @@ Mengontrol warna border dan hover shadow. Default: `surface`.
 | `design` | Violet-Indigo `#8676D9` × 20% | Violet-Indigo solid | `0 4px 20px` violet × 12% |
 | `surface` | `--color-border` (#2A2D35) | — | — |
 | `elevated` | `--color-border` (#2A2D35) | — | — |
-| `reports` | ~~deprecated~~ — jangan dipakai di Client |
+| `reports` | ~~deprecated~~ — jangan dipakai di Aether |
 
-> `intent="reports"` masih ada di CSS tapi **tidak boleh dipakai di Client**.
-> Reports adalah entitas Admin internal. Lihat DECISIONS.md #6.
+> `intent="reports"` masih ada di CSS tapi **tidak boleh dipakai di Aether**.
+> Reports adalah entitas Atlas internal. Lihat DECISIONS.md #6.
 
 ## Prop: `layout`
 
@@ -74,7 +74,7 @@ Default: `auto`.
 
 ## Pemakaian badge di dalam kartu
 
-Gunakan komponen `<Badge>` (dari `@kairoshi/ui` atau `Client/components/ui/button/Badge.tsx`):
+Gunakan komponen `<Badge>` (dari `@kairoshi/ui` atau `Aether/components/ui/button/Badge.tsx`):
 
 | Konteks | Badge intent |
 |---|---|
@@ -85,9 +85,9 @@ Gunakan komponen `<Badge>` (dari `@kairoshi/ui` atau `Client/components/ui/butto
 | Proyek unggulan | `featured` (Violet) |
 | Status berjalan | `ongoing` (Amber) |
 
-## Konvensi penggunaan di Client
+## Konvensi penggunaan di Aether
 
 - Kartu proyek di halaman `/projects` memakai `intent="development"` atau `intent="design"` sesuai kategori proyek.
 - Layout `grid` untuk tampilan grid statis, `carousel` untuk scroll horizontal.
-- `layout="list"` dipertahankan untuk kemungkinan tampilan list di Admin.
-- Jangan memakai `intent="reports"` di Client.
+- `layout="list"` dipertahankan untuk kemungkinan tampilan list di Atlas.
+- Jangan memakai `intent="reports"` di Aether.

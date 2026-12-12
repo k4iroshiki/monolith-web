@@ -24,7 +24,7 @@ eksekusi**, bukan objek dekoratif rumit atau tema fiksi.
 - Setiap elemen visual punya alasan struktural untuk hadir.
 - Label fungsional (tombol, navigasi, badge, microcopy) harus dipahami dalam hitungan detik tanpa konteks tambahan.
 
-> ⚠️ **Catatan audit 2026-12-04:** kode `Client/styles/globals.css` saat ini
+> ⚠️ **Catatan audit 2026-12-04:** kode `Aether/styles/globals.css` saat ini
 > masih memuat keyframes `crt-on`, `glitch`, `scan-line`, dan warna neon cyan
 > `#00F5FF` — bertentangan dengan larangan di atas. Status konflik ini ada di
 > `TODO-KONFIRMASI.md` item #1. Sampai user memutuskan, jangan menambah
@@ -38,8 +38,8 @@ tanpa makna, bukan juga linear/fade generik ala template.
 
 ## Konsistensi antar app
 
-Home, About, Contact, dan Projects di Client harus terasa sebagai satu produk
-visual. Link navigasi menuju Blog memakai label dan gaya visual yang sama dengan
+Home, About, Contact, dan Projects di Aether harus terasa sebagai satu produk
+visual. Link navigasi menuju Oracle memakai label dan gaya visual yang sama dengan
 link internal — pengunjung tidak boleh merasakan "lompatan" ke situs asing.
-Admin dan Blog boleh punya karakter masing-masing, tapi tetap memakai token
+Atlas dan Oracle boleh punya karakter masing-masing, tapi tetap memakai token
 fondasi dari `Packages/ui`.

@@ -19,9 +19,9 @@ KairoshiPortfolio is structured as an **npm monorepo workspace** separating publ
 
 ```
 KairoshiPortfolio/
-├── Client/          # Public Portfolio (Next.js 15, Three.js, Framer Motion, next-intl)
-├── Blog/            # Independent Technical Blog & Report Articles (Next.js 15, Markdown, ISR)
-├── Admin/           # Admin Management Dashboard (Next.js 15, Server Actions, HttpOnly Session)
+├── Aether/          # Public Portfolio (Next.js 15, Three.js, Framer Motion, next-intl)
+├── Oracle/          # Independent Technical Blog & Articles (Next.js 15, Markdown, ISR)
+├── Atlas/           # Admin Management Dashboard (Next.js 15, Server Actions, HttpOnly Session)
 ├── Server/          # Central REST API Engine (NestJS 11, JWT Rotation, Redis, Cloudinary)
 ├── Packages/ui/     # Shared UI Component Library (@kairoshi/ui)
 ├── Database/        # Prisma Schema, Migrations & Database Seeds (PostgreSQL 16)
@@ -50,7 +50,7 @@ Copy template environment files:
 ```bash
 cp .env.example .env
 ```
-*(Optionally configure `Client/.env.local`, `Blog/.env.local`, and `Admin/.env.local` if custom ports/hosts are needed).*
+*(Optionally configure `Aether/.env.local`, `Oracle/.env.local`, and `Atlas/.env.local` if custom ports/hosts are needed).*
 
 ### 3. Spin Up Infrastructure
 Start local PostgreSQL and Redis services via Docker:
@@ -73,9 +73,9 @@ npm run dev
 
 | Service | Local URL | Description |
 |---|---|---|
-| **Client** | `http://localhost:3000` | Public portfolio showcase |
-| **Blog** | `http://localhost:3001` | Technical articles and project reports |
-| **Admin** | `http://localhost:3003` | Administrative management dashboard |
+| **Aether** | `http://localhost:3000` | Public portfolio showcase |
+| **Oracle** | `http://localhost:3001` | Technical articles and blog |
+| **Atlas** | `http://localhost:3003` | Administrative management dashboard |
 | **Server API** | `http://localhost:5000/api/v1` | Central NestJS REST API |
 | **Swagger Docs** | `http://localhost:5000/api/docs` | OpenAPI documentation interface |
 
@@ -87,11 +87,11 @@ All management tasks are executed directly from the root repository:
 
 ```bash
 # ── Development ─────────────────────────────────────────────────────────────
-npm run dev               # Run all services concurrently (Client, Server, Blog, Admin)
-npm run dev:client        # Run only Client workspace
+npm run dev               # Run all services concurrently (Aether, Server, Oracle, Atlas)
+npm run dev:aether        # Run only Aether workspace
 npm run dev:server        # Run only Server workspace
-npm run dev:blog          # Run only Blog workspace
-npm run dev:admin         # Run only Admin workspace
+npm run dev:oracle        # Run only Oracle workspace
+npm run dev:atlas         # Run only Atlas workspace
 
 # ── Code Quality & Verification ─────────────────────────────────────────────
 npm run type-check        # Run TypeScript verification across all workspaces

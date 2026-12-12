@@ -5,14 +5,14 @@
 # Production:  docker compose --profile production up -d
 # =============================================================================
 
-name: kairoshi-portfolio
+name: monolith-web
 
 services:
 
   # ── PostgreSQL ──────────────────────────────────────────────────────────────
   postgres:
     image: postgres:16-alpine
-    container_name: kairoshi_postgres
+    container_name: monolith_postgres
     restart: unless-stopped
     env_file:
       - .env
@@ -37,7 +37,7 @@ services:
   # ── Redis ────────────────────────────────────────────────────────────────────
   redis:
     image: redis:7-alpine
-    container_name: kairoshi_redis
+    container_name: monolith_redis
     restart: unless-stopped
     command: >
       redis-server
@@ -67,7 +67,7 @@ services:
       context: .
       dockerfile: Docker/Server/Dockerfile
       target: production
-    container_name: kairoshi_server
+    container_name: monolith_server
     restart: unless-stopped
     env_file:
       - .env
@@ -91,17 +91,17 @@ services:
     networks:
       - kairoshi_network
 
-  # ── Client (Next.js) — hanya production ───────────────────────────────────
-  client:
+  # ── Aether (Next.js) — hanya production ───────────────────────────────────
+  aether:
     build:
       context: .
-      dockerfile: Docker/Client/Dockerfile
+      dockerfile: Docker/Aether/Dockerfile
       target: production
-    container_name: kairoshi_client
+    container_name: monolith_aether
     restart: unless-stopped
     env_file:
       - .env
-      - Client/.env.local
+      - Aether/.env.local
     environment:
       NODE_ENV: ${NODE_ENV:-production}
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://server:5000/api/v1}
@@ -114,17 +114,17 @@ services:
     networks:
       - kairoshi_network
 
-  # ── Blog (Next.js) — hanya production ─────────────────────────────────────
-  blog:
+  # ── Oracle (Next.js) — hanya production ─────────────────────────────────────
+  oracle:
     build:
       context: .
-      dockerfile: Docker/Blog/Dockerfile
+      dockerfile: Docker/Oracle/Dockerfile
       target: production
-    container_name: kairoshi_blog
+    container_name: monolith_oracle
     restart: unless-stopped
     env_file:
       - .env
-      - Blog/.env.local
+      - Oracle/.env.local
     environment:
       NODE_ENV: ${NODE_ENV:-production}
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://server:5000/api/v1}
@@ -138,17 +138,17 @@ services:
     networks:
       - kairoshi_network
 
-  # ── Admin (Next.js) — hanya production ────────────────────────────────────
-  admin:
+  # ── Atlas (Next.js) — hanya production ────────────────────────────────────
+  atlas:
     build:
       context: .
-      dockerfile: Docker/Admin/Dockerfile
+      dockerfile: Docker/Atlas/Dockerfile
       target: production
-    container_name: kairoshi_admin
+    container_name: monolith_atlas
     restart: unless-stopped
     env_file:
       - .env
-      - Admin/.env.local
+      - Atlas/.env.local
     environment:
       NODE_ENV: ${NODE_ENV:-production}
       API_URL: ${API_URL:-http://server:5000/api/v1}
@@ -165,7 +165,7 @@ services:
   # ── Nginx (Reverse Proxy) — hanya production ───────────────────────────────
   nginx:
     image: nginx:1.27-alpine
-    container_name: kairoshi_nginx
+    container_name: monolith_nginx
     restart: unless-stopped
     ports:
       - "80:80"
@@ -175,9 +175,9 @@ services:
       - ./Docker/Nginx/conf.d:/etc/nginx/conf.d:ro
       - nginx_logs:/var/log/nginx
     depends_on:
-      - client
-      - blog
-      - admin
+      - aether
+      - oracle
+      - atlas
       - server
     profiles:
       - production
@@ -187,14 +187,14 @@ services:
 # ── Volumes ────────────────────────────────────────────────────────────────────
 volumes:
   postgres_data:
-    name: kairoshi_postgres_data
+    name: monolith_postgres_data
   redis_data:
-    name: kairoshi_redis_data
+    name: monolith_redis_data
   nginx_logs:
-    name: kairoshi_nginx_logs
+    name: monolith_nginx_logs
 
 # ── Networks ───────────────────────────────────────────────────────────────────
 networks:
   kairoshi_network:
-    name: kairoshi_network
+    name: monolith_network
     driver: bridge
