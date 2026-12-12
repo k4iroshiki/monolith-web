@@ -9,7 +9,7 @@
 - Technical grid: sidebar terstruktur, top nav sticky, panel bento dengan border hairline bersama.
 - Sudut tajam, permukaan datar, tanpa shadow dekoratif.
 - Aurora atau glass hanya di overview, status sistem, dan callout penting.
-- Aksen `accent`; body Manrope; ID dan angka IBM Plex Mono.
+- Aksen `accent`; body Metropolis-bold atau google fonts monsterrat; ID dan angka IBM Plex Mono.
 - Motion minimal.
 
 ## Dashboard & tabel

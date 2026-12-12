@@ -1,11 +1,11 @@
 # Foundations — Tipografi
 
-| Token | Font | Peran |
-|---|---|---|
-| `--font-display` | ZZZ | Brand, headline besar tertentu, aksen pendek. **Bukan body** |
-| `--font-body` | Manrope | Body, navigasi, tombol, form, dashboard |
-| `--font-editorial` | Cormorant Garamond | Headline editorial, kutipan, storytelling |
-| `--font-mono` | IBM Plex Mono | Metadata, nomor, timestamp, label kategori |
+| Token              | Font                                      | Peran                                                        |
+| ------------------ | ----------------------------------------- | ------------------------------------------------------------ |
+| `--font-display`   | ZZZ / InstrumentSerif                     | Brand, headline besar tertentu, aksen pendek. **Bukan body** |
+| `--font-body`      | Metropolis-Bold / monsterrat google fonts | Body, navigasi, tombol, form, dashboard                      |
+| `--font-editorial` | Metropolis-Bold                           | Headline editorial, kutipan, storytelling                    |
+| `--font-mono`      | IBM Plex Mono                             | Metadata, nomor, timestamp, label kategori                   |
 
 Manrope, Cormorant Garamond, dan IBM Plex Mono dimuat lewat `next/font/google`. ZZZ dimuat lewat `next/font/local`.
 

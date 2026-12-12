@@ -12,7 +12,7 @@ dipicu webhook dari Server saat Atlas mengubah artikel).
 
 - Editorial, bukan grid teknis. Whitespace lapang, border secukupnya.
 - Beranda: header → featured story → artikel terbaru → pilihan editorial → topik → koleksi → footer.
-- Judul Cormorant Garamond, isi Manrope, metadata IBM Plex Mono.
+- Judul menggunakan kombinasi ZZZ font dan instrumentalserif, isi Metropolis-bold atau monsterrat, metadata IBM Plex Mono.
 - Aurora hanya di hero dan artikel unggulan.
 
 ## Halaman baca

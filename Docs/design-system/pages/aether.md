@@ -14,7 +14,7 @@
 - Technical grid berpadu storytelling sinematik; hero split asimetris.
 - Proyek diperlakukan sebagai pameran: bento dengan border bersama dan imagery kuat.
 - Aurora ekspresif, liquid glass pada CTA utama.
-- ZZZ untuk headline identitas, Cormorant untuk narasi, Manrope untuk isi.
+- ZZZ untuk headline identitas, InstrumentSerif untuk narasi, Metropolis-bold untuk isi. font pendukung yang diambil dari api google font adalah monsterrat untuk isi.
 
 ---
 
