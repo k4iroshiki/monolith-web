@@ -87,7 +87,7 @@ function FAQRow({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
             className={styles.answerWrapper}
           >
             <p className={`${styles.answer} font-body`}>{item.answer}</p>
@@ -117,7 +117,7 @@ export function FAQ() {
           className={styles.header}
           initial={{ opacity: 0, y: 16 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
         >
           <span className={`${styles.eyebrow} font-mono`}>FAQ</span>
           <h2 id="faq-heading" className={`${styles.heading} font-zzz`}>
@@ -133,7 +133,7 @@ export function FAQ() {
           className={styles.accordion}
           initial={{ opacity: 0, y: 12 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
         >
           {FAQS.map((item, index) => (
             <FAQRow
