@@ -14,9 +14,9 @@ WORKDIR /app
 # Copy root manifests and workspace manifests
 COPY package.json package-lock.json ./
 COPY Server/package.json ./Server/
-COPY Client/package.json ./Client/
-COPY Blog/package.json ./Blog/
-COPY Admin/package.json ./Admin/
+COPY Aether/package.json ./Aether/
+COPY Oracle/package.json ./Oracle/
+COPY Atlas/package.json ./Atlas/
 COPY Packages/ui/package.json ./Packages/ui/
 COPY Database/prisma ./Database/prisma/
 

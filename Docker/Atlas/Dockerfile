@@ -28,6 +28,7 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY package.json package-lock.json tsconfig.json ./
 COPY Packages/ui ./Packages/ui
+COPY Packages/fonts ./Packages/fonts
 COPY Atlas ./Atlas
 
 ARG API_URL
