@@ -10,7 +10,7 @@ import "../styles/globals.css";
  * Dipakai untuk semua judul, hero headline, dan elemen display
  */
 const fontHeading = localFont({
-  src: "../assets/fonts/ZZZ.ttf",
+  src: "../../../Packages/fonts/ZZZ.ttf",
   variable: "--font-heading-loaded",
   display: "swap",
   preload: true,
@@ -18,11 +18,11 @@ const fontHeading = localFont({
 });
 
 /**
- * Metropolis Bold — font body clean (Metropolis-Bold.otf)
+ * Metropolis Bold — font body clean (Metropolis-Bold.woff2)
  * Dipakai untuk body text, label, dan elemen UI umum
  */
 const fontBody = localFont({
-  src: "../assets/fonts/Metropolis-Bold.otf",
+  src: "../../../Packages/fonts/Metropolis-Bold.woff2",
   variable: "--font-body-loaded",
   display: "swap",
   preload: true,
