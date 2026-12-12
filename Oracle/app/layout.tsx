@@ -12,7 +12,7 @@ import "../styles/globals.css";
  * Dipakai untuk judul, hero headline, dan elemen display
  */
 const fontHeading = localFont({
-  src: "../../../Packages/fonts/ZZZ.ttf",
+  src: "../../Packages/fonts/ZZZ.ttf",
   variable: "--font-heading-loaded",
   display: "swap",
   preload: true,
@@ -24,7 +24,7 @@ const fontHeading = localFont({
  * Dipakai untuk body text, label, dan elemen UI umum
  */
 const fontBody = localFont({
-  src: "../../../Packages/fonts/Metropolis-Bold.woff2",
+  src: "../../Packages/fonts/Metropolis-Bold.woff2",
   variable: "--font-body-loaded",
   display: "swap",
   preload: true,
