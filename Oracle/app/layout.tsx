@@ -1,16 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { IBM_Plex_Mono } from "next/font/google";
 import { BlogNavbar } from "@/components/layout/Navbar";
 import { BlogFooter } from "@/components/layout/Footer";
 import { AnimationProvider } from "@/components/layout/AnimationProvider";
 import "../styles/globals.css";
 
-// ── Local Font Loaders ────────────────────────────────────────────────────────
+// ── Font Loaders ──────────────────────────────────────────────────────────────
 
-/**
- * ZZZ — font heading bold/condensed (ZZZ.ttf)
- * Dipakai untuk judul, hero headline, dan elemen display
- */
 const fontHeading = localFont({
   src: "../../Packages/fonts/ZZZ.ttf",
   variable: "--font-heading-loaded",
@@ -19,16 +16,23 @@ const fontHeading = localFont({
   fallback: ["Impact", "Arial Narrow", "sans-serif"],
 });
 
-/**
- * Metropolis Bold — font body clean (Metropolis-Bold.woff2)
- * Dipakai untuk body text, label, dan elemen UI umum
- */
 const fontBody = localFont({
   src: "../../Packages/fonts/Metropolis-Bold.woff2",
   variable: "--font-body-loaded",
   display: "swap",
   preload: true,
   fallback: ["Inter", "system-ui", "sans-serif"],
+});
+
+// next/font/google requires inline literals — arguments cannot come from an external variable.
+// When wiring up Aether and Atlas, copy this block verbatim into their layout.tsx.
+const fontMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono-loaded",
+  display: "swap",
+  preload: true,
+  fallback: ["JetBrains Mono", "Fira Code", "ui-monospace", "monospace"],
 });
 
 // ── Metadata ──────────────────────────────────────────────────────────────────
@@ -62,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="id"
       suppressHydrationWarning
-      className={`${fontHeading.variable} ${fontBody.variable}`}
+      className={`${fontHeading.variable} ${fontBody.variable} ${fontMono.variable}`}
     >
       <body>
         <BlogNavbar />
