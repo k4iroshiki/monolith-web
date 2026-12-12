@@ -25,27 +25,27 @@ pnpm-debug.log*
 *.tsbuildinfo
 *.d.ts.map
 
-# ── Next.js (Client) ─────────────────────────────────────────────────────────
-Client/.next/
-Client/out/
-Client/.vercel/
-Client/next-env.d.ts
+# ── Next.js (Aether) ─────────────────────────────────────────────────────────
+Aether/.next/
+Aether/out/
+Aether/.vercel/
+Aether/next-env.d.ts
 
 # ── NestJS (Server) ───────────────────────────────────────────────────────────
 Server/dist/
 Server/coverage/
 
-# ── Next.js (Blog) ───────────────────────────────────────────────────────────
-Blog/.next/
-Blog/out/
-Blog/.vercel/
-Blog/next-env.d.ts
+# ── Next.js (Oracle) ───────────────────────────────────────────────────────────
+Oracle/.next/
+Oracle/out/
+Oracle/.vercel/
+Oracle/next-env.d.ts
 
-# ── Next.js (Admin) ───────────────────────────────────────────────────────────
-Admin/.next/
-Admin/out/
-Admin/.vercel/
-Admin/next-env.d.ts
+# ── Next.js (Atlas) ───────────────────────────────────────────────────────────
+Atlas/.next/
+Atlas/out/
+Atlas/.vercel/
+Atlas/next-env.d.ts
 
 # ── Build output ─────────────────────────────────────────────────────────────
 dist/
