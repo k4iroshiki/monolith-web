@@ -1,5 +1,4 @@
 import { ArrowDown } from "lucide-react";
-import frameImg from "@/assets/images/backgrounds/Frame.png";
 import styles from "./Hero.module.css";
 
 /**
@@ -11,35 +10,6 @@ import styles from "./Hero.module.css";
 export function Hero() {
   return (
     <section className={`${styles.heroSection} bg-[#111216]`}>
-      {/* Top Decorative Background Frame — Structured with dual images side-by-side and a thin black-to-transparent gradient */}
-      <div aria-hidden="true" className={styles.frameContainerTop}>
-        <div className={styles.gradientOverlayTop} />
-        <div className={styles.frameTrackExtra}>
-          <img
-            src={frameImg.src}
-            alt=""
-            className={styles.frameImageTop}
-          />
-          <img
-            src={frameImg.src}
-            alt=""
-            className={styles.frameImageTop}
-          />
-        </div>
-        <div className={styles.frameTrack}>
-          <img
-            src={frameImg.src}
-            alt=""
-            className={styles.frameImageTop}
-          />
-          <img
-            src={frameImg.src}
-            alt=""
-            className={styles.frameImageTop}
-          />
-        </div>
-      </div>
-
       {/* Main Hero Content */}
       <div className={styles.contentWrapper}>
         {/* Title Block — Exactly 3 lines with refined letter spacing & clear vertical gap */}
@@ -107,20 +77,6 @@ export function Hero() {
         </div>
       </div>
 
-      <div aria-hidden="true" className={styles.frameContainerBottom}>
-        <div className={styles.frameTrack}>
-          <img
-            src={frameImg.src}
-            alt=""
-            className={styles.frameImageBottom}
-          />
-          <img
-            src={frameImg.src}
-            alt=""
-            className={styles.frameImageBottom}
-          />
-        </div>
-      </div>
     </section>
   );
 }
