@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import Link from 'next/link';
 import { Home, ChevronRight, Code2, Palette, Layers } from 'lucide-react';
 import { getSeries } from '@/lib/api/series';
@@ -175,7 +174,7 @@ export default async function SeriesPage({ searchParams }: SeriesPageProps) {
               title={s.title}
               description={s.description}
               category={s.category.toLowerCase() as 'development' | 'creativity'}
-              status={s.status.toLowerCase() as any}
+              status={s.status.toLowerCase() as 'active' | 'ongoing' | 'resolved' | 'archived' | 'critical'}
               totalParts={s.totalPosts}
               coverImage={s.coverImage}
               updatedAt={new Date(s.updatedAt).toLocaleDateString('en-GB', {
