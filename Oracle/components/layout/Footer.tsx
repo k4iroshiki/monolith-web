@@ -1,4 +1,4 @@
-import { Github, Linkedin, Twitter, ArrowUpRight } from "lucide-react";
+import { Github, Linkedin, Twitter } from "lucide-react";
 import { Footer } from "@kairoshi/ui";
 import type {
   FooterLinkGroup,
