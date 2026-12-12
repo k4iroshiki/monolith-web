@@ -2,18 +2,11 @@
 
 > Migrasi dari `archive/DESIGN-SYSTEM.md` Bab 5.
 
-## Mode tampil — KONFLIK TERBUKA
+## Mode tampil
 
-Spec lama: **split master-detail view** (card sticky kiri, panel kanan; bukan
-modal, bukan pindah halaman; mobile = full-screen takeover).
+Halaman penuh `[slug]` (Decision #22). Split-view tidak dipakai.
 
-Kode nyata: Aether punya route `app/(main)/projects/[slug]/` — detail project
-adalah **halaman penuh dengan URL sendiri**, bukan split panel.
-
-→ Sampai user memutuskan, treat halaman `[slug]` sebagai implementasi sah, dan
-split-view sebagai spec yang belum diimplementasikan. Lihat TODO #11.
-
-## Anatomi konten (berlaku untuk keduanya)
+## Anatomi konten 
 
 - Close/back trigger: `X` (panel) atau `← BACK` (mobile/terminologi halaman).
 - Media — Design: galeri; Development: screenshot/embed tunggal.

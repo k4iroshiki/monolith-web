@@ -1,5 +1,7 @@
 # Component — Card
 
+> Warna dan font di bawah adalah **target**; API mengikuti komponen yang ada.
+>
 > Sumber kebenaran: `Packages/ui/src/Card/Card.tsx` + `Card.module.css`
 > (`@kairoshi/ui`). Dipakai di Aether, Oracle, dan Atlas via shared package.
 >
@@ -28,10 +30,10 @@ Mengontrol warna border dan hover shadow. Default: `surface`.
 
 | Value | Border awal | Border hover | Shadow hover |
 |---|---|---|---|
-| `development` | Slate Indigo `#5C6BC0` × 20% | Slate Indigo solid | `0 4px 20px` indigo × 12% |
-| `design` | Violet-Indigo `#8676D9` × 20% | Violet-Indigo solid | `0 4px 20px` violet × 12% |
-| `surface` | `--color-border` (#2A2D35) | — | — |
-| `elevated` | `--color-border` (#2A2D35) | — | — |
+| `development` | `#3781FC` × 20% | `#3781FC` solid | `0 4px 20px` biru × 12% |
+| `design` | `#CBE9FD` × 20% | `#CBE9FD` solid | `0 4px 20px` cyan × 12% |
+| `surface` | `--color-border-strong` | — | — |
+| `elevated` | `--color-border-strong` | — | — |
 | `reports` | ~~deprecated~~ — jangan dipakai di Aether |
 
 > `intent="reports"` masih ada di CSS tapi **tidak boleh dipakai di Aether**.
@@ -66,10 +68,10 @@ Default: `auto`.
 └─────────────────────────────────────────────┘
 ```
 
-- Font seluruh kartu: `var(--font-mono)`.
-- Background default: `var(--color-background)` (`#111216`).
-- `intent="surface"` → background `var(--color-background-surface)` (`#1A1B20`).
-- `intent="elevated"` → background `var(--color-background-elevated)` (`#22242A`).
+- Font: judul dan isi `var(--font-body)`, metadata `var(--font-mono)`. Radius 0/2px.
+- Background default: `var(--color-bg-canvas)`.
+- `intent="surface"` → background `var(--color-bg-surface)`.
+- `intent="elevated"` → background `var(--color-bg-elevated)`.
 - Transition hover: `all 150ms ease-out`.
 
 ## Pemakaian badge di dalam kartu
@@ -80,10 +82,10 @@ Gunakan komponen `<Badge>` (dari `@kairoshi/ui` atau `Aether/components/ui/butto
 |---|---|
 | Kategori Development | tidak ada badge — gunakan `intent="development"` di Card |
 | Kategori Design | tidak ada badge — gunakan `intent="design"` di Card |
-| Status proyek aktif | `active` (Amber) |
-| Status selesai | `resolved` (Slate Indigo) |
-| Proyek unggulan | `featured` (Violet) |
-| Status berjalan | `ongoing` (Amber) |
+| Status proyek aktif | `active` (`warning`) |
+| Status selesai | `resolved` (`accent-text`) |
+| Proyek unggulan | `featured` (`accent-soft`) |
+| Status berjalan | `ongoing` (`warning`) |
 
 ## Konvensi penggunaan di Aether
 
