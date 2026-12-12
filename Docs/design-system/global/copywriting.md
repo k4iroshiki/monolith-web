@@ -2,7 +2,7 @@
 
 > Migrasi dari `archive/DESIGN.md` Bab 8. Aturan umum: label fungsional
 > dipahami dalam hitungan detik, tanpa istilah HUD/militer/sci-fi. Nama brand
-> "KAIROSHI" dan tagline hero boleh berkarakter.
+> "MONOLITH" dan tagline hero boleh berkarakter.
 
 ## Label halaman & navigasi
 
@@ -21,17 +21,14 @@
 
 ## Badge status
 
-| Badge | Warna | Konteks |
+| Badge | Token | Konteks |
 |---|---|---|
-| `ACTIVE` | Amber `#F5B942` (spec) | Project development berjalan |
-| `COMPLETED` | Slate Indigo `#5C6BC0` | Project selesai |
-| `FEATURED` | Soft Violet-Indigo `#8676D9` | Project unggulan |
-| `RESOLVED` | Slate Indigo | Artikel Oracle tuntas |
-| `ONGOING` | Amber | Artikel berjalan |
-| `ALERT` | Red `#EF4444` | Selektif — perlu perhatian |
-
-> ⚠️ Kode menambah token `status-active #22C55E` (hijau) dan `status-ongoing
-> #F5B942` — pemetaan badge-code berbeda dari tabel spec → TODO #3.
+| `ACTIVE` | `warning` | Proyek development berjalan |
+| `COMPLETED` | `accent-text` | Proyek selesai |
+| `FEATURED` | `accent-soft` | Proyek unggulan |
+| `RESOLVED` | `accent-text` | Artikel tuntas |
+| `ONGOING` | `warning` | Artikel berjalan |
+| `ALERT` | `danger` | Perlu perhatian |
 
 ## Footer action
 
