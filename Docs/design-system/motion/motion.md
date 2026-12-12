@@ -72,10 +72,27 @@ panel: Exit 180ms → Snappy Entrance 200ms berurutan, bukan cross-fade.
 
 | Keyframe | Durasi | Status |
 |---|---|---|
-| `glow-pulse` | 2s | Aktif — orange glow pulse |
+| `glow-pulse` | 2s | Aktif — glow pulse (warna mengikuti token `accent`) |
 | `fade-up` | 0.5s | Aktif — CSS fallback untuk FadeUp |
 | `reveal-left` | 0.6s `cubic-bezier(0.77,0,0.18,1)` | Aktif — CSS fallback untuk Reveal |
 | `shimmer` | — | Aktif — skeleton loading |
 | ~~`crt-on`~~ | — | **Dihapus** 2026-12-11 |
 | ~~`scan-line`~~ | — | **Dihapus** 2026-12-11 |
 | ~~`glitch`~~ | — | **Dihapus** 2026-12-11 |
+
+## Token target (MONOLITH)
+
+| Token | Nilai |
+|---|---|
+| `--motion-fast` | 120ms |
+| `--motion-base` | 200ms |
+| `--motion-slow` | 400ms |
+| `--motion-ambient` | 20s atau lebih |
+
+| App | Karakter |
+|---|---|
+| ATLAS | Minimal: hover dan transisi state |
+| ORACLE | Tenang: tanpa animasi di belakang teks artikel |
+| AETHER | Sinematik: scroll reveal, parallax halus, aurora lambat |
+
+`prefers-reduced-motion: reduce` mematikan parallax, aurora bergerak, dan reveal berbasis transform.
