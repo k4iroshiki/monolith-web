@@ -39,34 +39,11 @@ Ini keputusan sudah final, jangan diubah tanpa konfirmasi eksplisit dari user:
 - **Semua layout, spacing custom, posisi, animasi/transform, breakpoint custom pakai CSS Modules** (`*.module.css`), bukan utility class Tailwind. Alasan: lebih mudah di-maintain untuk kasus non-standar (lihat contoh nyata di `Aether/.../Hero.module.css`, pakai `clamp()`, `translateY()`, dll).
 - Jangan campur pola sembarangan — kalau ragu apakah sesuatu masuk "token" atau "layout", defaultkan ke CSS Modules kecuali itu murni warna/ukuran teks/font weight.
 
-### Base Colors (resmi)
+### Warna & tipografi
 
-| Token | Warna | Dipakai untuk |
-|---|---|---|
-| `bg-base` | `#111216` | Background utama halaman/section |
-| `bg-surface` | `#1A1B20` | Background card/panel/dropdown |
-| `bg-muted` | `#27272A` | Background pill/button sekunder |
-| `bg-muted-hover` | `#323238` | Hover state `bg-muted` |
-| `prima-pill` | `#FD8A34` | Prima orange pill — aksen interaktif, CTA, highlight |
+Arah resmi adalah **MONOLITH** (electric blue, satu palet global). Lihat [`Docs/design-system/foundations/tokens.md`](Docs/design-system/foundations/tokens.md) dan [`typography.md`](Docs/design-system/foundations/typography.md).
 
-### Intent Colors (kategori Project — Development/Design saja)
-
-| Intent | Warna |
-|---|---|
-| `development` | Slate Indigo `#5C6BC0` |
-| `design` | Soft Violet-Indigo `#8676D9` |
-
-### Status Badge
-
-| Badge | Warna |
-|---|---|
-| `ACTIVE` | Amber `#F5B942` |
-| `COMPLETED` / `RESOLVED` | Slate Indigo `#5C6BC0` |
-| `FEATURED` | Soft Violet-Indigo `#8676D9` |
-| `ONGOING` | Amber `#F5B942` |
-| `ALERT` (selektif) | Red `#EF4444` |
-
-Teks pendukung: Warm Silver `#E4E0DC`.
+Kode masih memakai token lama sampai migrasi di [`Docs/design-system/ROADMAP.md`](Docs/design-system/ROADMAP.md) selesai. Jangan menambah hex baru atau pemakaian oranye prima baru.
 
 ---
 
