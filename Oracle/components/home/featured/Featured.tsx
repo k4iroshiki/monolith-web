@@ -257,16 +257,16 @@ export function Featured({
       x: 0,
       opacity: 1,
       transition: {
-        x: { duration: 0.48, ease: [0.76, 0, 0.24, 1] },
-        opacity: { duration: 0.28, ease: 'easeOut' },
+        x: { duration: 0.48, ease: [0.76, 0, 0.24, 1] as [number, number, number, number] },
+        opacity: { duration: 0.28, ease: 'easeOut' as const },
       },
     },
     exit: (dir: number) => ({
       x: dir > 0 ? '-4%' : '4%',
       opacity: 0,
       transition: {
-        x: { duration: 0.32, ease: [0.4, 0, 1, 1] },
-        opacity: { duration: 0.2, ease: 'easeIn' },
+        x: { duration: 0.32, ease: [0.4, 0, 1, 1] as [number, number, number, number] },
+        opacity: { duration: 0.2, ease: 'easeIn' as const },
       },
     }),
   };
@@ -283,7 +283,7 @@ export function Featured({
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.4, ease: [0.76, 0, 0.24, 1] },
+      transition: { duration: 0.4, ease: [0.76, 0, 0.24, 1] as [number, number, number, number] },
     },
   };
 
