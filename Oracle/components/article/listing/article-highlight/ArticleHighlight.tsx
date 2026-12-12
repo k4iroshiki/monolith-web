@@ -36,7 +36,6 @@ export function ArticleHighlight({
   status,
   date,
   readTime,
-  tags = [],
   imageUrl,
 }: ArticleHighlightProps) {
   return (
