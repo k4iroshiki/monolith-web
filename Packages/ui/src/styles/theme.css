@@ -51,10 +51,11 @@
   --color-warm-silver:    #E4E0DC;      /* Supporting text */
 
   /* Font Families */
-  --font-heading: var(--font-heading-loaded), Impact, "Arial Narrow", sans-serif;
-  --font-body:    var(--font-body-loaded), Inter, system-ui, sans-serif;
-  --font-mono:    "JetBrains Mono", "Fira Code", ui-monospace, monospace;
-  --font-zzz:     "ZZZ", var(--font-heading-loaded), Impact, sans-serif;
+  --font-heading:    var(--font-heading-loaded), Impact, "Arial Narrow", sans-serif;
+  --font-body:       var(--font-body-loaded), Inter, system-ui, sans-serif;
+  --font-mono:       "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  --font-zzz:        "ZZZ", var(--font-heading-loaded), Impact, sans-serif;
+  --font-instrument: "InstrumentSerif", Georgia, serif;
 
   /* Font Sizes — Display */
   --font-size-display-2xl: 4.5rem;
@@ -89,7 +90,7 @@
 /* ── Font Face Declarations ─────────────────────────────────────────────────── */
 @font-face {
   font-family: "ZZZ";
-  src: url("/assets/fonts/ZZZ.ttf") format("truetype");
+  src: url("../../../fonts/ZZZ.ttf") format("truetype");
   font-weight: 400 900;
   font-style: normal;
   font-display: swap;
@@ -97,9 +98,25 @@
 
 @font-face {
   font-family: "Metropolis";
-  src: url("/assets/fonts/Metropolis-Bold.otf") format("opentype");
+  src: url("../../../fonts/Metropolis-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "InstrumentSerif";
+  src: url("../../../fonts/InstrumentSerif-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "InstrumentSerif";
+  src: url("../../../fonts/InstrumentSerif-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
   font-display: swap;
 }
 
