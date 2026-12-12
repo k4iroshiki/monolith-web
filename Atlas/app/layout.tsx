@@ -4,7 +4,7 @@ import localFont from 'next/font/local';
 import './globals.css';
 
 const fontHeading = localFont({
-  src: '../../../Packages/fonts/ZZZ.ttf',
+  src: '../../Packages/fonts/ZZZ.ttf',
   variable: '--font-heading-loaded',
   display: 'swap',
   preload: true,
@@ -12,7 +12,7 @@ const fontHeading = localFont({
 });
 
 const fontBody = localFont({
-  src: '../../../Packages/fonts/Metropolis-Bold.woff2',
+  src: '../../Packages/fonts/Metropolis-Bold.woff2',
   variable: '--font-body-loaded',
   display: 'swap',
   preload: true,
