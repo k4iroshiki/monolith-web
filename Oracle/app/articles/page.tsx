@@ -87,7 +87,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
                   title={highlight.title}
                   excerpt={highlight.excerpt}
                   category={highlight.category.toLowerCase() as 'development' | 'creativity'}
-                  status={highlight.status.toLowerCase() as any}
+                  status={highlight.status.toLowerCase() as 'active' | 'ongoing' | 'resolved' | 'archived' | 'critical'}
                   date={highlight.publishedAt
                     ? new Date(highlight.publishedAt).toLocaleDateString('en-GB', {
                         day: '2-digit', month: 'short', year: 'numeric',
@@ -107,7 +107,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
                   title: a.title,
                   excerpt: a.excerpt,
                   category: a.category.toLowerCase() as 'development' | 'creativity',
-                  status: a.status.toLowerCase() as any,
+                  status: a.status.toLowerCase() as 'active' | 'ongoing' | 'resolved' | 'archived' | 'critical',
                   date: a.publishedAt
                     ? new Date(a.publishedAt).toLocaleDateString('en-GB', {
                         day: '2-digit', month: 'short', year: 'numeric',
