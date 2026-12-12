@@ -9,6 +9,15 @@
 
 ---
 
+## Arah visual — The Personal Realm (target)
+
+- Technical grid berpadu storytelling sinematik; hero split asimetris.
+- Proyek diperlakukan sebagai pameran: bento dengan border bersama dan imagery kuat.
+- Aurora ekspresif, liquid glass pada CTA utama.
+- ZZZ untuk headline identitas, Cormorant untuk narasi, Manrope untuk isi.
+
+---
+
 ## Navbar (Shared — all pages)
 
 **Current state:** `Packages/ui/src/Navbar/Navbar.tsx` exists with pill navigation,
@@ -27,8 +36,8 @@ No glassmorphism or moving pill indicator implemented.
                    └── capsule with moving pill inside ──┘
 ```
 
-- **Capsule container** — single rounded pill wrapping all nav links. Background: `rgba(17,18,22,0.6)`, `backdrop-filter: blur(20px)`, border `rgba(255,255,255,0.08)`. Compact padding.
-- **Moving pill** — a filled pill (`bg-[#27272A]` or prima-tinted) that animates to the active/hovered link using Framer Motion `layoutId="nav-pill"`. The text sits above it via `position: relative`.
+- **Capsule container** — single rounded pill wrapping all nav links. Background: `rgba(17,17,17,0.6)`, `backdrop-filter: blur(20px)`, border `rgba(255,255,255,0.08)`. Compact padding.
+- **Moving pill** — a filled pill (`bg-elevated` or accent-tinted) that animates to the active/hovered link using Framer Motion `layoutId="nav-pill"`. The text sits above it via `position: relative`.
 - **Hide on scroll down** — navbar translates out (`translateY(-100%)`) when scrolling down past threshold (~60px), returns on scroll up. Transition: `300ms ease`.
 - **Glassmorphism** applies to the capsule container, not the full header bar.
 - Right side: icon buttons (language, social, theme toggle) — existing pattern retained.

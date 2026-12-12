@@ -8,21 +8,26 @@ Oracle adalah aplikasi Next.js mandiri, single-language (tanpa next-intl),
 dengan ISR + on-demand revalidation (`revalidateTag('posts'|'post:slug'|'tags')`
 dipicu webhook dari Server saat Atlas mengubah artikel).
 
-## Identitas visual
+## Arah visual — The Source of Knowledge (target)
 
-- Body font: **ZZZ** (`var(--font-zzz)`), teks `--color-warm-silver`, background `--color-base`.
-- Aksen: **prima orange `#FD8A34`** (±97 pemakaian di CSS — selection, aksen section, hover).
-- Sidebar + tab mobile layout (`components/layout/sidebar`).
+- Editorial, bukan grid teknis. Whitespace lapang, border secukupnya.
+- Beranda: header → featured story → artikel terbaru → pilihan editorial → topik → koleksi → footer.
+- Judul Cormorant Garamond, isi Manrope, metadata IBM Plex Mono.
+- Aurora hanya di hero dan artikel unggulan.
+
+## Halaman baca
+
+Kolom tengah maksimal `70ch`, latar solid, tanpa animasi atau glass. Daftar isi, progres baca, dan artikel terkait bersifat opsional.
 
 ## Struktur halaman artikel (spec, minus komentar)
 
 ```
 Breadcrumb (Series / [Judul])
 Metadata Bar (tanggal, tag topik, status: RESOLVED/ONGOING)
-Judul (Bold Condensed)
+Judul (Cormorant Garamond)
 Body (Markdown)
-├── H2/H3 condensed kecil
-├── Paragraf (Warm Silver, line-height lapang)
+├── H2/H3
+├── Paragraf (text-primary, line-height 1.75)
 ├── Blockquote (border kiri aksen)
 └── Code block (monospace, syntax highlight, bg lebih gelap, overflow-x-auto di <pre>)
 Tag Footer (pills, sama styling Tag Pills Aether)
@@ -39,5 +44,4 @@ block horizontal-scroll terkontrol di dalam `<pre>`.
 
 ## Bahasa
 
-Spec lama (Bab 9.3) menyebut field `language: "en" | "id"` per entri report +
-filter bahasa. Status implementasi di Oracle tidak terverifikasi → TODO #8.
+Single-language. Field `language` per artikel akan ditambahkan (TODO #8).

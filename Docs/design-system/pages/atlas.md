@@ -4,14 +4,13 @@
 > series, reports, contacts, projects; plus `login` dan `api/token`.
 > Autentikasi: Server Actions → Server API, cookie HttpOnly, `middleware.ts`.
 
-## Identitas visual
+## Arah visual — The Control Center (target)
 
-- Body: background `--color-base` + **radial gradient prima orange tipis**
-  (`rgba(253,138,52,0.04)` di kanan atas, fixed) — kehangatan halus, bukan glow mencolok.
-- Selection & scrollbar memakai tint prima.
-- Font body: ZZZ (`var(--font-zzz)`).
-- **Prima orange `#FD8A34` adalah aksen interaktif utama Atlas** — bukan teal
-  (teal "NOT for Atlas primary" di theme.css) dan bukan Slate Indigo.
+- Technical grid: sidebar terstruktur, top nav sticky, panel bento dengan border hairline bersama.
+- Sudut tajam, permukaan datar, tanpa shadow dekoratif.
+- Aurora atau glass hanya di overview, status sistem, dan callout penting.
+- Aksen `accent`; body Manrope; ID dan angka IBM Plex Mono.
+- Motion minimal.
 
 ## Dashboard & tabel
 
