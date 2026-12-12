@@ -36,7 +36,6 @@ export function SeriesCard({
   category,
   status,
   totalParts,
-  coverImage,
   updatedAt,
 }: SeriesCardProps) {
   return (
