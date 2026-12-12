@@ -1,155 +1,102 @@
-# Foundations — Token & Grid
+# Foundations — Token
 
-> Sumber utama: `Packages/ui/src/styles/theme.css` (shared), `Aether/styles/globals.css`,
-> `Oracle/styles/globals.css`, `Atlas/app/globals.css`. Semua nilai di bawah
-> ditarik langsung dari file-file tersebut.
->
-> **Update 2026-12-11** — Token teal/cyan dan CRT dihapus dari Aether. Semua
-> app kini memakai identitas prima orange + indigo. Lihat `DECISIONS.md` untuk
-> log keputusan.
+Status: **target**. Implementasi di `Packages/ui/src/styles/theme.css`, di-import oleh ketiga app.
 
-## 1. Arsitektur token
+Aturan: komponen hanya memakai token **semantic**, tanpa hex langsung.
 
-- `Packages/ui/src/styles/theme.css` — blok `@theme` berisi seluruh token shared. Di-import oleh **Oracle** dan **Atlas** lewat `@import "../../Packages/ui/src/styles/theme.css"`.
-- `Aether/styles/globals.css` — blok `@theme` sendiri yang mencerminkan token shared plus token tambahan (keyframes, font ZZZ/Metropolis). Sejak 2026-12-11, nilainya selaras dengan theme.css.
-- `Aether/tailwind.config.ts` **sudah dihapus** — Tailwind v4 CSS-first tidak memerlukan config file.
+## 1. Primitive
 
-## 2. Warna — token shared (`theme.css`)
-
-### Background
-
-| Token | Nilai | Keterangan |
-|---|---|---|
-| `--color-base` / `--color-background` | `#111216` | Background utama halaman/section |
-| `--color-background-deep` | `#050505` | Level paling gelap |
-| `--color-background-surface` / `--color-surface` | `#1A1B20` | Background card/panel/dropdown — **satu nilai** |
-| `--color-background-elevated` | `#22242A` | Permukaan paling tinggi (modal, drawer) |
-
-### Teks
-
-| Token | Nilai |
+| Kelompok | Nilai |
 |---|---|
-| `--color-text-primary` | `#FFFFFF` |
-| `--color-text-secondary` | `#E0E0E0` |
-| `--color-text-muted` | `#9CA3AF` |
-| `--color-text-disabled` | `#4B5563` |
-| `--color-warm-silver` | `#E4E0DC` |
+| Neutral | `#0D0D0D` `#111111` `#141414` `#1A1A1A` `#222222` `#333333` `#666666` `#888888` `#A0A0A0` `#F0F5F7` |
+| Blue-gray | `#101820` `#354B60` `#7394AC` `#B8D0DE` `#DCEAF1` |
+| Electric | `#03195B` `#0B2CB1` `#1951FC` `#3781FC` `#73B8FC` `#CBE9FD` |
 
-### Prima — oranye signature (semua app)
+## 2. Semantic
 
-| Token | Nilai |
+| Token | Nilai | Pemakaian |
+|---|---|---|
+| `--color-bg-deep` | `#0D0D0D` | Code block, area paling dalam |
+| `--color-bg-canvas` | `#111111` | Latar halaman |
+| `--color-bg-subtle` | `#141414` | Latar section selang-seling |
+| `--color-bg-surface` | `#1A1A1A` | Card, panel |
+| `--color-bg-elevated` | `#222222` | Modal, dropdown |
+| `--color-border-subtle` | `#222222` | Garis dekoratif |
+| `--color-border-strong` | `#333333` | Pemisah section |
+| `--color-border-control` | `#666666` | Batas input dan kontrol |
+| `--color-text-primary` | `#F0F5F7` | Teks utama |
+| `--color-text-secondary` | `#A0A0A0` | Teks pendukung |
+| `--color-text-muted` | `#888888` | Metadata |
+| `--color-accent` | `#1951FC` | Latar tombol utama, indikator |
+| `--color-accent-hover` | `#0B2CB1` | Hover tombol utama |
+| `--color-accent-text` | `#3781FC` | Link, teks aksen |
+| `--color-accent-soft` | `#73B8FC` | Aksen sekunder |
+| `--color-atmosphere` | `#CBE9FD` | Highlight gradien |
+| `--color-focus-ring` | `#73B8FC` | Fokus keyboard |
+
+## 3. Status (bukan warna brand)
+
+| Token | Nilai | Pemakaian |
+|---|---|---|
+| `--color-success` | `#4ADE80` | Konfirmasi sistem dan form |
+| `--color-warning` | `#F5B942` | ACTIVE / ONGOING |
+| `--color-danger` | `#F87171` | Error, ALERT |
+| `--color-info` | `#73B8FC` | Informasi |
+
+Kategori proyek: Development `#3781FC`, Design `#CBE9FD`. Selalu disertai label teks.
+
+## 4. Kontras
+
+| Pasangan | Rasio |
 |---|---|
-| `--color-prima` | `#FD8A34` |
-| `--color-prima-hover` | `#FC7A1E` |
-| `--color-prima-muted` | `rgba(253, 138, 52, 0.12)` |
-| `--color-prima-border` | `rgba(253, 138, 52, 0.25)` |
-| `--color-prima-glow` | `rgba(253, 138, 52, 0.20)` |
-| `--color-prima-pill` | `#FD8A34` | aksen interaktif / CTA pill |
+| text-primary di surface | 15,8 |
+| text-muted di surface | 4,9 |
+| accent-text di surface | 4,7 |
+| text-primary di accent | 5,3 |
+| border-control di surface | 3,0 |
 
-Dipakai: selection color, scrollbar, radial-gradient Atlas, aksen UI utama, hover border.
+- `#1951FC` **tidak** dipakai sebagai teks kecil di latar gelap.
+- Di `bg-elevated` pakai `text-primary` atau `text-secondary`; `muted` dan `accent-text` kurang kontras di sana.
 
-### Surface & muted
+## 5. Warna grafik (ATLAS)
 
-| Token | Nilai | Keterangan |
-|---|---|---|
-| `--color-muted` | `#27272A` | Background pill/button sekunder (abu) |
-| `--color-muted-hover` | `#323238` | Hover state muted |
+`#3781FC`, `#CBE9FD`, `#7394AC`, `#F0F5F7`. Bedakan seri juga lewat label, pola garis, atau marker.
 
-### Intent — kategori proyek
+## 6. Spacing, radius, border
 
-| Token | Nilai | Dipakai untuk |
-|---|---|---|
-| `--color-development` | `#5C6BC0` | Slate Indigo — kategori Development |
-| `--color-design` | `#8676D9` | Soft Violet-Indigo — kategori Design |
+- Spacing: 4, 8, 12, 16, 24, 32, 48, 64, 96 px. Extra: `--spacing-18`, `--spacing-22`, `--spacing-container: 1280px`.
+- Radius: `--radius-none: 0` (default), `--radius-sm: 2px`. Pengecualian: kapsul navbar (Decision #21) dan chip/pill yang sudah ada.
+- Border: 1px.
+- Shadow: hanya untuk elemen melayang (`0 4px 24px rgba(0,0,0,.6)`).
 
-### Status & badge
+## 7. Grid
 
-| Token | Nilai | Dipakai untuk |
-|---|---|---|
-| `--color-badge-active` | `#F5B942` | Amber — badge ACTIVE / ONGOING |
-| `--color-badge-completed` | `#5C6BC0` | Slate Indigo — badge COMPLETED / RESOLVED |
-| `--color-badge-featured` | `#8676D9` | Violet — badge FEATURED |
-| `--color-badge-alert` | `#EF4444` | Red — badge ALERT / CRITICAL |
-| `--color-status-resolved` | `#5C6BC0` | Status resolved |
-| `--color-status-ongoing` | `#F5B942` | Status ongoing |
-| `--color-status-archived` | `#6B7280` | Status archived |
-| `--color-status-critical` | `#EF4444` | Status critical |
-
-> `--color-status-active: #22C55E` (hijau) **sudah dihapus**. Badge ACTIVE memakai
-> `--color-badge-active: #F5B942` (amber).
-
-### Border
-
-| Token | Nilai |
-|---|---|
-| `--color-border` | `#2A2D35` |
-| `--color-border-subtle` | `#1E2028` |
-| `--color-border-accent` | `rgba(253, 138, 52, 0.25)` |
-
-## 3. Tipografi
-
-| Peran | Font | Sumber |
-|---|---|---|
-| Heading | `var(--font-heading-loaded)`, fallback Impact / Arial Narrow | theme.css |
-| Body | Inter, system-ui | theme.css |
-| Monospace | JetBrains Mono / Fira Code | theme.css |
-| **Identitas (ZZZ)** | ZZZ (custom TTF, weight 400–900) — body font di Oracle & Atlas | theme.css |
-| Display bold | Metropolis-Bold (OTF) | theme.css |
-
-Font ZZZ sebagai body font Oracle & Atlas adalah **keputusan identitas yang disengaja**, bukan eksperimen. Jangan diganti.
-
-Ukuran display: `2xl 4.5rem` · `xl 3.75rem` · `lg 3rem` · `md 2.25rem` · `sm 1.875rem`.
-Judul wajib fluid: `font-size: clamp(2.5rem, 8vw, 6rem)`.
-
-## 4. Spacing & grid
-
-- Skala: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 px (8pt makro, 4pt mikro).
-- Extra token: `--spacing-18: 4.5rem`, `--spacing-22: 5.5rem`, `--spacing-container: 1280px`.
-
-### Breakpoints
-
-| Breakpoint | Kolom | Gutter | Margin | Max-width konten |
+| Breakpoint | Kolom | Gutter | Margin | Max-width |
 |---|---|---|---|---|
-| `sm` <640px | 4 | 16px | 16px | fluid |
-| `md` 768px | 8 | 24px | 32px | fluid |
-| `lg` 1024px | 12 | 24px | 48px | 960px |
-| `xl` 1280px | 12 | 32px | 64px | 1200px |
-| `2xl` 1536px+ | 12 | 32px | 80px | 1440px |
+| < 640px | 4 | 16px | 16px | fluid |
+| 768px | 8 | 24px | 32px | fluid |
+| 1024px | 12 | 24px | 48px | 960px |
+| 1280px | 12 | 32px | 64px | 1200px |
+| ≥ 1536px | 12 | 32px | 80px | 1440px |
 
-Plus `xs 480px` dan `3xl 1920px` di theme.css.
+Tambahan: `480px`, `1920px`.
 
-### Break the grid (elemen dekoratif menembus frame)
+## 8. Z-index
 
-- Container grid `relative overflow-visible`.
-- Safe-zone padding minimal 1 unit spacing di kolom yang bersebelahan.
-- Kunci absolut terhadap parent (`left-[-24px]`, `w-[calc(100%+48px)]`).
-- Elemen dekoratif wajib `pointer-events-none`.
-- Mobile (`sm`): nilai negatif absolut dihapus; bentuk dipertahankan lewat `clip-path` atau parent `overflow-x: hidden`.
+`-10` latar, `0` konten, `100` navbar, `200` overlay, `300` modal, `9999` cursor.
 
-## 5. Z-index layering
+## 9. Pemetaan token lama
 
-| Layer | Nilai |
+| Lama | Baru |
 |---|---|
-| `z-bottom` (latar dekoratif) | -10 |
-| `z-base` (konten) | 0 |
-| `z-sticky` (navbar) | 100 |
-| `z-overlay` (detail panel) | 200 |
-| `z-modal` (dialog kritis) | 300 |
-| `z-cursor` (custom cursor) | 9999 |
-
-Kelas `.z-bottom` s.d. `.z-cursor` sudah terdefinisi di theme.css.
-
-## 6. Radius & shadow
-
-- Radius: `xs 0.125rem` · `2xl 1rem` · `3xl 1.5rem`.
-- Shadow:
-  - `--shadow-glow-prima: 0 0 20px 4px rgba(253, 138, 52, 0.20)`
-  - `--shadow-glow-prima-lg: 0 0 40px 8px rgba(253, 138, 52, 0.25)`
-  - `--shadow-inner-subtle: inset 0 1px 0 0 rgba(255,255,255,0.05)`
-  - `--shadow-panel: 0 4px 24px 0 rgba(0,0,0,0.6)`
-
-## 7. Aturan styling (berlaku)
-
-- Tailwind v4 hanya untuk token warna & tipografi dasar. Tidak ada `tailwind.config.ts`.
-- Layout, spacing custom, posisi, animasi/transform, breakpoint custom → **CSS Modules** (`*.module.css`).
-- Bila ragu sesuatu "token" atau "layout", default ke CSS Modules.
+| `base`, `background` | `bg-canvas` |
+| `background-deep` | `bg-deep` |
+| `surface`, `background-surface` | `bg-surface` |
+| `background-elevated`, `muted` | `bg-elevated` |
+| `prima`, `prima-pill` | `accent` (latar) atau `accent-text` (teks) |
+| `prima-hover` | `accent-hover` |
+| `warm-silver` | `text-primary` |
+| `badge-completed`, `status-resolved` | `accent-text` |
+| `badge-featured` | `accent-soft` |
+| `badge-active`, `status-ongoing` | `warning` |
+| `badge-alert`, `status-critical` | `danger` |
