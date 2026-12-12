@@ -11,7 +11,7 @@ export function EmptyState({ onClearFilters }: EmptyStateProps) {
       <SearchX size={48} className={styles.icon} />
       <h3 className={`${styles.title} font-zzz`}>No articles found</h3>
       <p className={`${styles.message} font-body`}>
-        We couldn't find any articles matching your current filters.
+        We couldn&apos;t find any articles matching your current filters.
       </p>
       <button className={styles.actionBtn} onClick={onClearFilters}>
         Clear all filters
