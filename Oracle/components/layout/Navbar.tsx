@@ -5,17 +5,35 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown, Languages, Menu, X } from "lucide-react";
-import type { NavDropdownItemData, NavItem } from "@kairoshi/ui";
-import {
-  BLOG_LANGUAGE_OPTIONS,
-  BLOG_NAV_ITEMS,
-  BLOG_SOCIAL_ITEMS,
-} from "@/app/config/navbar-config";
+import { ArrowUpRight, ChevronDown, Code2, Menu, Palette, X } from "lucide-react";
+import { BLOG_SOCIAL_ITEMS } from "@/app/config/navbar-config";
+import { useOracleTranslation } from "@/components/providers/LanguageProvider";
 import { GridLine } from "./grid/GridLine";
 import styles from "./Navbar.module.css";
 
-function NavDropdown({ item, isActive }: { item: NavDropdownItemData; isActive: boolean }) {
+interface NavSubItem {
+  title: string;
+  description: string;
+  href: string;
+  icon: typeof Code2;
+}
+
+interface TranslatedNavItem {
+  key: string;
+  label: string;
+  href?: string;
+  items?: NavSubItem[];
+  viewAllHref?: string;
+  viewAllLabel?: string;
+}
+
+function NavDropdown({
+  item,
+  isActive,
+}: {
+  item: TranslatedNavItem;
+  isActive: boolean;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -65,7 +83,7 @@ function NavDropdown({ item, isActive }: { item: NavDropdownItemData; isActive: 
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className={styles.dropdownPanel}>
-              {item.items.map((sub) => {
+              {item.items?.map((sub) => {
                 const Icon = sub.icon;
                 return (
                   <Link
@@ -89,7 +107,7 @@ function NavDropdown({ item, isActive }: { item: NavDropdownItemData; isActive: 
                     className={`${styles.dropdownViewAll} font-mono`}
                     onClick={() => setIsOpen(false)}
                   >
-                    <span>{item.viewAllLabel ?? "View all"}</span>
+                    <span>{item.viewAllLabel}</span>
                     <ArrowUpRight size={14} aria-hidden="true" />
                   </Link>
                 </div>
@@ -104,32 +122,60 @@ function NavDropdown({ item, isActive }: { item: NavDropdownItemData; isActive: 
 
 export function BlogNavbar() {
   const pathname = usePathname();
-  const [selectedLang, setSelectedLang] = useState(BLOG_LANGUAGE_OPTIONS[0]?.code ?? "EN");
-  const [isLangOpen, setIsLangOpen] = useState(false);
+  const { t } = useOracleTranslation();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const langTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const openLang = () => {
-    if (langTimeoutRef.current) clearTimeout(langTimeoutRef.current);
-    setIsLangOpen(true);
-  };
-
-  const scheduleCloseLang = () => {
-    langTimeoutRef.current = setTimeout(() => setIsLangOpen(false), 150);
-  };
 
   useEffect(() => {
     setIsMobileOpen(false);
   }, [pathname]);
 
-  useEffect(() => {
-    return () => {
-      if (langTimeoutRef.current) clearTimeout(langTimeoutRef.current);
-    };
-  }, []);
+  const navItems: TranslatedNavItem[] = [
+    { key: "home", label: t.nav.home, href: "/" },
+    {
+      key: "articles",
+      label: t.nav.articles,
+      viewAllHref: "/articles",
+      viewAllLabel: t.nav.viewAllArticles,
+      items: [
+        {
+          title: t.nav.development,
+          description: t.nav.articles,
+          icon: Code2,
+          href: "/articles?category=development",
+        },
+        {
+          title: t.nav.creativity,
+          description: t.nav.articles,
+          icon: Palette,
+          href: "/articles?category=creativity",
+        },
+      ],
+    },
+    {
+      key: "series",
+      label: t.nav.series,
+      viewAllHref: "/series",
+      viewAllLabel: t.nav.viewAllSeries,
+      items: [
+        {
+          title: t.nav.development,
+          description: t.nav.series,
+          icon: Code2,
+          href: "/series?category=development",
+        },
+        {
+          title: t.nav.creativity,
+          description: t.nav.series,
+          icon: Palette,
+          href: "/series?category=creativity",
+        },
+      ],
+    },
+    { key: "about", label: t.nav.about, href: "/about" },
+  ];
 
-  const isNavItemActive = (item: NavItem) => {
-    if (item.type === "link") {
+  const isNavItemActive = (item: TranslatedNavItem) => {
+    if (item.href) {
       return item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
     }
     return item.viewAllHref ? pathname.startsWith(item.viewAllHref) : false;
@@ -155,13 +201,13 @@ export function BlogNavbar() {
         {/* Center: Navigation */}
         <nav aria-label="Main navigation" className={`${styles.cell} ${styles.navCell}`}>
           <ul className={styles.navList}>
-            {BLOG_NAV_ITEMS.map((item) => (
-              <li key={item.label}>
-                {item.type === "dropdown" ? (
+            {navItems.map((item) => (
+              <li key={item.key}>
+                {item.items ? (
                   <NavDropdown item={item} isActive={isNavItemActive(item)} />
                 ) : (
                   <Link
-                    href={item.href}
+                    href={item.href ?? "/"}
                     className={`${styles.navLink} ${isNavItemActive(item) ? styles.navLinkActive : ""}`}
                   >
                     {item.label}
@@ -172,57 +218,8 @@ export function BlogNavbar() {
           </ul>
         </nav>
 
-        {/* Right: Language switcher (UI only) + Socials + Mobile trigger */}
+        {/* Right: Socials + Mobile trigger (Language switcher hidden until Phase 2) */}
         <div className={`${styles.cell} ${styles.actionsCell}`}>
-          <div
-            className={`${styles.navItemWrapper} ${styles.desktopOnly}`}
-            onMouseEnter={openLang}
-            onMouseLeave={scheduleCloseLang}
-          >
-            <button
-              type="button"
-              aria-label="Select language"
-              aria-haspopup="true"
-              aria-expanded={isLangOpen}
-              onClick={() => setIsLangOpen((v) => !v)}
-              className={`${styles.langButton} font-mono`}
-            >
-              <Languages size={14} aria-hidden="true" />
-              <span>{selectedLang}</span>
-            </button>
-
-            <AnimatePresence>
-              {isLangOpen && (
-                <motion.div
-                  className={`${styles.dropdownBridge} ${styles.dropdownBridgeRight}`}
-                  initial={{ opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  <div className={`${styles.dropdownPanel} ${styles.dropdownPanelCompact}`}>
-                    {BLOG_LANGUAGE_OPTIONS.map((opt) => (
-                      <button
-                        key={opt.code}
-                        type="button"
-                        onClick={() => {
-                          setSelectedLang(opt.code);
-                          setIsLangOpen(false);
-                        }}
-                        className={`${styles.langOption} ${selectedLang === opt.code ? styles.langOptionActive : ""}`}
-                      >
-                        <span>{opt.label}</span>
-                        <span className="font-mono text-xs">{opt.code}</span>
-                      </button>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          <span className={`${styles.socialDivider} ${styles.desktopOnly}`} aria-hidden="true" />
-
           <div className={styles.desktopOnly} style={{ display: "flex", alignItems: "center" }}>
             {BLOG_SOCIAL_ITEMS.map((social) => {
               const Icon = social.icon;
@@ -244,7 +241,7 @@ export function BlogNavbar() {
           <button
             type="button"
             className={styles.mobileToggle}
-            aria-label={isMobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={isMobileOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={isMobileOpen}
             onClick={() => setIsMobileOpen((v) => !v)}
           >
@@ -253,10 +250,8 @@ export function BlogNavbar() {
         </div>
       </div>
 
-      {/* Connected bottom grid rule */}
       <GridLine orientation="horizontal" origin="left" duration={0.6} />
 
-      {/* Mobile menu */}
       <AnimatePresence>
         {isMobileOpen && (
           <motion.div
@@ -267,11 +262,11 @@ export function BlogNavbar() {
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
           >
             <nav aria-label="Mobile navigation">
-              {BLOG_NAV_ITEMS.map((item) => {
-                const href = item.type === "link" ? item.href : (item.viewAllHref ?? "/articles");
+              {navItems.map((item) => {
+                const href = item.href ?? item.viewAllHref ?? "/articles";
                 return (
                   <Link
-                    key={item.label}
+                    key={item.key}
                     href={href}
                     className={styles.mobileNavLink}
                     onClick={() => setIsMobileOpen(false)}
@@ -284,20 +279,6 @@ export function BlogNavbar() {
             </nav>
 
             <div className={styles.mobileActions}>
-              <div style={{ display: "flex", gap: "0.5rem" }}>
-                {BLOG_LANGUAGE_OPTIONS.map((opt) => (
-                  <button
-                    key={opt.code}
-                    type="button"
-                    onClick={() => setSelectedLang(opt.code)}
-                    className={`${styles.langButton} font-mono`}
-                    aria-pressed={selectedLang === opt.code}
-                  >
-                    {opt.code}
-                  </button>
-                ))}
-              </div>
-
               <div style={{ display: "flex", gap: "0.25rem" }}>
                 {BLOG_SOCIAL_ITEMS.map((social) => {
                   const Icon = social.icon;
