@@ -1,5 +1,8 @@
-import { Search } from 'lucide-react';
-import styles from './Filter.module.css';
+"use client";
+
+import { Search, X } from "lucide-react";
+import { useOracleTranslation } from "@/components/providers/LanguageProvider";
+import styles from "./Filter.module.css";
 
 interface SearchBoxProps {
   value: string;
@@ -7,16 +10,29 @@ interface SearchBoxProps {
 }
 
 export function SearchBox({ value, onChange }: SearchBoxProps) {
+  const { t } = useOracleTranslation();
+
   return (
     <div className={styles.searchBox}>
-      <Search size={16} className={styles.searchIcon} />
+      <Search size={15} className={styles.searchIcon} aria-hidden="true" />
       <input
-        type="text"
-        placeholder="Search articles..."
+        type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`${styles.searchInput} font-body`}
+        placeholder={t.articles.searchPlaceholder}
+        aria-label={t.articles.searchLabel}
+        className={styles.searchInput}
       />
+      {value && (
+        <button
+          type="button"
+          onClick={() => onChange("")}
+          className={styles.searchClear}
+          aria-label={t.articles.clearAll}
+        >
+          <X size={14} aria-hidden="true" />
+        </button>
+      )}
     </div>
   );
 }
