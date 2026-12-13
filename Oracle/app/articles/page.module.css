@@ -1,85 +1,73 @@
 .page {
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 120px 24px 80px;
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
+  background-color: var(--color-bg-canvas);
 }
 
-.headerPlaceholder {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding-bottom: 32px;
-  border-bottom: 1px solid #27272A;
+.rail {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  border-inline: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
 }
 
-.headerPlaceholder h1 {
-  font-size: 3rem;
-  font-weight: 500;
-  margin: 0;
-}
-
-/* Mobile filter trigger — only visible below 1024px */
 .mobileFilters {
-  display: block;
+  display: none;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
 }
 
 .layout {
   display: grid;
-  grid-template-columns: 1fr 300px;
-  gap: 48px;
-  align-items: start;
+  grid-template-columns: minmax(0, 7fr) 1px minmax(0, 3fr);
+  align-items: stretch;
 }
 
 .main {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 1.5rem;
   min-width: 0;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem) clamp(1.5rem, 4vw, 3.25rem);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 24px;
+.verticalDivider {
+  height: 100%;
 }
 
 .sidebar {
-  position: sticky;
-  top: 120px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+  min-width: 0;
+  background-color: color-mix(in srgb, var(--color-bg-subtle) 45%, transparent);
 }
 
-.sidebarPlaceholder {
-  padding: 24px;
-  border-radius: 12px;
-  background-color: #17171B;
-  color: #a1a1aa;
-  font-size: 0.875rem;
-  border: 1px dashed #27272A;
+.sidebarSticky {
+  position: sticky;
+  top: 61px;
+  max-height: calc(100svh - 61px);
+  overflow-y: auto;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 @media (max-width: 1024px) {
+  .mobileFilters {
+    display: block;
+  }
+
   .layout {
     grid-template-columns: 1fr;
   }
 
+  .verticalDivider,
   .sidebar {
     display: none;
   }
-
-  .mobileFilters {
-    display: block;
-  }
 }
 
-@media (min-width: 1025px) {
-  .mobileFilters {
-    display: none;
+@media (max-width: 640px) {
+  .rail {
+    border-inline: none;
+  }
+
+  .main {
+    padding: 1.25rem;
   }
 }
