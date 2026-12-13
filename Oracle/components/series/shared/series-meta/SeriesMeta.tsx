@@ -1,4 +1,7 @@
-import { Layers } from "lucide-react";
+"use client";
+
+import { Calendar, Layers } from "lucide-react";
+import { useOracleTranslation } from "@/components/providers/LanguageProvider";
 import styles from "./SeriesMeta.module.css";
 
 interface SeriesMetaProps {
@@ -7,18 +10,31 @@ interface SeriesMetaProps {
 }
 
 export function SeriesMeta({ totalParts, updatedAt }: SeriesMetaProps) {
+  const { t } = useOracleTranslation();
+  const partLabel =
+    totalParts === 1
+      ? t.seriesPage.partSingular
+      : t.seriesPage.partPlural;
+
   return (
-    <div className={`${styles.meta} font-mono`}>
-      <div className={styles.metaItem}>
-        <Layers size={13} aria-hidden="true" />
-        <span>
-          {totalParts} {totalParts === 1 ? "part" : "parts"}
-        </span>
+    <dl className={styles.metaGrid}>
+      <div className={styles.metaRow}>
+        <dt className={`${styles.metaLabel} font-mono`}>
+          <Layers size={12} aria-hidden="true" />
+          <span>{t.seriesPage.statsParts}</span>
+        </dt>
+        <dd className={`${styles.metaValue} font-mono`}>
+          {totalParts} {partLabel}
+        </dd>
       </div>
-      <span className={styles.metaSep} aria-hidden="true" />
-      <div className={styles.metaItem}>
-        <span>Updated {updatedAt}</span>
+
+      <div className={styles.metaRow}>
+        <dt className={`${styles.metaLabel} font-mono`}>
+          <Calendar size={12} aria-hidden="true" />
+          <span>{t.seriesPage.updatedPrefix}</span>
+        </dt>
+        <dd className={`${styles.metaValue} font-mono`}>{updatedAt}</dd>
       </div>
-    </div>
+    </dl>
   );
 }
