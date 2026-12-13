@@ -110,6 +110,35 @@ export interface OracleDictionary {
     paginationPage: string;
     noThumbnailAlt: string;
   };
+  articleDetail: {
+    breadcrumbHome: string;
+    breadcrumbArticles: string;
+    publishedLabel: string;
+    readTimeLabel: string;
+    seriesPositionLabel: string;
+    seriesPartOf: string;
+    tocHeading: string;
+    tocMobileToggle: string;
+    tocProgressLabel: string;
+    sidebarSeriesHeading: string;
+    sidebarViewSeries: string;
+    resourcesHeading: string;
+    copyLink: string;
+    linkCopied: string;
+    copyCode: string;
+    codeCopied: string;
+    zoomImageLabel: string;
+    closeLightboxLabel: string;
+    headingAnchorLabel: string;
+    seriesNavAria: string;
+    seriesPrev: string;
+    seriesNext: string;
+    seriesFirstPart: string;
+    seriesLastPart: string;
+    seriesViewAllParts: string;
+    seriesReadingBadge: string;
+    relatedHeading: string;
+  };
 }
 
 export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
@@ -222,6 +251,35 @@ export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
       paginationPage: "Halaman",
       noThumbnailAlt: "",
     },
+    articleDetail: {
+      breadcrumbHome: "Beranda",
+      breadcrumbArticles: "Artikel",
+      publishedLabel: "Terbit",
+      readTimeLabel: "Waktu Baca",
+      seriesPositionLabel: "Seri",
+      seriesPartOf: "Bagian {current} dari {total}",
+      tocHeading: "Daftar Isi",
+      tocMobileToggle: "Daftar Isi",
+      tocProgressLabel: "Progres Baca",
+      sidebarSeriesHeading: "Bagian dari Seri",
+      sidebarViewSeries: "Lihat semua bagian",
+      resourcesHeading: "Sumber & Tautan",
+      copyLink: "Salin tautan",
+      linkCopied: "Tautan disalin",
+      copyCode: "Salin",
+      codeCopied: "Disalin",
+      zoomImageLabel: "Perbesar gambar",
+      closeLightboxLabel: "Tutup pratinjau gambar",
+      headingAnchorLabel: "Tautan ke bagian ini",
+      seriesNavAria: "Navigasi seri artikel",
+      seriesPrev: "Sebelumnya",
+      seriesNext: "Berikutnya",
+      seriesFirstPart: "Ini adalah bagian pertama",
+      seriesLastPart: "Ini adalah bagian terakhir",
+      seriesViewAllParts: "Lihat seluruh {total} bagian",
+      seriesReadingBadge: "Sedang dibaca",
+      relatedHeading: "Artikel Terkait",
+    },
   },
   en: {
     nav: {
@@ -331,6 +389,35 @@ export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
       paginationNext: "Next page",
       paginationPage: "Page",
       noThumbnailAlt: "",
+    },
+    articleDetail: {
+      breadcrumbHome: "Home",
+      breadcrumbArticles: "Articles",
+      publishedLabel: "Published",
+      readTimeLabel: "Read Time",
+      seriesPositionLabel: "Series",
+      seriesPartOf: "Part {current} of {total}",
+      tocHeading: "On this page",
+      tocMobileToggle: "Table of Contents",
+      tocProgressLabel: "Reading Progress",
+      sidebarSeriesHeading: "Part of Series",
+      sidebarViewSeries: "View all parts",
+      resourcesHeading: "Resources",
+      copyLink: "Copy link",
+      linkCopied: "Link copied",
+      copyCode: "Copy",
+      codeCopied: "Copied",
+      zoomImageLabel: "Zoom image",
+      closeLightboxLabel: "Close image preview",
+      headingAnchorLabel: "Link to this section",
+      seriesNavAria: "Series navigation",
+      seriesPrev: "Previous",
+      seriesNext: "Next",
+      seriesFirstPart: "This is the first part",
+      seriesLastPart: "This is the last part",
+      seriesViewAllParts: "View all {total} parts",
+      seriesReadingBadge: "Reading",
+      relatedHeading: "Related Articles",
     },
   },
 };
