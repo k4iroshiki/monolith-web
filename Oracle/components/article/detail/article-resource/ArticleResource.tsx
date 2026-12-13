@@ -1,30 +1,55 @@
-import { ExternalLink, Play, Github, HardDrive, BookOpen, Figma, Link } from 'lucide-react';
-import type { PostResource, ResourceType } from '@/types/post';
-import styles from './ArticleResource.module.css';
+"use client";
+
+import {
+  BookOpen,
+  ExternalLink,
+  Figma,
+  Github,
+  HardDrive,
+  Link as LinkIcon,
+  Play,
+} from "lucide-react";
+import { useOracleTranslation } from "@/components/providers/LanguageProvider";
+import type { PostResource, ResourceType } from "@/types/post";
+import styles from "./ArticleResource.module.css";
 
 interface ArticleResourceProps {
   resources?: PostResource[];
 }
 
-// Label dan icon per type
-const TYPE_META: Record<ResourceType, { label: string; Icon: React.ComponentType<{ size?: number; className?: string }> }> = {
-  LIVE_DEMO:     { label: 'Live Demo',     Icon: Play      },
-  SOURCE_CODE:   { label: 'Source Code',   Icon: Github    },
-  ASSETS:        { label: 'Assets',        Icon: HardDrive },
-  DOCUMENTATION: { label: 'Documentation', Icon: BookOpen  },
-  DESIGN:        { label: 'Design',        Icon: Figma     },
-  OTHER:         { label: 'Resource',      Icon: Link      },
+const TYPE_META: Record<
+  ResourceType,
+  {
+    label: string;
+    Icon: React.ComponentType<{ size?: number; className?: string }>;
+  }
+> = {
+  LIVE_DEMO: { label: "Live Demo", Icon: Play },
+  SOURCE_CODE: { label: "Source Code", Icon: Github },
+  ASSETS: { label: "Assets", Icon: HardDrive },
+  DOCUMENTATION: { label: "Documentation", Icon: BookOpen },
+  DESIGN: { label: "Design", Icon: Figma },
+  OTHER: { label: "Resource", Icon: LinkIcon },
 };
 
+function getHostname(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
 export function ArticleResource({ resources = [] }: ArticleResourceProps) {
+  const { t } = useOracleTranslation();
   if (resources.length === 0) return null;
 
   return (
-    <footer className={styles.footer}>
-      <div className={styles.divider} />
-
+    <section className={styles.footer} aria-label={t.articleDetail.resourcesHeading}>
       <div className={styles.header}>
-        <h3 className={`${styles.heading} font-mono`}>Resources</h3>
+        <h3 className={`${styles.heading} font-mono`}>
+          {t.articleDetail.resourcesHeading}
+        </h3>
         <span className={`${styles.count} font-mono`}>{resources.length}</span>
       </div>
 
@@ -41,32 +66,35 @@ export function ArticleResource({ resources = [] }: ArticleResourceProps) {
                 rel="noopener noreferrer"
                 className={styles.link}
               >
-                {/* Type icon */}
                 <span className={styles.iconWrapper} aria-hidden="true">
                   <Icon size={14} />
                 </span>
 
-                {/* Label dan deskripsi */}
                 <span className={styles.textGroup}>
-                  <span className={`${styles.typeLabel} font-mono`}>{meta.label}</span>
+                  <span className={`${styles.typeLabel} font-mono`}>
+                    {meta.label}
+                  </span>
                   {resource.description && (
-                    <span className={`${styles.description} font-body`}>
+                    <span className={styles.description}>
                       {resource.description}
                     </span>
                   )}
                 </span>
 
-                {/* URL singkat */}
                 <span className={`${styles.urlPreview} font-mono`}>
-                  {new URL(resource.url).hostname.replace('www.', '')}
+                  {getHostname(resource.url)}
                 </span>
 
-                <ExternalLink size={11} className={styles.externalIcon} aria-hidden="true" />
+                <ExternalLink
+                  size={12}
+                  className={styles.externalIcon}
+                  aria-hidden="true"
+                />
               </a>
             </li>
           );
         })}
       </ul>
-    </footer>
+    </section>
   );
 }
