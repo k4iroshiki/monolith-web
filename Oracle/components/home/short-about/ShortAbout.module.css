@@ -35,11 +35,24 @@
 
 .headline {
   font-size: clamp(1.75rem, 3.2vw, 2.75rem);
-  font-weight: 700;
   line-height: 1.12;
+  max-width: 18ch;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+}
+
+.headlineLine {
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--color-text-primary);
-  max-width: 18ch;
+}
+
+.headlineAccent {
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  color: var(--color-accent-soft);
 }
 
 .body {

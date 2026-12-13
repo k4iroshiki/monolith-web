@@ -37,13 +37,21 @@ export function ShortAbout() {
             <div style={{ display: "flex", flexDirection: "column", gap: "1.125rem" }}>
               <div>
                 <span className={`${styles.eyebrow} font-mono`}>ABOUT</span>
-                <SplitText
-                  id="about-heading"
-                  as="h2"
-                  text="Built in public, written to last."
-                  className={`${styles.headline} font-display`}
-                  inView
-                />
+                <h2 id="about-heading" className={styles.headline}>
+                  <SplitText
+                    as="span"
+                    text="Built in public,"
+                    className={`${styles.headlineLine} font-display`}
+                    inView
+                  />
+                  <SplitText
+                    as="span"
+                    text="written to last."
+                    className={`${styles.headlineAccent} font-instrument`}
+                    inView
+                    delay={0.08}
+                  />
+                </h2>
               </div>
 
               <WordReveal
