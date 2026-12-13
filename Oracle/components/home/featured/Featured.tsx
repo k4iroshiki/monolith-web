@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { GridLine } from "@/components/layout/grid/GridLine";
 import { SplitText } from "@/components/motion/SplitText";
+import { useOracleTranslation } from "@/components/providers/LanguageProvider";
 import styles from "./Featured.module.css";
 
 export interface FeaturedArticle {
@@ -30,6 +31,7 @@ export function Featured({
   autoplayInterval = 6500,
   enableAutoplay = true,
 }: FeaturedProps) {
+  const { t } = useOracleTranslation();
   const prefersReduced = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -79,16 +81,13 @@ export function Featured({
     >
       <div className={styles.rail}>
         <div className={styles.headerRow}>
-          <div>
-            <span className={`${styles.eyebrow} font-mono`}>FEATURED</span>
-            <SplitText
-              id="featured-heading"
-              as="h2"
-              text="Featured Story"
-              className={`${styles.sectionTitle} font-display`}
-              inView
-            />
-          </div>
+          <SplitText
+            id="featured-heading"
+            as="h2"
+            text={t.featured.heading}
+            className={`${styles.sectionTitle} font-display`}
+            inView
+          />
 
           {multiSlide && (
             <div className={styles.controls}>
@@ -99,7 +98,7 @@ export function Featured({
                 type="button"
                 className={styles.navBtn}
                 onClick={goPrev}
-                aria-label="Previous featured article"
+                aria-label={t.featured.prevAria}
               >
                 <ChevronLeft size={18} aria-hidden="true" />
               </button>
@@ -107,7 +106,7 @@ export function Featured({
                 type="button"
                 className={styles.navBtn}
                 onClick={goNext}
-                aria-label="Next featured article"
+                aria-label={t.featured.nextAria}
               >
                 <ChevronRight size={18} aria-hidden="true" />
               </button>
@@ -134,7 +133,6 @@ export function Featured({
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
               className={styles.cardGrid}
             >
-              {/* Left: Media */}
               <div className={styles.mediaCell}>
                 {current.coverImage ? (
                   <>
@@ -176,7 +174,6 @@ export function Featured({
                 className={styles.verticalDivider}
               />
 
-              {/* Right: Content */}
               <div className={styles.contentCell}>
                 <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
                   <div className={styles.metaRow}>
@@ -191,7 +188,7 @@ export function Featured({
                 <div className={styles.cardFooter}>
                   <time className={`${styles.cardDate} font-mono`}>{current.date}</time>
                   <Link href={`/articles/${current.slug}`} className={styles.readLink}>
-                    <span>Read article</span>
+                    <span>{t.featured.readArticle}</span>
                     <ArrowRight size={15} aria-hidden="true" />
                   </Link>
                 </div>
@@ -201,14 +198,14 @@ export function Featured({
         </div>
 
         {multiSlide && (
-          <div className={styles.dotsBar} role="tablist" aria-label="Featured articles">
+          <div className={styles.dotsBar} role="tablist" aria-label={t.featured.heading}>
             {articles.map((art, i) => (
               <button
                 key={art.id}
                 type="button"
                 role="tab"
                 aria-selected={i === activeIndex}
-                aria-label={`Slide ${i + 1}: ${art.title}`}
+                aria-label={`${i + 1}: ${art.title}`}
                 onClick={() => goTo(i, i > activeIndex ? 1 : -1)}
                 className={`${styles.dot} ${i === activeIndex ? styles.dotActive : ""}`}
               />

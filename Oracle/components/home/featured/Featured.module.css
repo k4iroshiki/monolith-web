@@ -5,9 +5,7 @@
 
 .rail {
   width: 100%;
-  max-width: 1440px;
-  margin-inline: auto;
-  border-inline: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
   background-color: var(--color-bg-canvas);
 }
 
@@ -45,7 +43,7 @@
 .counter {
   font-size: 0.75rem;
   letter-spacing: 0.1em;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   margin-right: 0.25rem;
 }
 
@@ -157,7 +155,7 @@
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .cardTitle {
@@ -188,7 +186,7 @@
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .readLink {
