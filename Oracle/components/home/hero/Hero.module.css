@@ -7,9 +7,7 @@
 .rail {
   position: relative;
   width: 100%;
-  max-width: 1440px;
-  margin-inline: auto;
-  border-inline: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
   background-color: var(--color-bg-canvas);
 }
 
@@ -132,7 +130,7 @@
 }
 
 .metaDate {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .mainCell {
@@ -232,7 +230,7 @@
 }
 
 .readTime {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   white-space: nowrap;
 }
 

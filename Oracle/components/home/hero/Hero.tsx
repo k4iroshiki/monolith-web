@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { GridLine } from "@/components/layout/grid/GridLine";
 import { SplitText, WordReveal } from "@/components/motion/SplitText";
+import { useOracleTranslation } from "@/components/providers/LanguageProvider";
 import styles from "./Hero.module.css";
 
 export interface HeroEntry {
@@ -27,26 +28,24 @@ interface HeroProps {
   nextEntry?: HeroNextEntry | null;
 }
 
-const FALLBACK_ENTRY: HeroEntry = {
-  title: "Notes from the build.",
-  excerpt:
-    "Real progress, logged as it happens — engineering notes, design decisions, and the occasional dead end, written down while it is still fresh.",
-  slug: "",
-  category: "JOURNAL",
-  date: "ARCHIVE",
-  readTime: "ORACLE",
-  coverImage: null,
-};
-
 export function Hero({ entry, nextEntry }: HeroProps) {
+  const { t } = useOracleTranslation();
   const prefersReduced = useReducedMotion();
-  const data = entry ?? FALLBACK_ENTRY;
+
+  const data: HeroEntry = entry ?? {
+    title: t.hero.fallbackTitle,
+    excerpt: t.hero.fallbackExcerpt,
+    slug: "",
+    category: t.hero.fallbackCategory,
+    date: t.hero.fallbackDate,
+    readTime: t.hero.fallbackReadTime,
+    coverImage: null,
+  };
   const readHref = data.slug ? `/articles/${data.slug}` : "/articles";
 
   return (
     <section id="hero" className={styles.section} aria-labelledby="hero-heading">
       <div className={styles.rail}>
-        {/* 3-layer blue/cyan aurora + grain behind text cells */}
         <div className={styles.auroraLayer} aria-hidden="true">
           <div className={styles.auroraRibbonOne} />
           <div className={styles.auroraRibbonTwo} />
@@ -55,7 +54,6 @@ export function Hero({ entry, nextEntry }: HeroProps) {
         </div>
 
         <div className={styles.grid}>
-          {/* Left Column: Intersecting top meta -> title/excerpt/CTA -> bottom bar */}
           <div className={styles.leftColumn}>
             <div className={`${styles.metaCell} font-mono`}>
               <span>{data.category}</span>
@@ -87,11 +85,11 @@ export function Hero({ entry, nextEntry }: HeroProps) {
                 transition={{ duration: 0.35, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
               >
                 <Link href={readHref} className={styles.ctaPrimary}>
-                  <span>{data.slug ? "Read article" : "Explore articles"}</span>
+                  <span>{data.slug ? t.hero.readArticle : t.hero.exploreArticles}</span>
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
                 <Link href="/articles" className={styles.ctaSecondary}>
-                  <span>All articles</span>
+                  <span>{t.hero.allArticles}</span>
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </Link>
               </motion.div>
@@ -104,13 +102,13 @@ export function Hero({ entry, nextEntry }: HeroProps) {
 
               {nextEntry ? (
                 <Link href={`/articles/${nextEntry.slug}`} className={styles.nextLink}>
-                  <span>Next:</span>
+                  <span>{t.hero.nextLabel}</span>
                   <span className={styles.nextTitle}>{nextEntry.title}</span>
                   <ArrowRight size={13} aria-hidden="true" />
                 </Link>
               ) : (
                 <Link href="/articles" className={styles.nextLink}>
-                  <span>Browse archive</span>
+                  <span>{t.hero.browseArchive}</span>
                   <ArrowRight size={13} aria-hidden="true" />
                 </Link>
               )}
@@ -125,7 +123,6 @@ export function Hero({ entry, nextEntry }: HeroProps) {
             className={styles.verticalDivider}
           />
 
-          {/* Right Column: Full-bleed chamfered cover without text overlay */}
           <div className={styles.rightCell}>
             <motion.div
               style={{ width: "100%", height: "100%" }}
@@ -136,7 +133,7 @@ export function Hero({ entry, nextEntry }: HeroProps) {
               <Link
                 href={readHref}
                 className={styles.coverFrame}
-                aria-label={`Read ${data.title}`}
+                aria-label={data.title}
               >
                 {data.coverImage ? (
                   <>
