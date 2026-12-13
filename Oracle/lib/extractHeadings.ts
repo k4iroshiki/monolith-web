@@ -1,130 +1,124 @@
 /**
  * extractHeadings.ts
  * Parse H2, H3, H4 headings dari markdown content untuk Table of Contents.
- * ID yang dihasilkan identik dengan konvensi rehype-slug.
+ * Mengabaikan heading di dalam fenced code blocks dan mendeduplikasi slug
+ * agar identik dengan konvensi rehype-slug (github-slugger).
  */
 
 export interface TocItem {
   id: string;
   text: string;
   level: number; // 2 = h2, 3 = h3, 4 = h4
-  readTime?: string; // estimasi waktu baca section ini
+  readTime?: string;
 }
 
-/** Hasilkan ID sesuai konvensi rehype-slug */
 function slugify(text: string): string {
   return text
     .toLowerCase()
-    .replace(/[^\w\s-]/g, '')    // buang karakter khusus (non-word, bukan spasi/dash)
-    .replace(/[\s_]+/g, '-')     // spasi & underscore → '-'
-    .replace(/^-+|-+$/g, '');    // trim dash di awal/akhir
+    .replace(/[^\w\s-]/g, "")
+    .replace(/[\s_]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
-/** Estimasi waktu baca berdasarkan jumlah kata, WPM = 200 */
 function estimateReadTime(wordCount: number): string {
-  if (wordCount < 100) return '< 1 min';
+  if (wordCount < 100) return "< 1 min";
   const minutes = Math.round(wordCount / 200);
-  return minutes <= 1 ? '1 min' : `${minutes} min`;
+  return minutes <= 1 ? "1 min" : `${minutes} min`;
 }
 
-/**
- * Ambil teks murni (tanpa markdown inline markup) dari sebuah baris heading.
- * Contoh: "**Bold** text `code`" → "Bold text code"
- */
 function stripInlineMarkdown(text: string): string {
   return text
-    .replace(/!\[.*?\]\(.*?\)/g, '')         // hapus images
-    .replace(/\[([^\]]+)\]\(.*?\)/g, '$1')   // links → text
-    .replace(/(`{1,3})(.*?)\1/g, '$2')       // inline code
-    .replace(/(\*{1,3}|_{1,3})(.*?)\1/g, '$2') // bold/italic
-    .replace(/~~(.*?)~~/g, '$1')             // strikethrough
+    .replace(/!\[.*?\]\(.*?\)/g, "")
+    .replace(/\[([^\]]+)\]\(.*?\)/g, "$1")
+    .replace(/(`{1,3})(.*?)\1/g, "$2")
+    .replace(/(\*{1,3}|_{1,3})(.*?)\1/g, "$2")
+    .replace(/~~(.*?)~~/g, "$1")
     .trim();
 }
 
-/** Hitung jumlah kata dalam sebuah string */
 function countWords(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
 
-/**
- * Extract H2, H3, H4 dari markdown content.
- * Menambahkan estimasi readTime per section berdasarkan konten di antara heading.
- */
 export function extractHeadings(markdown: string): TocItem[] {
-  // Regex untuk heading + konten (multi-line)
-  const headingRegex = /^(#{2,4})\s+(.+)$/gm;
+  const lines = markdown.split(/\r?\n/);
+  const slugCounts = new Map<string, number>();
 
   interface RawHeading {
     level: number;
     text: string;
     id: string;
-    startIndex: number; // posisi akhir baris heading ini di string markdown
+    lineIndex: number;
   }
 
   const rawHeadings: RawHeading[] = [];
+  let inCodeFence = false;
+  let fenceChar = "";
 
-  let match: RegExpExecArray | null;
-  while ((match = headingRegex.exec(markdown)) !== null) {
+  lines.forEach((line, lineIndex) => {
+    const trimmed = line.trim();
+    const fenceMatch = /^(```+|~~~+)/.exec(trimmed);
+    if (fenceMatch) {
+      const char = fenceMatch[1][0];
+      if (!inCodeFence) {
+        inCodeFence = true;
+        fenceChar = char;
+      } else if (char === fenceChar) {
+        inCodeFence = false;
+        fenceChar = "";
+      }
+      return;
+    }
+
+    if (inCodeFence) return;
+
+    const match = /^(#{2,4})\s+(.+)$/.exec(line);
+    if (!match) return;
+
     const level = match[1].length;
     const rawText = stripInlineMarkdown(match[2]);
+    const baseId = slugify(rawText);
+    if (!baseId) return;
 
-    const id = slugify(rawText);
-    if (!id) continue;
+    const count = slugCounts.get(baseId) ?? 0;
+    slugCounts.set(baseId, count + 1);
+    const id = count === 0 ? baseId : `${baseId}-${count}`;
 
-    rawHeadings.push({
-      level,
-      text: rawText,
-      id,
-      // index tepat setelah akhir baris heading ini
-      startIndex: match.index + match[0].length,
-    });
-  }
+    rawHeadings.push({ level, text: rawText, id, lineIndex });
+  });
 
   if (rawHeadings.length === 0) return [];
 
-  // Hitung readTime per section
-  const items: TocItem[] = rawHeadings.map((heading, i) => {
-    // Tentukan akhir section ini: heading berikutnya dengan level <= current, atau akhir dokumen
-    let sectionEnd = markdown.length;
+  return rawHeadings.map((heading, i) => {
+    let endLine = lines.length;
     for (let j = i + 1; j < rawHeadings.length; j++) {
       if (rawHeadings[j].level <= heading.level) {
-        // Gunakan startIndex heading berikutnya sebagai batas section
-        // Cari posisi awal baris heading-j (sebelum teks heading-j)
-        sectionEnd = rawHeadings[j].startIndex - rawHeadings[j].text.length - (rawHeadings[j].level + 1); // approximate
-        // Lebih aman: gunakan headingRegex match index kalau tersedia
-        // Kita simpan startIndex heading berikutnya saja sudah cukup
-        sectionEnd = rawHeadings[j].startIndex;
+        endLine = rawHeadings[j].lineIndex;
         break;
       }
     }
 
-    const sectionContent = markdown.slice(heading.startIndex, sectionEnd);
-    // Strip markdown markup dari konten section sebelum menghitung kata
+    const sectionContent = lines.slice(heading.lineIndex + 1, endLine).join("\n");
     const plainText = sectionContent
-      .replace(/^#{1,6}\s+.+$/gm, '')          // hapus sub-headings
-      .replace(/!\[.*?\]\(.*?\)/g, '')          // hapus images
-      .replace(/\[([^\]]+)\]\(.*?\)/g, '$1')    // links → text
-      .replace(/```[\s\S]*?```/g, '')           // code blocks
-      .replace(/`[^`]*`/g, '')                  // inline code
-      .replace(/(\*{1,3}|_{1,3})(.*?)\1/g, '$2') // bold/italic
-      .replace(/~~(.*?)~~/g, '$1')             // strikethrough
-      .replace(/^[-*+]\s+/gm, '')               // list markers
-      .replace(/^\d+\.\s+/gm, '')               // ordered list markers
-      .replace(/^>\s*/gm, '')                   // blockquote markers
-      .replace(/\|.*\|/g, '')                   // table rows
-      .replace(/[-|:]+/g, '')                   // table separators
+      .replace(/^#{1,6}\s+.+$/gm, "")
+      .replace(/!\[.*?\]\(.*?\)/g, "")
+      .replace(/\[([^\]]+)\]\(.*?\)/g, "$1")
+      .replace(/```[\s\S]*?```/g, "")
+      .replace(/`[^`]*`/g, "")
+      .replace(/(\*{1,3}|_{1,3})(.*?)\1/g, "$2")
+      .replace(/~~(.*?)~~/g, "$1")
+      .replace(/^[-*+]\s+/gm, "")
+      .replace(/^\d+\.\s+/gm, "")
+      .replace(/^>\s*/gm, "")
+      .replace(/\|.*\|/g, "")
+      .replace(/[-|:]+/g, "")
       .trim();
-
-    const words = countWords(plainText);
-    const readTime = estimateReadTime(words);
 
     return {
       id: heading.id,
       text: heading.text,
       level: heading.level,
-      readTime,
+      readTime: estimateReadTime(countWords(plainText)),
     };
   });
-
-  return items;
 }
