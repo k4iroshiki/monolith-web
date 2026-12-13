@@ -5,14 +5,14 @@
 
 @layer base {
   body {
-    background-color: var(--color-base);
-    color: var(--color-warm-silver);
-    font-family: var(--font-zzz);
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
   }
 
   ::selection {
-    background-color: rgba(25, 81, 252, 0.25);
-    color: #ffffff;
+    background-color: color-mix(in srgb, var(--color-accent) 25%, transparent);
+    color: var(--color-text-primary);
   }
 
   ::-webkit-scrollbar {
@@ -20,7 +20,7 @@
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--color-base);
+    background: var(--color-bg-canvas);
   }
   ::-webkit-scrollbar-thumb {
     background: var(--color-bg-elevated);
@@ -29,4 +29,8 @@
   ::-webkit-scrollbar-thumb:hover {
     background: var(--color-accent-text);
   }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
 }
