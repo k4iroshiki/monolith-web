@@ -1,0 +1,137 @@
+.rulerNav {
+  position: fixed;
+  right: max(0px, calc((100vw - 1440px) / 2));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0;
+}
+
+.labelsColumn {
+  position: relative;
+  height: 220px;
+  width: 120px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+
+.rulerNav[data-open="true"] .labelsColumn {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.sectionButton {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  background-color: color-mix(in srgb, var(--color-bg-elevated) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  color: var(--color-text-secondary);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 140ms ease-out, border-color 140ms ease-out, background-color 140ms ease-out;
+}
+
+.sectionButton:hover,
+.sectionButton:focus-visible {
+  color: var(--color-text-primary);
+  border-color: var(--color-accent-text);
+  outline: none;
+}
+
+.sectionButtonActive {
+  color: var(--color-text-primary);
+  border-color: var(--color-accent);
+  background-color: color-mix(in srgb, var(--color-accent) 18%, var(--color-bg-elevated));
+}
+
+.activeDot {
+  width: 5px;
+  height: 5px;
+  background-color: var(--color-accent-text);
+  flex-shrink: 0;
+}
+
+.trackWrapper {
+  position: relative;
+  width: 24px;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  cursor: pointer;
+}
+
+.tick {
+  height: 1px;
+  background-color: color-mix(in srgb, var(--color-text-primary) 42%, transparent);
+  transition: background-color 140ms ease-out;
+}
+
+.tickMinor {
+  width: 10px;
+}
+
+.tickMajor {
+  width: 20px;
+  background-color: color-mix(in srgb, var(--color-text-primary) 78%, transparent);
+}
+
+.sectionMarker {
+  position: absolute;
+  right: 0;
+  width: 22px;
+  height: 2px;
+  transform: translateY(-50%);
+  background-color: color-mix(in srgb, var(--color-accent-soft) 70%, transparent);
+  transition: background-color 150ms ease-out, width 150ms ease-out;
+  pointer-events: none;
+}
+
+.sectionMarkerActive {
+  width: 28px;
+  height: 3px;
+  background-color: var(--color-accent-text);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-accent-text) 75%, transparent);
+}
+
+.readingMarker {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 28px;
+  height: 2px;
+  background-color: var(--color-text-primary);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-accent-soft) 80%, transparent);
+  pointer-events: none;
+  will-change: transform;
+}
+
+@media (max-width: 1024px) {
+  .rulerNav {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .labelsColumn,
+  .sectionButton,
+  .tick,
+  .sectionMarker {
+    transition: none;
+  }
+}
