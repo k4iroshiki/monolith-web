@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import { useOracleTranslation } from "@/components/providers/LanguageProvider";
 import styles from "./ScrollRuler.module.css";
 
 export interface RulerSection {
@@ -17,6 +18,7 @@ const TOTAL_TICKS = 25;
 const TRACK_HEIGHT = 220;
 
 export function ScrollRuler({ sections }: { sections: RulerSection[] }) {
+  const { t } = useOracleTranslation();
   const prefersReduced = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
   const [activeId, setActiveId] = useState(sections[0]?.id ?? "");
@@ -99,7 +101,7 @@ export function ScrollRuler({ sections }: { sections: RulerSection[] }) {
   return (
     <nav
       ref={navRef}
-      aria-label="Home sections ruler"
+      aria-label={t.ruler.ariaLabel}
       className={styles.rulerNav}
       data-open={isOpen}
       onMouseEnter={() => setIsOpen(true)}

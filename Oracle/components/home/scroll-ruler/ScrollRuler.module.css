@@ -1,19 +1,32 @@
+/* ── Container ───────────────────────────────────────────────────────────── */
 .rulerNav {
   position: fixed;
-  right: max(0px, calc((100vw - 1440px) / 2));
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 90;
+  top: 61px;
+  right: 0;
+  height: calc(100svh - 61px);
+  /* Wide enough to contain both the label panel and the 48px track */
+  width: 220px;
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  padding: 0.5rem 0;
+  justify-content: flex-end;
+  z-index: 40;
+  /* Only the track area (rightmost 48px) is visually present by default */
+  pointer-events: none;
 }
 
+/* Re-enable pointer events only on the track strip */
+.trackWrapper {
+  pointer-events: auto;
+}
+
+/* ── Labels panel ────────────────────────────────────────────────────────── */
 .labelsColumn {
-  position: relative;
+  /* Sits to the left of the track, inside the nav hitbox */
+  position: absolute;
+  right: 48px;
   height: 220px;
-  width: 120px;
+  /* 172px = 220px nav width minus 48px track */
+  width: 172px;
   pointer-events: none;
   opacity: 0;
   transform: translateX(6px);
@@ -26,6 +39,11 @@
   pointer-events: auto;
 }
 
+.rulerNav[data-open="true"] {
+  pointer-events: auto;
+}
+
+/* ── Section buttons ─────────────────────────────────────────────────────── */
 .sectionButton {
   position: absolute;
   right: 0;
@@ -33,9 +51,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.25rem 0.5rem;
-  background-color: color-mix(in srgb, var(--color-bg-elevated) 92%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  padding: 0.3125rem 0.625rem;
+  background-color: var(--color-bg-elevated);
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 18%, transparent);
   color: var(--color-text-secondary);
   font-size: 0.6875rem;
   letter-spacing: 0.08em;
@@ -55,19 +73,20 @@
 .sectionButtonActive {
   color: var(--color-text-primary);
   border-color: var(--color-accent);
-  background-color: color-mix(in srgb, var(--color-accent) 18%, var(--color-bg-elevated));
+  background-color: color-mix(in srgb, var(--color-accent) 22%, var(--color-bg-elevated));
 }
 
 .activeDot {
-  width: 5px;
-  height: 5px;
-  background-color: var(--color-accent-text);
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-accent-soft);
   flex-shrink: 0;
 }
 
+/* ── Track ───────────────────────────────────────────────────────────────── */
 .trackWrapper {
   position: relative;
-  width: 24px;
+  width: 48px;
   height: 220px;
   display: flex;
   flex-direction: column;
@@ -87,23 +106,23 @@
 }
 
 .tickMajor {
-  width: 20px;
+  width: 22px;
   background-color: color-mix(in srgb, var(--color-text-primary) 78%, transparent);
 }
 
 .sectionMarker {
   position: absolute;
   right: 0;
-  width: 22px;
+  width: 24px;
   height: 2px;
   transform: translateY(-50%);
-  background-color: color-mix(in srgb, var(--color-accent-soft) 70%, transparent);
+  background-color: color-mix(in srgb, var(--color-accent-soft) 75%, transparent);
   transition: background-color 150ms ease-out, width 150ms ease-out;
   pointer-events: none;
 }
 
 .sectionMarkerActive {
-  width: 28px;
+  width: 32px;
   height: 3px;
   background-color: var(--color-accent-text);
   box-shadow: 0 0 10px color-mix(in srgb, var(--color-accent-text) 75%, transparent);
@@ -113,14 +132,15 @@
   position: absolute;
   right: 0;
   top: 0;
-  width: 28px;
+  width: 32px;
   height: 2px;
   background-color: var(--color-text-primary);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--color-accent-soft) 80%, transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-accent-soft) 85%, transparent);
   pointer-events: none;
   will-change: transform;
 }
 
+/* ── Responsive ──────────────────────────────────────────────────────────── */
 @media (max-width: 1024px) {
   .rulerNav {
     display: none;
