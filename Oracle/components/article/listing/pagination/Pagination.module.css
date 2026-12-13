@@ -1,41 +1,52 @@
 .pagination {
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 1rem;
-  margin-top: 3rem;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
 }
 
 .pages {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 0.25rem;
 }
 
-.button, .pageItem {
-  display: flex;
-  justify-content: center;
+.navBtn,
+.pageItem {
+  display: inline-flex;
   align-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 4px;
-  background: none;
-  border: 1px solid transparent;
-  color: var(--color-warm-silver);
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding-inline: 0.625rem;
+  background-color: transparent;
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 14%, transparent);
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 140ms ease-out, border-color 140ms ease-out, background-color 140ms ease-out;
 }
 
-.button:disabled {
-  opacity: 0.5;
+.navBtn:hover:not(:disabled),
+.navBtn:focus-visible:not(:disabled),
+.pageItem:hover,
+.pageItem:focus-visible {
+  color: var(--color-text-primary);
+  border-color: var(--color-accent-text);
+  outline: none;
+}
+
+.navBtn:disabled {
+  opacity: 0.35;
   cursor: not-allowed;
 }
 
-.button:not(:disabled):hover, .pageItem:hover {
-  background-color: var(--color-surface);
-  color: #fff;
-}
-
-.pageItem.active {
-  background-color: var(--color-slate-indigo);
-  color: #fff;
+.active {
+  color: var(--color-text-primary);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
 }

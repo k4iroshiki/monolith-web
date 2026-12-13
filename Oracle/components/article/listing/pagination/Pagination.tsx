@@ -1,49 +1,85 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import styles from './Pagination.module.css';
+"use client";
+
+import { useRouter, useSearchParams } from "next/navigation";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useOracleTranslation } from "@/components/providers/LanguageProvider";
+import styles from "./Pagination.module.css";
 
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
-  onPageChange: (page: number) => void;
+  onPageChange?: (page: number) => void;
 }
 
-export function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) {
+export function Pagination({
+  currentPage,
+  totalPages,
+  onPageChange,
+}: PaginationProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const { t } = useOracleTranslation();
+
   if (totalPages <= 1) return null;
 
+  const handlePage = (page: number) => {
+    if (page < 1 || page > totalPages || page === currentPage) return;
+
+    if (onPageChange) {
+      onPageChange(page);
+      return;
+    }
+
+    const params = new URLSearchParams(searchParams.toString());
+    if (page === 1) {
+      params.delete("page");
+    } else {
+      params.set("page", String(page));
+    }
+
+    const qs = params.toString();
+    router.push(qs ? `/articles?${qs}` : "/articles", { scroll: true });
+  };
+
   return (
-    <nav className={styles.pagination} aria-label="Pagination">
+    <nav className={styles.pagination} aria-label={t.articles.paginationAria}>
       <button
-        className={styles.button}
-        disabled={currentPage === 1}
-        onClick={() => onPageChange(currentPage - 1)}
-        aria-label="Previous page"
+        type="button"
+        className={styles.navBtn}
+        disabled={currentPage <= 1}
+        onClick={() => handlePage(currentPage - 1)}
+        aria-label={t.articles.paginationPrev}
       >
-        <ChevronLeft size={16} />
+        <ChevronLeft size={16} aria-hidden="true" />
       </button>
 
       <div className={styles.pages}>
         {Array.from({ length: totalPages }).map((_, i) => {
           const page = i + 1;
+          const isCurrent = currentPage === page;
           return (
             <button
               key={page}
-              className={`${styles.pageItem} ${currentPage === page ? styles.active : ''} font-mono`}
-              onClick={() => onPageChange(page)}
-              aria-current={currentPage === page ? 'page' : undefined}
+              type="button"
+              className={`${styles.pageItem} ${isCurrent ? styles.active : ""} font-mono`}
+              onClick={() => handlePage(page)}
+              aria-current={isCurrent ? "page" : undefined}
+              aria-label={`${t.articles.paginationPage} ${page}`}
             >
-              {page}
+              {String(page).padStart(2, "0")}
             </button>
           );
         })}
       </div>
 
       <button
-        className={styles.button}
-        disabled={currentPage === totalPages}
-        onClick={() => onPageChange(currentPage + 1)}
-        aria-label="Next page"
+        type="button"
+        className={styles.navBtn}
+        disabled={currentPage >= totalPages}
+        onClick={() => handlePage(currentPage + 1)}
+        aria-label={t.articles.paginationNext}
       >
-        <ChevronRight size={16} />
+        <ChevronRight size={16} aria-hidden="true" />
       </button>
     </nav>
   );
