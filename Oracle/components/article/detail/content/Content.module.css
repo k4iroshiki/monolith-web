@@ -1,198 +1,597 @@
-/* ── Content Layout ─────────────────────────────────────────────────────────── */
+/* ── 3-Column Reading Grid ──────────────────────────────────────────────────── */
 
 .wrapper {
-  padding: 4rem 0;
+  width: 100%;
+  background-color: var(--color-bg-canvas);
 }
 
-/*
- * Layout: 1 kolom mobile → 2 kolom di desktop
- * Sidebar TOC kiri (240px fixed), konten kanan (max 720px readable)
- */
+.rail {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  border-inline: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
 .layout {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
-  align-items: start;
+  grid-template-columns: minmax(210px, 250px) 1px minmax(0, 1fr) 1px minmax(230px, 280px);
+  align-items: stretch;
 }
 
-@media (min-width: 1100px) {
-  .layout {
-    grid-template-columns: 220px 1fr;
-    gap: 5rem;
-  }
+.divider {
+  height: 100%;
 }
 
-/* ── Sidebar ──────────────────────────────────────────────────────────────────── */
-.sidebar {
-  display: none;
+/* ── Left Sticky Reading Ruler ──────────────────────────────────────────────── */
+
+.leftSidebar {
+  min-width: 0;
+  background-color: color-mix(in srgb, var(--color-bg-subtle) 35%, transparent);
 }
 
-@media (min-width: 1100px) {
-  .sidebar {
-    display: block;
-    position: sticky;
-    top: 6rem;
-    /* Align TOC dengan konten artikel */
-    padding-top: 0.25rem;
-  }
+.leftSticky {
+  position: sticky;
+  top: 61px;
+  max-height: calc(100svh - 61px);
+  overflow-y: auto;
+  padding: clamp(1.5rem, 3vw, 2.5rem) 1.25rem;
 }
 
-/* ── Main content ─────────────────────────────────────────────────────────────── */
+/* ── Center Article Column (±70ch) ──────────────────────────────────────────── */
+
 .main {
   min-width: 0;
-  max-width: 720px;
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 4.5vw, 3.75rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-/* ── Prose styles — artikel markdown ─────────────────────────────────────────── */
-.main :global(.prose) {
-  color: var(--color-warm-silver, #E4E0DC);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.8;
+.mobileTocSlot {
+  display: none;
+  width: 100%;
+  max-width: 70ch;
 }
 
-/* Headings */
-.main :global(.prose h1),
-.main :global(.prose h2),
-.main :global(.prose h3),
-.main :global(.prose h4) {
-  font-family: var(--font-zzz);
-  color: #ffffff;
-  letter-spacing: -0.01em;
-  scroll-margin-top: 6rem;
+/* ── Right Sticky Sidebar (Copy link, Series, Resources) ────────────────────── */
+
+.rightSidebar {
+  min-width: 0;
+  background-color: color-mix(in srgb, var(--color-bg-subtle) 35%, transparent);
 }
 
-.main :global(.prose h2) {
-  font-size: 1.625rem;
-  margin-top: 3rem;
+.rightSticky {
+  position: sticky;
+  top: 61px;
+  max-height: calc(100svh - 61px);
+  overflow-y: auto;
+  padding: clamp(1.5rem, 3vw, 2.5rem) 1.25rem;
+}
+
+.rightSidebarInner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.copyLinkBtn {
+  width: 100%;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 0.875rem;
+  background-color: var(--color-bg-surface);
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 16%, transparent);
+  color: var(--color-text-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 150ms ease-out, background-color 150ms ease-out;
+}
+
+.copyLinkBtn:hover,
+.copyLinkBtn:focus-visible {
+  border-color: var(--color-accent-text);
+  background-color: var(--color-bg-elevated);
+  outline: none;
+}
+
+.copySuccessIcon {
+  color: var(--color-success);
+}
+
+.sideBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-text-primary) 10%, transparent);
+}
+
+.sideHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.sideIcon {
+  color: var(--color-accent-soft);
+}
+
+.sideHeading {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.sideCount {
+  margin-left: auto;
+  font-size: 0.6875rem;
+  color: var(--color-accent-soft);
+}
+
+.sideSeriesTitle {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-text-primary);
+}
+
+.sideSeriesMeta {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.sideAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent-soft);
+  text-decoration: none;
+}
+
+.sideAction:hover,
+.sideAction:focus-visible {
+  color: var(--color-text-primary);
+  outline: none;
+}
+
+.sideResourceList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sideResourceLink {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.625rem 0.75rem;
+  background-color: var(--color-bg-surface);
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 10%, transparent);
+  text-decoration: none;
+  transition: border-color 140ms ease-out, background-color 140ms ease-out;
+}
+
+.sideResourceLink:hover,
+.sideResourceLink:focus-visible {
+  border-color: var(--color-accent-text);
+  background-color: var(--color-bg-elevated);
+  outline: none;
+}
+
+.sideResourceLabel {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  line-height: 1.35;
+}
+
+.sideResourceHost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+}
+
+/* ── Prose Typography (±70ch, Montserrat regular weight 400, line-height 1.72) ─ */
+
+.proseRoot {
+  width: 100%;
+  max-width: 70ch;
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.72;
+}
+
+.proseRoot h2,
+.proseRoot h3,
+.proseRoot h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.015em;
+  scroll-margin-top: 5.5rem;
+}
+
+.proseRoot h2 {
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  line-height: 1.25;
+  margin-top: 2.75rem;
   margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--color-border, #2A2D35);
 }
 
-.main :global(.prose h3) {
+.proseRoot h3 {
   font-size: 1.25rem;
+  line-height: 1.3;
   margin-top: 2rem;
   margin-bottom: 0.75rem;
 }
 
-.main :global(.prose h4) {
-  font-size: 1rem;
+.proseRoot h4 {
+  font-size: 1.0625rem;
+  line-height: 1.35;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
-  color: var(--color-warm-silver, #E4E0DC);
+  color: var(--color-text-secondary);
 }
 
-/* Paragraphs */
-.main :global(.prose p) {
-  margin-bottom: 1.25rem;
+.headingAnchorHost {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-/* Links */
-.main :global(.prose a) {
-  color: var(--color-development, #5C6BC0);
+.headingAnchorLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--color-accent-soft);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 150ms ease-out, color 150ms ease-out;
+}
+
+.headingAnchorHost:hover .headingAnchorLink,
+.headingAnchorLink:focus-visible {
+  opacity: 1;
+}
+
+.headingAnchorLink:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.proseRoot p {
+  margin-bottom: 1.35rem;
+  color: color-mix(in srgb, var(--color-text-primary) 90%, transparent);
+}
+
+.proseRoot strong {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.proseRoot a:not(.headingAnchorLink) {
+  color: var(--color-accent-soft);
   text-decoration: underline;
-  text-decoration-color: rgba(92, 107, 192, 0.35);
+  text-decoration-color: color-mix(in srgb, var(--color-accent-text) 45%, transparent);
   text-underline-offset: 3px;
-  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  transition: color 140ms ease-out, text-decoration-color 140ms ease-out;
 }
 
-.main :global(.prose a:hover) {
-  color: #ffffff;
-  text-decoration-color: rgba(255, 255, 255, 0.4);
+.proseRoot a:not(.headingAnchorLink):hover,
+.proseRoot a:not(.headingAnchorLink):focus-visible {
+  color: var(--color-text-primary);
+  text-decoration-color: var(--color-accent-soft);
+  outline: none;
 }
 
-/* Inline code */
-.main :global(.prose code) {
+.proseRoot code {
   font-family: var(--font-mono);
-  font-size: 0.875em;
-  background-color: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 3px;
-  padding: 0.15em 0.4em;
-  color: var(--color-warm-silver, #E4E0DC);
+  font-size: 0.85em;
+  background-color: var(--color-bg-surface);
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  padding: 0.12em 0.38em;
+  color: var(--color-atmosphere);
 }
 
-/* Code blocks */
-.main :global(.prose pre) {
-  background-color: var(--color-surface, #17171B);
-  border: 1px solid var(--color-border, #2A2D35);
-  border-radius: 8px;
-  padding: 1.25rem 1.5rem;
+/* ── Code block + Copy button ───────────────────────────────────────────────── */
+
+.codeBlockWrapper {
+  position: relative;
+  margin: 1.75rem 0;
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 14%, transparent);
+  background-color: var(--color-bg-deep);
+}
+
+.codeCopyBtn {
+  position: absolute;
+  top: 0.625rem;
+  right: 0.625rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 28px;
+  padding: 0.25rem 0.625rem;
+  background-color: var(--color-bg-surface);
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 16%, transparent);
+  color: var(--color-text-secondary);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 140ms ease-out, border-color 140ms ease-out;
+}
+
+.codeCopyBtn:hover,
+.codeCopyBtn:focus-visible {
+  color: var(--color-text-primary);
+  border-color: var(--color-accent-text);
+  outline: none;
+}
+
+.codeBlockWrapper pre {
+  margin: 0;
+  padding: 2.5rem 1.25rem 1.25rem;
   overflow-x: auto;
-  margin: 1.5rem 0;
   font-family: var(--font-mono);
   font-size: 0.875rem;
-  line-height: 1.7;
+  line-height: 1.65;
+  color: var(--color-text-primary);
 }
 
-.main :global(.prose pre code) {
+.codeBlockWrapper pre code {
   background: none;
   border: none;
   padding: 0;
   font-size: inherit;
+  color: inherit;
 }
 
-/* Blockquote */
-.main :global(.prose blockquote) {
-  border-left: 3px solid var(--color-development, #5C6BC0);
-  margin: 1.5rem 0;
-  padding: 0.5rem 0 0.5rem 1.25rem;
-  color: var(--color-text-muted, #9CA3AF);
-  font-style: normal;
+/* ── Blockquote ─────────────────────────────────────────────────────────────── */
+
+.proseRoot blockquote {
+  margin: 1.75rem 0;
+  padding: 0.625rem 0 0.625rem 1.25rem;
+  border-left: 2px solid var(--color-accent-text);
+  background-color: color-mix(in srgb, var(--color-bg-surface) 45%, transparent);
+  color: var(--color-text-secondary);
 }
 
-/* Lists */
-.main :global(.prose ul),
-.main :global(.prose ol) {
+.proseRoot blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Nested Lists Hierarchy ─────────────────────────────────────────────────── */
+
+.proseRoot ul,
+.proseRoot ol {
   padding-left: 1.5rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.35rem;
 }
 
-.main :global(.prose li) {
-  margin-bottom: 0.375rem;
+.proseRoot ul {
+  list-style-type: square;
 }
 
-.main :global(.prose ul li::marker) {
-  color: var(--color-development, #5C6BC0);
+.proseRoot ul ul {
+  list-style-type: circle;
+  margin-top: 0.4rem;
+  margin-bottom: 0.4rem;
 }
 
-/* Horizontal rule */
-.main :global(.prose hr) {
+.proseRoot ul ul ul {
+  list-style-type: disc;
+}
+
+.proseRoot ol {
+  list-style-type: decimal;
+}
+
+.proseRoot ol ol {
+  list-style-type: lower-alpha;
+  margin-top: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.proseRoot li {
+  margin-bottom: 0.45rem;
+  padding-left: 0.25rem;
+}
+
+.proseRoot li::marker {
+  color: var(--color-accent-soft);
+}
+
+.proseRoot hr {
   border: none;
-  border-top: 1px solid var(--color-border, #2A2D35);
+  border-top: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
   margin: 2.5rem 0;
 }
 
-/* Images */
-.main :global(.prose img) {
-  border-radius: 8px;
-  max-width: 100%;
-  margin: 1.5rem 0;
-  border: 1px solid var(--color-border, #2A2D35);
+/* ── Tables (horizontal scroll on mobile) ───────────────────────────────────── */
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.75rem 0;
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
 }
 
-/* Tables */
-.main :global(.prose table) {
+.tableWrapper table {
   width: 100%;
+  min-width: 480px;
   border-collapse: collapse;
   font-size: 0.9rem;
-  margin: 1.5rem 0;
 }
 
-.main :global(.prose th) {
+.tableWrapper th {
   text-align: left;
-  padding: 0.625rem 0.875rem;
-  background-color: rgba(255, 255, 255, 0.04);
-  border-bottom: 1px solid var(--color-border, #2A2D35);
-  color: #ffffff;
+  padding: 0.75rem 0.875rem;
+  background-color: var(--color-bg-surface);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text-primary) 16%, transparent);
+  color: var(--color-text-primary);
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.main :global(.prose td) {
-  padding: 0.625rem 0.875rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+.tableWrapper td {
+  padding: 0.75rem 0.875rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text-primary) 8%, transparent);
+  color: var(--color-text-secondary);
+}
+
+/* ── Images + Lightbox ──────────────────────────────────────────────────────── */
+
+.imageZoomBtn {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 1.75rem 0;
+  padding: 0;
+  background-color: var(--color-bg-deep);
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 14%, transparent);
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.imageZoomBtn img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+.imageZoomBtn:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.imageZoomBadge {
+  position: absolute;
+  right: 0.625rem;
+  bottom: 0.625rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background-color: color-mix(in srgb, var(--color-bg-deep) 85%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 20%, transparent);
+  color: var(--color-text-primary);
+}
+
+.lightboxOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background-color: color-mix(in srgb, var(--color-bg-deep) 90%, transparent);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.lightboxClose {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background-color: var(--color-bg-surface);
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 20%, transparent);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.lightboxClose:hover,
+.lightboxClose:focus-visible {
+  border-color: var(--color-accent-text);
+  outline: 2px solid var(--color-focus-ring);
+}
+
+.lightboxFrame {
+  max-width: 92vw;
+  max-height: 88svh;
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 16%, transparent);
+  background-color: var(--color-bg-deep);
+}
+
+.lightboxImg {
+  display: block;
+  max-width: 92vw;
+  max-height: 88svh;
+  object-fit: contain;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────────── */
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .leftSidebar,
+  .divider {
+    display: none;
+  }
+
+  .mobileTocSlot {
+    display: block;
+  }
+
+  .rightSidebar {
+    border-top: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  }
+
+  .rightSticky {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 1.5rem clamp(1.25rem, 4vw, 3.25rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .rail {
+    border-inline: none;
+  }
+
+  .main,
+  .rightSticky {
+    padding-inline: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copyLinkBtn,
+  .sideAction,
+  .sideResourceLink,
+  .headingAnchorLink,
+  .codeCopyBtn {
+    transition: none;
+  }
 }
