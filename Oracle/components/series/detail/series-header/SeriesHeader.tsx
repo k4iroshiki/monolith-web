@@ -1,6 +1,10 @@
+"use client";
+
 import Link from "next/link";
-import Image from "next/image";
-import { Home, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
+import { GridLine } from "@/components/layout/grid/GridLine";
+import { SplitText } from "@/components/motion/SplitText";
+import { useOracleTranslation } from "@/components/providers/LanguageProvider";
 import { SeriesMeta } from "../../shared/series-meta/SeriesMeta";
 import styles from "./SeriesHeader.module.css";
 
@@ -8,85 +12,126 @@ interface SeriesHeaderProps {
   title: string;
   description: string;
   category: string;
-  status: string;
   coverImage?: string | null;
   totalParts: number;
   updatedAt: string;
+  firstPartSlug?: string | null;
 }
 
 export function SeriesHeader({
   title,
   description,
   category,
-  status,
   coverImage,
   totalParts,
   updatedAt,
+  firstPartSlug,
 }: SeriesHeaderProps) {
+  const { t } = useOracleTranslation();
+
+  const isDev = category.toUpperCase() === "DEVELOPMENT";
+  const categorySlug = isDev ? "development" : "creativity";
+  const categoryLabel = isDev
+    ? t.articles.categoryDevelopment
+    : t.articles.categoryCreativity;
+
   return (
-    <>
-      <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
-        <ol className={styles.breadcrumbList} role="list">
-          <li className={styles.breadcrumbItem}>
-            <Link href="/" className={styles.breadcrumbLink}>
-              <Home size={11} aria-hidden="true" />
-              <span>Home</span>
-            </Link>
-          </li>
-          <li className={styles.breadcrumbSeparator} aria-hidden="true">
-            <ChevronRight size={11} />
-          </li>
-          <li className={styles.breadcrumbItem}>
-            <Link href="/series" className={styles.breadcrumbLink}>
-              Series
-            </Link>
-          </li>
-          <li className={styles.breadcrumbSeparator} aria-hidden="true">
-            <ChevronRight size={11} />
-          </li>
-          <li className={styles.breadcrumbItem}>
-            <span className={styles.breadcrumbCurrent} aria-current="page">
-              {title}
-            </span>
-          </li>
-        </ol>
-      </nav>
+    <header className={styles.header} aria-labelledby="series-detail-heading">
+      <div className={styles.rail}>
+        <div className={styles.grid}>
+          {/* Sel kiri: breadcrumb, kategori, judul, deskripsi, tombol Mulai dari bagian 1 */}
+          <div className={styles.leftCell}>
+            <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
+              <ol className={`${styles.breadcrumbList} font-mono`}>
+                <li>
+                  <Link href="/" className={styles.breadcrumbLink}>
+                    {t.seriesPage.breadcrumbHome}
+                  </Link>
+                </li>
+                <li className={styles.breadcrumbSep} aria-hidden="true">
+                  <ChevronRight size={12} />
+                </li>
+                <li>
+                  <Link href="/series" className={styles.breadcrumbLink}>
+                    {t.seriesPage.breadcrumbSeries}
+                  </Link>
+                </li>
+                <li className={styles.breadcrumbSep} aria-hidden="true">
+                  <ChevronRight size={12} />
+                </li>
+                <li>
+                  <span className={styles.breadcrumbCurrent} aria-current="page">
+                    {title}
+                  </span>
+                </li>
+              </ol>
+            </nav>
 
-      <header className={styles.header}>
-        {coverImage && (
-          <div className={styles.coverWrapper}>
-            <Image
-              src={coverImage}
-              alt={`Cover image for ${title}`}
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 1100px"
-              className={styles.coverImage}
-            />
-            <div className={styles.coverOverlay} aria-hidden="true" />
+            <div className={styles.titleBlock}>
+              <Link
+                href={`/series?category=${categorySlug}`}
+                className={`${styles.categoryBadge} ${
+                  isDev ? styles.catDev : styles.catCrea
+                } font-mono`}
+              >
+                {categoryLabel}
+              </Link>
+
+              <SplitText
+                id="series-detail-heading"
+                as="h1"
+                text={title}
+                className={`${styles.title} font-display`}
+                delay={0.05}
+              />
+
+              <p className={styles.description}>{description}</p>
+            </div>
+
+            {firstPartSlug && (
+              <div className={styles.actions}>
+                <Link
+                  href={`/articles/${firstPartSlug}`}
+                  className={`${styles.startBtn} font-mono`}
+                >
+                  <span>{t.seriesPage.startFromPartOne}</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
+            )}
           </div>
-        )}
 
-        <div className={coverImage ? styles.contentWithCover : styles.content}>
-          <div className={styles.badgeRow}>
-            <span
-              className={`${styles.categoryBadge} ${styles[category.toLowerCase()]} font-mono`}
-            >
-              {category.charAt(0) + category.slice(1).toLowerCase()}
-            </span>
-            <span
-              className={`${styles.statusBadge} ${styles[`status-${status.toLowerCase()}`]} font-mono`}
-            >
-              {status.charAt(0) + status.slice(1).toLowerCase()}
-            </span>
+          <GridLine
+            orientation="vertical"
+            origin="top"
+            delay={0.08}
+            className={styles.verticalDivider}
+          />
+
+          {/* Sel kanan: cover, jumlah bagian, tanggal update */}
+          <div className={styles.rightCell}>
+            <div className={styles.coverFrame}>
+              {coverImage ? (
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={coverImage}
+                    alt={title}
+                    className={styles.coverImage}
+                  />
+                  <div className={styles.coverScrim} aria-hidden="true" />
+                </>
+              ) : (
+                <div className={styles.coverFallback} aria-hidden="true" />
+              )}
+            </div>
+
+            <SeriesMeta totalParts={totalParts} updatedAt={updatedAt} />
           </div>
-
-          <h1 className={`${styles.title} font-zzz`}>{title}</h1>
-          <p className={`${styles.description} font-body`}>{description}</p>
-
-          <SeriesMeta totalParts={totalParts} updatedAt={updatedAt} />
         </div>
-      </header>
-    </>
+
+        <GridLine orientation="horizontal" origin="left" delay={0.14} />
+      </div>
+    </header>
   );
 }
