@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Github, Linkedin, Twitter } from "lucide-react";
 import { GridLine } from "./grid/GridLine";
@@ -33,10 +34,15 @@ export function BlogFooter() {
         <div className={styles.grid}>
           {/* Cell 1: Brand + Aether link */}
           <div className={`${styles.cell} ${styles.cellBorderRight}`}>
-            <div className={styles.brandLockup}>
-              <span className={styles.brandMark} aria-hidden="true" />
-              <span className={`${styles.brandName} font-display`}>ORACLE</span>
-            </div>
+            <Link href="/" aria-label="ORACLE Home">
+              <Image
+                src="/assets/logo/Oracle - Logo - Light.svg"
+                alt="ORACLE"
+                width={104}
+                height={28}
+                className={styles.brandLogo}
+              />
+            </Link>
             <p className={styles.tagline}>
               Public engineering journal &amp; personal notes from Kairoshi —
               written slowly, documented in the open.
@@ -105,7 +111,7 @@ export function BlogFooter() {
         <GridLine orientation="horizontal" origin="right" delay={0.1} />
 
         <div className={`${styles.bottomBar} font-mono`}>
-          <span>&copy; {year} Rellvasha — ORACLE / MONOLITH</span>
+          <span>&copy; {year} k4iroshiki — ORACLE / MONOLITH PROJECT</span>
           <span>Editorial Knowledge Base</span>
         </div>
       </div>
