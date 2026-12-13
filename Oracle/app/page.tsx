@@ -4,11 +4,13 @@ import { SeriesSection, type SeriesCardData } from "@/components/home/series-sec
 import { ShortAbout } from "@/components/home/short-about/ShortAbout";
 import { ScrollRuler, type RulerSection } from "@/components/home/scroll-ruler/ScrollRuler";
 import { getFeaturedPosts, getPosts } from "@/lib/api/posts";
-import { getFeaturedSeries } from "@/lib/api/series";
-import type { PostSummary, SeriesSummary } from "@/types/post";
+import { getSeries, getSeriesBySlug } from "@/lib/api/series";
+import { DEFAULT_ORACLE_LOCALE, ORACLE_DICTIONARY } from "@/lib/i18n/dictionary";
+import type { PostSummary } from "@/types/post";
+import homeStyles from "./Home.module.css";
 
-function formatShortDate(iso: string) {
-  return new Intl.DateTimeFormat("en-US", {
+function formatShortDate(iso: string, locale: "id" | "en" = DEFAULT_ORACLE_LOCALE) {
+  return new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-US", {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -34,9 +36,10 @@ function mapToFeaturedArticles(posts: PostSummary[]): FeaturedArticle[] {
   };
 
   const formatDate = (iso: string) =>
-    new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short" }).format(
-      new Date(iso)
-    );
+    new Intl.DateTimeFormat(DEFAULT_ORACLE_LOCALE === "id" ? "id-ID" : "en-US", {
+      day: "numeric",
+      month: "short",
+    }).format(new Date(iso));
 
   return posts.map((post) => ({
     id: post.id,
@@ -50,29 +53,10 @@ function mapToFeaturedArticles(posts: PostSummary[]): FeaturedArticle[] {
   }));
 }
 
-function mapToSeriesCards(series: SeriesSummary[]): SeriesCardData[] {
-  const categoryMap: Record<string, "development" | "creativity"> = {
-    DEVELOPMENT: "development",
-    CREATIVITY: "creativity",
-  };
-
-  return series.map((s) => ({
-    id: s.id,
-    slug: s.slug,
-    title: s.title,
-    description: s.description,
-    category: categoryMap[s.category] ?? "development",
-    status: s.status as SeriesCardData["status"],
-    totalParts: s.totalPosts,
-    coverImage: s.coverImage,
-    updatedAt: s.updatedAt,
-  }));
-}
-
 export default async function Home() {
   const [featuredRes, seriesRes, postsRes] = await Promise.allSettled([
     getFeaturedPosts(6),
-    getFeaturedSeries(6),
+    getSeries({ limit: 4 }),
     getPosts({ limit: 5, sortBy: "publishedAt", sortOrder: "desc" }),
   ]);
 
@@ -91,25 +75,56 @@ export default async function Home() {
     : rawFeatured;
   const featuredArticles = mapToFeaturedArticles(featuredFiltered);
 
-  const seriesCards =
-    seriesRes.status === "fulfilled"
-      ? mapToSeriesCards(seriesRes.value.data ?? [])
-      : [];
+  // Fetch ordered parts per series so Home renders numbered parts connected by grid lines
+  const rawSeries = seriesRes.status === "fulfilled" ? (seriesRes.value.data ?? []) : [];
+  const seriesDetails = await Promise.allSettled(
+    rawSeries.map((s) => getSeriesBySlug(s.slug))
+  );
 
+  const seriesCards: SeriesCardData[] = rawSeries.map((s, idx) => {
+    const detail = seriesDetails[idx];
+    const parts =
+      detail?.status === "fulfilled" && detail.value.data?.parts
+        ? detail.value.data.parts.map((p) => ({
+            order: p.order,
+            title: p.post.title,
+            slug: p.post.slug,
+          }))
+        : [];
+
+    return {
+      id: s.id,
+      slug: s.slug,
+      title: s.title,
+      description: s.description,
+      category: s.category === "CREATIVITY" ? "creativity" : "development",
+      status: s.status as SeriesCardData["status"],
+      totalParts: s.totalPosts,
+      parts,
+      updatedAt: s.updatedAt,
+    };
+  });
+
+  const rulerDict = ORACLE_DICTIONARY[DEFAULT_ORACLE_LOCALE].ruler;
   const rulerSections: RulerSection[] = [
-    { id: "hero", label: "01 Hero" },
-    ...(featuredArticles.length > 0 ? [{ id: "featured", label: "02 Featured" }] : []),
-    { id: "series", label: "03 Series" },
-    { id: "about", label: "04 About" },
+    { id: "hero", label: rulerDict.hero },
+    ...(featuredArticles.length > 0 ? [{ id: "featured", label: rulerDict.featured }] : []),
+    ...(seriesCards.length > 0 ? [{ id: "series", label: rulerDict.series }] : []),
+    { id: "about", label: rulerDict.about },
   ];
 
   return (
-    <>
-      <ScrollRuler sections={rulerSections} />
-      <Hero entry={heroEntry} nextEntry={heroNextEntry} />
-      {featuredArticles.length > 0 && <Featured articles={featuredArticles} />}
-      <SeriesSection series={seriesCards} />
-      <ShortAbout />
-    </>
+    <div className={homeStyles.homeShell}>
+      <div className={homeStyles.contentColumn}>
+        <Hero entry={heroEntry} nextEntry={heroNextEntry} />
+        {featuredArticles.length > 0 && <Featured articles={featuredArticles} />}
+        {seriesCards.length > 0 && <SeriesSection series={seriesCards} />}
+        <ShortAbout />
+      </div>
+
+      <aside className={homeStyles.rulerLane} aria-label={rulerDict.ariaLabel}>
+        <ScrollRuler sections={rulerSections} />
+      </aside>
+    </div>
   );
 }
