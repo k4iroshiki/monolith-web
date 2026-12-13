@@ -16,6 +16,15 @@ const fontHeading = localFont({
   fallback: ["Impact", "Arial Narrow", "sans-serif"],
 });
 
+const fontMontserrat = localFont({
+  src: "../../Packages/fonts/Montserrat-VariableFont_wght.ttf",
+  variable: "--font-montserrat-loaded",
+  weight: "100 900",
+  display: "swap",
+  preload: true,
+  fallback: ["system-ui", "sans-serif"],
+});
+
 const fontBody = localFont({
   src: "../../Packages/fonts/Metropolis-Bold.woff2",
   variable: "--font-body-loaded",
@@ -53,7 +62,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111216",
+  themeColor: "#111111",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -66,7 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="id"
       suppressHydrationWarning
-      className={`${fontHeading.variable} ${fontBody.variable} ${fontMono.variable}`}
+      className={`${fontHeading.variable} ${fontMontserrat.variable} ${fontBody.variable} ${fontMono.variable}`}
     >
       <body>
         <BlogNavbar />
