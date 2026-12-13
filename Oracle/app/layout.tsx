@@ -4,6 +4,7 @@ import { IBM_Plex_Mono } from "next/font/google";
 import { BlogNavbar } from "@/components/layout/Navbar";
 import { BlogFooter } from "@/components/layout/Footer";
 import { AnimationProvider } from "@/components/layout/AnimationProvider";
+import { LanguageProvider } from "@/components/providers/LanguageProvider";
 import "../styles/globals.css";
 
 // ── Font Loaders ──────────────────────────────────────────────────────────────
@@ -81,11 +82,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${fontHeading.variable} ${fontMontserrat.variable} ${fontBody.variable} ${fontMono.variable}`}
     >
       <body>
-        <BlogNavbar />
-        <main>
-          <AnimationProvider>{children}</AnimationProvider>
-        </main>
-        <BlogFooter />
+        <LanguageProvider defaultLocale="id">
+          <BlogNavbar />
+          <main>
+            <AnimationProvider>{children}</AnimationProvider>
+          </main>
+          <BlogFooter />
+        </LanguageProvider>
       </body>
     </html>
   );
