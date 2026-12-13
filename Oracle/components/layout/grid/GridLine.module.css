@@ -1,0 +1,47 @@
+.line {
+  position: relative;
+  pointer-events: none;
+  background-color: color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  will-change: transform, opacity;
+}
+
+.horizontal {
+  width: 100%;
+  height: 1px;
+}
+
+.vertical {
+  width: 1px;
+  height: 100%;
+}
+
+.originLeft {
+  transform-origin: left center;
+}
+
+.originRight {
+  transform-origin: right center;
+}
+
+.originTop {
+  transform-origin: center top;
+}
+
+.originBottom {
+  transform-origin: center bottom;
+}
+
+/* Shared page rail container connecting Navbar -> Sections -> Footer */
+.rail {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  border-inline: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
+@media (max-width: 640px) {
+  .rail {
+    border-inline: none;
+  }
+}
