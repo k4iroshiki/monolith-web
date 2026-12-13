@@ -142,6 +142,26 @@ export interface PaginatedResponse<T> extends ApiResponse<T[]> {
   meta: PaginationMeta;
 }
 
+export interface ArticleSeriesBadge {
+  title: string;
+  slug: string;
+  order: number;
+  totalParts: number;
+}
+
+export interface CategoryCount {
+  id: 'development' | 'creativity';
+  category: PostCategory;
+  count: number;
+}
+
+export interface ArchiveOverviewStats {
+  totalArticles: number;
+  categoriesCount: number;
+  categoryCounts: CategoryCount[];
+  lastUpdatedAt: string | null;
+}
+
 // ── Query params untuk GET /posts ─────────────────────────────────────────────
 export interface PostQuery {
   page?: number;

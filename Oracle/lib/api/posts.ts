@@ -6,8 +6,11 @@
 // Untuk client-side filtering, pakai hooks/use-posts.ts.
 
 import { apiFetch } from './client';
+import { getSeries, getSeriesBySlug } from './series';
 import type {
   ApiResponse,
+  ArchiveOverviewStats,
+  ArticleSeriesBadge,
   PaginatedResponse,
   PostDetail,
   PostQuery,
@@ -86,4 +89,70 @@ export async function getTags(): Promise<ApiResponse<TagWithCount[]>> {
     cache: 'force-cache',
     next: { tags: ['tags'] },
   });
+}
+
+/**
+ * Ambil ringkasan statistik arsip global (total artikel, jumlah per kategori,
+ * tanggal pembaruan terakhir) tanpa mengubah Server API.
+ */
+export async function getArchiveOverviewStats(): Promise<ArchiveOverviewStats> {
+  const [devRes, creaRes, latestUpdatedRes] = await Promise.all([
+    getPosts({ category: 'DEVELOPMENT', limit: 1 }),
+    getPosts({ category: 'CREATIVITY', limit: 1 }),
+    getPosts({ limit: 1, sortBy: 'updatedAt', sortOrder: 'desc' }),
+  ]);
+
+  const devCount = devRes.meta?.total ?? 0;
+  const creaCount = creaRes.meta?.total ?? 0;
+  const categoryCounts = [
+    { id: 'development' as const, category: 'DEVELOPMENT' as const, count: devCount },
+    { id: 'creativity' as const, category: 'CREATIVITY' as const, count: creaCount },
+  ];
+
+  const activeCategories = categoryCounts.filter((c) => c.count > 0).length;
+  const latestPost = latestUpdatedRes.data?.[0];
+
+  return {
+    totalArticles: devCount + creaCount,
+    categoriesCount: activeCategories,
+    categoryCounts,
+    lastUpdatedAt: latestPost
+      ? latestPost.updatedAt ?? latestPost.publishedAt ?? latestPost.createdAt
+      : null,
+  };
+}
+
+/**
+ * Bangun lookup map postId -> info series dari endpoint publik /series.
+ */
+export async function getPostSeriesMap(): Promise<Record<string, ArticleSeriesBadge>> {
+  try {
+    const seriesRes = await getSeries({ limit: 50 });
+    const seriesList = seriesRes.data ?? [];
+    if (seriesList.length === 0) return {};
+
+    const details = await Promise.allSettled(
+      seriesList.map((s) => getSeriesBySlug(s.slug)),
+    );
+
+    const map: Record<string, ArticleSeriesBadge> = {};
+    details.forEach((result) => {
+      if (result.status !== 'fulfilled' || !result.value.data) return;
+      const detail = result.value.data;
+      for (const part of detail.parts) {
+        if (!map[part.post.id]) {
+          map[part.post.id] = {
+            title: detail.title,
+            slug: detail.slug,
+            order: part.order,
+            totalParts: detail.totalParts,
+          };
+        }
+      }
+    });
+
+    return map;
+  } catch {
+    return {};
+  }
 }
