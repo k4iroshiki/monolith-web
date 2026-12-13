@@ -1,7 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Github, Linkedin, Twitter } from "lucide-react";
 import { GridLine } from "./grid/GridLine";
+import { useOracleTranslation } from "@/components/providers/LanguageProvider";
 import styles from "./Footer.module.css";
 
 const NAV_LINKS = [
@@ -24,6 +27,7 @@ const SOCIAL_ITEMS = [
 ];
 
 export function BlogFooter() {
+  const { t } = useOracleTranslation();
   const year = new Date().getFullYear();
 
   return (
