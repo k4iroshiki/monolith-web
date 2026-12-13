@@ -13,11 +13,36 @@
   --color-prima-border:       rgba(253, 138, 52, 0.25);
   --color-prima-glow:         rgba(253, 138, 52, 0.20);
 
-  /* Colors — Accent (teal — kept for Client/Blog, NOT for Admin primary) */
-  --color-accent:             #14B8A6;
-  --color-accent-bright:      #00F5FF;
-  --color-accent-muted:       #0D8A7D;
-  --color-accent-glow:        #14B8A620;
+  /* Colors — Accent (teal — legacy, kept for backward compat) */
+  --color-teal:               #14B8A6;
+  --color-teal-bright:        #00F5FF;
+  --color-teal-muted:         #0D8A7D;
+  --color-teal-glow:          #14B8A620;
+
+  /* ── MONOLITH — Electric blue accent ── */
+  --color-accent:             #1951FC;
+  --color-accent-hover:       #0B2CB1;
+  --color-accent-text:        #3781FC;
+  --color-accent-soft:        #73B8FC;
+  --color-atmosphere:         #CBE9FD;
+  --color-focus-ring:         #73B8FC;
+
+  /* ── MONOLITH — Background scale ── */
+  --color-bg-deep:            #0D0D0D;
+  --color-bg-canvas:          #111111;
+  --color-bg-subtle:          #141414;
+  --color-bg-surface:         #1A1A1A;
+  --color-bg-elevated:        #222222;
+
+  /* ── MONOLITH — Border scale ── */
+  --color-border-subtle:      #222222;
+  --color-border-strong:      #333333;
+  --color-border-control:     #666666;
+
+  /* ── MONOLITH — Status ── */
+  --color-warning:            #F5B942;
+  --color-danger:             #F87171;
+  --color-info:               #73B8FC;
 
   /* Colors — Text */
   --color-text-primary:       #FFFFFF;
@@ -53,7 +78,7 @@
   /* Font Families */
   --font-heading:    var(--font-heading-loaded), Impact, "Arial Narrow", sans-serif;
   --font-body:       var(--font-body-loaded), Inter, system-ui, sans-serif;
-  --font-mono:       "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  --font-mono:       var(--font-mono-loaded), "JetBrains Mono", "Fira Code", ui-monospace, monospace;
   --font-zzz:        "ZZZ", var(--font-heading-loaded), Impact, sans-serif;
   --font-instrument: "InstrumentSerif", Georgia, serif;
 
