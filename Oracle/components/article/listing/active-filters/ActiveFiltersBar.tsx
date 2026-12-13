@@ -1,130 +1,118 @@
-'use client';
+"use client";
 
-// =============================================================================
-// ActiveFiltersBar — menampilkan chip filter aktif + tombol Clear all
-// =============================================================================
-// Membaca state filter dari URL search params dan menampilkan chip untuk
-// tiap filter yang aktif (category, tags, search). Klik chip hapus filter
-// tersebut dari URL; "Clear all" reset semua filter ke /articles.
-//
-// Dipasang di main column (atas article list), bukan di sidebar — agar
-// user langsung lihat filter aktif saat scroll hasil.
-//
-// Single source of truth: URL search params (sama seperti FilterSidebar).
-// Tidak ada state lokal — semua perubahan tulis ke URL via router.push.
-
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useCallback, useMemo } from 'react';
-import { ActiveFilters } from '../active-filters/ActiveFilters';
-import type { TagWithCount } from '@/types/post';
-
-// ── Types ─────────────────────────────────────────────────────────────────────
+import { useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useMemo } from "react";
+import { useOracleTranslation } from "@/components/providers/LanguageProvider";
+import type { TagWithCount } from "@/types/post";
+import { ActiveFilters, type ActiveFilterItem } from "./ActiveFilters";
 
 export interface ActiveFiltersBarProps {
-  /** Tags tersedia — dipakai untuk cari label dari tag slug di URL. */
   tags: TagWithCount[];
+  totalResults?: number;
 }
 
-interface ActiveFilter {
-  id: string;
-  label: string;
-  type: 'category' | 'tag' | 'search';
-}
-
-// ── Label helpers ────────────────────────────────────────────────────────────
-
-const CATEGORY_LABELS: Record<string, string> = {
-  development: 'Development',
-  creativity: 'Creativity',
-};
-
-// ── Component ─────────────────────────────────────────────────────────────────
-
-export function ActiveFiltersBar({ tags }: ActiveFiltersBarProps) {
+export function ActiveFiltersBar({ tags, totalResults }: ActiveFiltersBarProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { t } = useOracleTranslation();
 
-  // ── Build active filter list dari URL ───────────────────────────────────────
-  const filters = useMemo<ActiveFilter[]>(() => {
-    const result: ActiveFilter[] = [];
+  const filters = useMemo<ActiveFilterItem[]>(() => {
+    const result: ActiveFilterItem[] = [];
 
-    // Category
-    const category = searchParams.get('category');
+    const category = searchParams.get("category");
     if (category) {
+      const catLabel =
+        category.toLowerCase() === "development"
+          ? t.articles.categoryDevelopment
+          : category.toLowerCase() === "creativity"
+            ? t.articles.categoryCreativity
+            : category;
       result.push({
         id: `category:${category}`,
-        label: CATEGORY_LABELS[category] ?? category,
-        type: 'category',
+        label: catLabel,
+        type: "category",
       });
     }
 
-    // Tags
-    const tagSlugs = searchParams.get('tags')?.split(',').filter(Boolean) ?? [];
+    const tagSlugs = searchParams.get("tags")?.split(",").filter(Boolean) ?? [];
     for (const slug of tagSlugs) {
-      const tag = tags.find((t) => t.slug === slug);
+      const tag = tags.find((item) => item.slug === slug);
       result.push({
         id: `tag:${slug}`,
         label: `#${tag?.label ?? slug}`,
-        type: 'tag',
+        type: "tag",
       });
     }
 
-    // Search
-    const search = searchParams.get('search');
+    const search = searchParams.get("search");
     if (search) {
       result.push({
         id: `search:${search}`,
         label: `"${search}"`,
-        type: 'search',
+        type: "search",
       });
     }
 
+    const sortBy = searchParams.get("sortBy");
+    const sortOrder = searchParams.get("sortOrder");
+    if (sortBy || sortOrder) {
+      const key = `${sortBy ?? "publishedAt"}:${sortOrder ?? "desc"}`;
+      if (key !== "publishedAt:desc") {
+        const sortLabel =
+          key === "publishedAt:asc"
+            ? t.articles.sortOldest
+            : key === "title:asc"
+              ? t.articles.sortTitleAsc
+              : key;
+        result.push({
+          id: `sort:${key}`,
+          label: sortLabel,
+          type: "sort",
+        });
+      }
+    }
+
     return result;
-  }, [searchParams, tags]);
+  }, [searchParams, t.articles, tags]);
 
-  // ── Handlers ────────────────────────────────────────────────────────────────
-
-  // Remove satu filter berdasarkan id (format: "type:value")
   const handleRemove = useCallback(
     (id: string) => {
-      const [type, ...rest] = id.split(':');
-      const value = rest.join(':');
+      const [type, ...rest] = id.split(":");
+      const value = rest.join(":");
       const params = new URLSearchParams(searchParams.toString());
 
-      if (type === 'category') {
-        params.delete('category');
-      } else if (type === 'tag') {
-        const current = params.get('tags')?.split(',').filter(Boolean) ?? [];
-        const next = current.filter((t) => t !== value);
+      if (type === "category") {
+        params.delete("category");
+      } else if (type === "tag") {
+        const current = params.get("tags")?.split(",").filter(Boolean) ?? [];
+        const next = current.filter((item) => item !== value);
         if (next.length) {
-          params.set('tags', next.join(','));
+          params.set("tags", next.join(","));
         } else {
-          params.delete('tags');
+          params.delete("tags");
         }
-      } else if (type === 'search') {
-        params.delete('search');
+      } else if (type === "search") {
+        params.delete("search");
+      } else if (type === "sort") {
+        params.delete("sortBy");
+        params.delete("sortOrder");
       }
 
-      // Reset page saat filter berubah
-      params.delete('page');
-
+      params.delete("page");
       const qs = params.toString();
-      router.push(qs ? `/articles?${qs}` : '/articles', { scroll: false });
+      router.push(qs ? `/articles?${qs}` : "/articles", { scroll: false });
     },
     [router, searchParams],
   );
 
-  // Clear semua filter
   const handleClearAll = useCallback(() => {
-    router.push('/articles', { scroll: false });
+    router.push("/articles", { scroll: false });
   }, [router]);
 
-  // ── Render ──────────────────────────────────────────────────────────────────
-  // ActiveFilters return null kalau filters.length === 0 — tidak perlu
-  // conditional wrapper di sini.
   return (
     <ActiveFilters
       filters={filters}
+      totalResults={totalResults}
       onRemove={handleRemove}
       onClearAll={handleClearAll}
     />
