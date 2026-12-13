@@ -66,6 +66,50 @@ export interface OracleDictionary {
     copyrightSuffix: string;
     subtitle: string;
   };
+  articles: {
+    breadcrumbHome: string;
+    breadcrumbArticles: string;
+    title: string;
+    description: string;
+    statsArticles: string;
+    statsCategories: string;
+    statsUpdated: string;
+    statsUnavailable: string;
+    highlightBadge: string;
+    readArticle: string;
+    seriesPartPrefix: string;
+    searchPlaceholder: string;
+    searchLabel: string;
+    categoriesHeading: string;
+    allCategories: string;
+    categoryDevelopment: string;
+    categoryCreativity: string;
+    tagsHeading: string;
+    showAllTags: string;
+    showLessTags: string;
+    sortHeading: string;
+    sortNewest: string;
+    sortOldest: string;
+    sortTitleAsc: string;
+    resetFilters: string;
+    activeFiltersLabel: string;
+    resultsCount: string;
+    clearAll: string;
+    mobileFilterTrigger: string;
+    mobileDrawerTitle: string;
+    mobileDrawerClose: string;
+    emptyTitle: string;
+    emptyMessage: string;
+    emptyReset: string;
+    errorTitle: string;
+    errorMessage: string;
+    errorRetry: string;
+    paginationAria: string;
+    paginationPrev: string;
+    paginationNext: string;
+    paginationPage: string;
+    noThumbnailAlt: string;
+  };
 }
 
 export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
@@ -134,6 +178,50 @@ export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
       copyrightSuffix: "Rellvasha — ORACLE / MONOLITH",
       subtitle: "Basis Pengetahuan Editorial",
     },
+    articles: {
+      breadcrumbHome: "Beranda",
+      breadcrumbArticles: "Artikel",
+      title: "Artikel",
+      description: "Catatan rekayasa, keputusan desain, dan arsip tulisan teknis dari proses membangun.",
+      statsArticles: "Artikel",
+      statsCategories: "Kategori",
+      statsUpdated: "Pembaruan Terakhir",
+      statsUnavailable: "—",
+      highlightBadge: "Terbaru",
+      readArticle: "Baca artikel",
+      seriesPartPrefix: "Bagian",
+      searchPlaceholder: "Cari judul atau ringkasan...",
+      searchLabel: "Cari artikel",
+      categoriesHeading: "Kategori",
+      allCategories: "Semua Kategori",
+      categoryDevelopment: "Development",
+      categoryCreativity: "Kreativitas",
+      tagsHeading: "Topik Populer",
+      showAllTags: "Lihat semua",
+      showLessTags: "Tampilkan lebih sedikit",
+      sortHeading: "Urutkan",
+      sortNewest: "Terbaru",
+      sortOldest: "Terlama",
+      sortTitleAsc: "Judul A–Z",
+      resetFilters: "Reset filter",
+      activeFiltersLabel: "Filter aktif",
+      resultsCount: "hasil",
+      clearAll: "Hapus semua",
+      mobileFilterTrigger: "Filter",
+      mobileDrawerTitle: "Filter & Urutkan",
+      mobileDrawerClose: "Tutup panel filter",
+      emptyTitle: "Tidak ada artikel yang cocok",
+      emptyMessage: "Coba ubah kata kunci atau reset filter untuk melihat semua artikel yang tersedia.",
+      emptyReset: "Reset semua filter",
+      errorTitle: "Gagal memuat daftar artikel",
+      errorMessage: "Terjadi gangguan saat mengambil data dari server. Silakan coba lagi.",
+      errorRetry: "Coba lagi",
+      paginationAria: "Navigasi halaman artikel",
+      paginationPrev: "Halaman sebelumnya",
+      paginationNext: "Halaman berikutnya",
+      paginationPage: "Halaman",
+      noThumbnailAlt: "",
+    },
   },
   en: {
     nav: {
@@ -199,6 +287,50 @@ export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
       seriesArchive: "Series Archive",
       copyrightSuffix: "Rellvasha — ORACLE / MONOLITH",
       subtitle: "Editorial Knowledge Base",
+    },
+    articles: {
+      breadcrumbHome: "Home",
+      breadcrumbArticles: "Articles",
+      title: "Articles",
+      description: "Engineering notes, design decisions, and technical essays written from the build.",
+      statsArticles: "Articles",
+      statsCategories: "Categories",
+      statsUpdated: "Last Updated",
+      statsUnavailable: "—",
+      highlightBadge: "Latest",
+      readArticle: "Read article",
+      seriesPartPrefix: "Part",
+      searchPlaceholder: "Search title or summary...",
+      searchLabel: "Search articles",
+      categoriesHeading: "Categories",
+      allCategories: "All Categories",
+      categoryDevelopment: "Development",
+      categoryCreativity: "Creativity",
+      tagsHeading: "Popular Topics",
+      showAllTags: "View all",
+      showLessTags: "Show less",
+      sortHeading: "Sort by",
+      sortNewest: "Newest",
+      sortOldest: "Oldest",
+      sortTitleAsc: "Title A–Z",
+      resetFilters: "Reset filters",
+      activeFiltersLabel: "Active filters",
+      resultsCount: "results",
+      clearAll: "Clear all",
+      mobileFilterTrigger: "Filters",
+      mobileDrawerTitle: "Filter & Sort",
+      mobileDrawerClose: "Close filter drawer",
+      emptyTitle: "No matching articles",
+      emptyMessage: "Try adjusting your search or reset the active filters to browse the full archive.",
+      emptyReset: "Reset all filters",
+      errorTitle: "Failed to load articles",
+      errorMessage: "Something went wrong while fetching articles from the server. Please try again.",
+      errorRetry: "Try again",
+      paginationAria: "Article pagination",
+      paginationPrev: "Previous page",
+      paginationNext: "Next page",
+      paginationPage: "Page",
+      noThumbnailAlt: "",
     },
   },
 };
