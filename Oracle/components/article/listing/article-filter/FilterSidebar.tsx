@@ -1,160 +1,206 @@
-'use client';
+"use client";
 
-// =============================================================================
-// FilterSidebar — Blog filter container (client-side, URL-driven)
-// =============================================================================
-// Komponen ini membaca state filter dari URL search params dan menulis
-// perubahan kembali ke URL via router.push(). Page tetap Server Component:
-// saat URL berubah, Next.js re-render server-side dengan searchParams baru,
-// fetch di server, lalu pass data ke komponen.
-//
-// Menampilkan: SearchBox, CategoryFilter, TagFilter.
-// Tidak menampilkan YearFilter — tidak ada backend support (PostQueryDto
-// tidak punya param year, Prisma tidak punya field year terpisah).
-//
-// Komponen ini TIDAK mengatur state lokal filter — URL adalah single source
-// of truth. Ini sengaja agar:
-//   1. Bisa di-bookmark / di-share
-//   2. Back/forward button browser tetap berfungsi
-//   3. Server re-render mengikuti URL (SSR-friendly, SEO-friendly)
-
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { SearchBox } from '../article-filter/SearchBox';
-import { CategoryFilter } from '../article-filter/CategoryFilter';
-import { TagFilter } from '../article-filter/TagFilter';
-import type { TagWithCount } from '@/types/post';
-
-// ── Types ─────────────────────────────────────────────────────────────────────
+import { useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { RotateCcw } from "lucide-react";
+import { useOracleTranslation } from "@/components/providers/LanguageProvider";
+import type { CategoryCount, TagWithCount } from "@/types/post";
+import { SearchBox } from "./SearchBox";
+import { CategoryFilter } from "./CategoryFilter";
+import { TagFilter } from "./TagFilter";
+import styles from "./Filter.module.css";
 
 export interface FilterSidebarProps {
-  /** Tags tersedia (dari Server Component fetch /tags). */
   tags: TagWithCount[];
+  categoryCounts: CategoryCount[];
+  hideSearch?: boolean;
+  onActionComplete?: () => void;
 }
 
-interface CategoryItem {
-  id: string;
-  label: string;
-}
+export type SortOptionValue = "publishedAt:desc" | "publishedAt:asc" | "title:asc";
 
-// Kategori hardcode — hanya 2 kategori di Blog (Development, Creativity).
-// Tidak ada endpoint publik yang return daftar kategori dengan count,
-// jadi hardcode list dan skip count (opsional sekarang).
-const CATEGORIES: CategoryItem[] = [
-  { id: 'development', label: 'Development' },
-  { id: 'creativity', label: 'Creativity' },
-];
-
-// ── Component ─────────────────────────────────────────────────────────────────
-
-export function FilterSidebar({ tags }: FilterSidebarProps) {
+export function FilterSidebar({
+  tags,
+  categoryCounts,
+  hideSearch = false,
+  onActionComplete,
+}: FilterSidebarProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { t } = useOracleTranslation();
 
-  // Local state untuk search input — supaya input responsif tanpa
-  // trigger URL update (dan server fetch) tiap keystroke.
-  const [searchInput, setSearchInput] = useState(searchParams.get('search') ?? '');
-  const debounceRef = useRef<ReturnType<typeof setTimeout>>(null);
+  const [searchInput, setSearchInput] = useState(searchParams.get("search") ?? "");
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Sync local search input kalau URL berubah dari luar (mis. Clear all)
   useEffect(() => {
-    setSearchInput(searchParams.get('search') ?? '');
+    setSearchInput(searchParams.get("search") ?? "");
   }, [searchParams]);
 
-  // ── URL update helper ─────────────────────────────────────────────────────
-  // Build URLSearchParams baru dari state saat ini + perubahan,
-  // lalu push ke router. Reset ke page=1 saat filter berubah.
   const updateUrl = useCallback(
     (changes: Record<string, string | undefined>) => {
       const params = new URLSearchParams(searchParams.toString());
 
       for (const [key, value] of Object.entries(changes)) {
-        if (value === undefined || value === '') {
+        if (value === undefined || value === "") {
           params.delete(key);
         } else {
           params.set(key, value);
         }
       }
 
-      // Reset pagination saat filter berubah (kecuali perubahan adalah page itu sendiri)
-      if (!('page' in changes)) {
-        params.delete('page');
+      if (!("page" in changes)) {
+        params.delete("page");
       }
 
       const qs = params.toString();
-      router.push(qs ? `/articles?${qs}` : '/articles', { scroll: false });
+      router.push(qs ? `/articles?${qs}` : "/articles", { scroll: false });
     },
     [router, searchParams],
   );
 
-  // ── Search handler dengan debounce ────────────────────────────────────────
   const handleSearchChange = useCallback(
     (value: string) => {
       setSearchInput(value);
-
       if (debounceRef.current) clearTimeout(debounceRef.current);
 
       debounceRef.current = setTimeout(() => {
-        updateUrl({ search: value || undefined });
-      }, 400);
+        updateUrl({ search: value.trim() || undefined });
+      }, 380);
     },
     [updateUrl],
   );
 
-  // Cleanup debounce timer saat unmount
   useEffect(() => {
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };
   }, []);
 
-  // ── Category handler ───────────────────────────────────────────────────────
-  // Toggle: kalau kategori sama diklik lagi, deselect (semua kategori).
   const handleCategorySelect = useCallback(
     (id: string) => {
-      const current = searchParams.get('category');
+      const current = searchParams.get("category");
       updateUrl({ category: current === id ? undefined : id });
+      onActionComplete?.();
     },
-    [searchParams, updateUrl],
+    [onActionComplete, searchParams, updateUrl],
   );
 
-  // ── Tag handler ───────────────────────────────────────────────────────────
-  // Tags disimpan sebagai comma-separated slugs di URL.
-  // Toggle: tambah jika belum ada, hapus jika sudah ada.
   const handleTagToggle = useCallback(
     (tagSlug: string) => {
-      const current = searchParams.get('tags');
-      const currentTags = current ? current.split(',') : [];
-
+      const current = searchParams.get("tags");
+      const currentTags = current ? current.split(",").filter(Boolean) : [];
       const nextTags = currentTags.includes(tagSlug)
-        ? currentTags.filter((t) => t !== tagSlug)
+        ? currentTags.filter((item) => item !== tagSlug)
         : [...currentTags, tagSlug];
 
-      updateUrl({ tags: nextTags.length ? nextTags.join(',') : undefined });
+      updateUrl({ tags: nextTags.length ? nextTags.join(",") : undefined });
     },
     [searchParams, updateUrl],
   );
 
-  // ── Derived state ──────────────────────────────────────────────────────────
-  const selectedCategory = searchParams.get('category') ?? undefined;
-  const selectedTags = searchParams.get('tags')?.split(',').filter(Boolean) ?? [];
+  const handleSortChange = useCallback(
+    (value: SortOptionValue) => {
+      if (value === "publishedAt:desc") {
+        updateUrl({ sortBy: undefined, sortOrder: undefined });
+      } else {
+        const [sortBy, sortOrder] = value.split(":");
+        updateUrl({ sortBy, sortOrder });
+      }
+      onActionComplete?.();
+    },
+    [onActionComplete, updateUrl],
+  );
 
-  // Map tags ke format yang dibutuhkan TagFilter
-  const tagItems = tags.map((t) => ({ id: t.slug, label: t.label }));
+  const handleReset = useCallback(() => {
+    setSearchInput("");
+    router.push("/articles", { scroll: false });
+    onActionComplete?.();
+  }, [onActionComplete, router]);
+
+  const selectedCategory = searchParams.get("category") ?? undefined;
+  const selectedTags = searchParams.get("tags")?.split(",").filter(Boolean) ?? [];
+  const currentSortBy = searchParams.get("sortBy") ?? "publishedAt";
+  const currentSortOrder = searchParams.get("sortOrder") ?? "desc";
+  const currentSort = `${currentSortBy}:${currentSortOrder}` as SortOptionValue;
+
+  const hasActiveFilters = Boolean(
+    selectedCategory ||
+      selectedTags.length > 0 ||
+      searchParams.get("search") ||
+      (currentSort !== "publishedAt:desc"),
+  );
+
+  const categoryItems = categoryCounts.map((item) => ({
+    id: item.id,
+    label:
+      item.id === "development"
+        ? t.articles.categoryDevelopment
+        : t.articles.categoryCreativity,
+    count: item.count,
+  }));
+
+  const tagItems = tags.map((tag) => ({
+    id: tag.slug,
+    label: tag.label,
+    count: tag.count,
+  }));
+
+  const sortOptions: { value: SortOptionValue; label: string }[] = [
+    { value: "publishedAt:desc", label: t.articles.sortNewest },
+    { value: "publishedAt:asc", label: t.articles.sortOldest },
+    { value: "title:asc", label: t.articles.sortTitleAsc },
+  ];
 
   return (
-    <>
-      <SearchBox value={searchInput} onChange={handleSearchChange} />
+    <div className={styles.sidebarRoot}>
+      {!hideSearch && (
+        <SearchBox value={searchInput} onChange={handleSearchChange} />
+      )}
+
       <CategoryFilter
-        categories={CATEGORIES}
+        categories={categoryItems}
         selectedCategory={selectedCategory}
         onSelect={handleCategorySelect}
       />
+
       <TagFilter
         tags={tagItems}
         selectedTags={selectedTags}
         onToggle={handleTagToggle}
       />
-    </>
+
+      <section className={styles.filterSection} aria-labelledby="filter-sort-heading">
+        <h3 id="filter-sort-heading" className={`${styles.sectionHeading} font-mono`}>
+          {t.articles.sortHeading}
+        </h3>
+        <div className={styles.sortList}>
+          {sortOptions.map((opt) => {
+            const isActive = currentSort === opt.value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                className={`${styles.sortBtn} ${isActive ? styles.active : ""}`}
+                onClick={() => handleSortChange(opt.value)}
+                aria-pressed={isActive}
+              >
+                <span>{opt.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {hasActiveFilters && (
+        <button
+          type="button"
+          className={`${styles.resetBtn} font-mono`}
+          onClick={handleReset}
+        >
+          <RotateCcw size={13} aria-hidden="true" />
+          <span>{t.articles.resetFilters}</span>
+        </button>
+      )}
+    </div>
   );
 }
