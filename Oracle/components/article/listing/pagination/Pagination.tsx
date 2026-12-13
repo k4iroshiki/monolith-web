@@ -8,12 +8,14 @@ import styles from "./Pagination.module.css";
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
+  basePath?: string;
   onPageChange?: (page: number) => void;
 }
 
 export function Pagination({
   currentPage,
   totalPages,
+  basePath = "/articles",
   onPageChange,
 }: PaginationProps) {
   const router = useRouter();
@@ -38,7 +40,7 @@ export function Pagination({
     }
 
     const qs = params.toString();
-    router.push(qs ? `/articles?${qs}` : "/articles", { scroll: true });
+    router.push(qs ? `${basePath}?${qs}` : basePath, { scroll: true });
   };
 
   return (
