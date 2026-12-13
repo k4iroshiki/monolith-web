@@ -34,3 +34,7 @@
 @utility font-display {
   font-family: var(--font-display);
 }
+
+@utility font-instrument {
+  font-family: var(--font-instrument);
+}
