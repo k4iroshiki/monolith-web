@@ -48,16 +48,19 @@ const fontMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "RellVerse",
-    template: "%s | RellVerse",
+    default: "Oracle",
+    template: "%s | Oracle",
   },
   description:
-    "Tulisan, laporan, dan pemikiran dari Rellvasha — developer & designer.",
-  authors: [{ name: "Rellvasha" }],
-  creator: "Rellvasha",
+    "Tulisan, laporan, dan pemikiran dari Kairoshiki — developer & designer.",
+  authors: [{ name: "Kairoshiki" }],
+  creator: "Kairoshiki",
   robots: {
     index: true,
     follow: true,
+  },
+  icons: {
+    icon: "/assets/logo/Oracle - Icon - Light.svg",
   },
 };
 
