@@ -10,6 +10,7 @@
 // =============================================================================
 
 import { apiFetch } from './client';
+import { getPostBySlug } from './posts';
 import type {
   ApiResponse,
   PaginatedResponse,
@@ -86,4 +87,62 @@ export async function getAllSeriesSlugs(): Promise<string[]> {
   } catch {
     return [];
   }
+}
+
+export interface SeriesPartPreview {
+  order: number;
+  title: string;
+  slug: string;
+}
+
+/**
+ * Ambil daftar judul bagian untuk setiap series pada halaman listing.
+ */
+export async function getSeriesPartsPreviewMap(
+  slugs: string[],
+): Promise<Record<string, SeriesPartPreview[]>> {
+  if (slugs.length === 0) return {};
+
+  const results = await Promise.allSettled(
+    slugs.map((slug) => getSeriesBySlug(slug)),
+  );
+
+  const map: Record<string, SeriesPartPreview[]> = {};
+  results.forEach((result, index) => {
+    const slug = slugs[index];
+    if (result.status === 'fulfilled' && result.value.data?.parts) {
+      map[slug] = result.value.data.parts.map((p) => ({
+        order: p.order,
+        title: p.post.title,
+        slug: p.post.slug,
+      }));
+    } else {
+      map[slug] = [];
+    }
+  });
+
+  return map;
+}
+
+/**
+ * Ambil readTime tiap bagian pada detail series melalui getPostBySlug (ter-cache tag post:slug).
+ */
+export async function getSeriesPartsReadTimeMap(
+  partSlugs: string[],
+): Promise<Record<string, string>> {
+  if (partSlugs.length === 0) return {};
+
+  const results = await Promise.allSettled(
+    partSlugs.map((slug) => getPostBySlug(slug)),
+  );
+
+  const map: Record<string, string> = {};
+  results.forEach((result, index) => {
+    const slug = partSlugs[index];
+    if (result.status === 'fulfilled' && result.value.data?.readTime) {
+      map[slug] = result.value.data.readTime;
+    }
+  });
+
+  return map;
 }
