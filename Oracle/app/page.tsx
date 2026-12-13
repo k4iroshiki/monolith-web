@@ -1,50 +1,59 @@
-import { Hero } from "@/components/home/hero/Hero";
-import { JournalTab } from "@/components/layout/sidebar/tab/Tab";
+import { Hero, type HeroEntry, type HeroNextEntry } from "@/components/home/hero/Hero";
 import { Featured, type FeaturedArticle } from "@/components/home/featured/Featured";
+import { SeriesSection, type SeriesCardData } from "@/components/home/series-section/SeriesSection";
 import { ShortAbout } from "@/components/home/short-about/ShortAbout";
-import CategorySection, { type SeriesCardData } from "@/components/home/category-section/Category";
+import { ScrollRuler, type RulerSection } from "@/components/home/scroll-ruler/ScrollRuler";
 import { getFeaturedPosts, getPosts } from "@/lib/api/posts";
 import { getFeaturedSeries } from "@/lib/api/series";
 import type { PostSummary, SeriesSummary } from "@/types/post";
 
-/**
- * Map PostSummary (API response) → FeaturedArticle (Featured carousel).
- * - category: DEVELOPMENT/CREATIVITY enum → Title Case label
- * - status:   PostStatus → narrowed to ACTIVE/ONGOING/RESOLVED (public API
- *   only returns these three)
- * - date:     publishedAt or createdAt → short format "Aug 12"
- * - slug:     bare slug, Link href assembled in the component
- */
+function formatShortDate(iso: string) {
+  return new Intl.DateTimeFormat("en-US", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(iso));
+}
+
+function mapToHeroEntry(post: PostSummary): HeroEntry {
+  return {
+    title: post.title,
+    excerpt: post.excerpt,
+    slug: post.slug,
+    category: post.category,
+    date: formatShortDate(post.publishedAt ?? post.createdAt),
+    readTime: post.readTime,
+    coverImage: post.coverImage,
+  };
+}
+
 function mapToFeaturedArticles(posts: PostSummary[]): FeaturedArticle[] {
-  const categoryMap: Record<string, 'Development' | 'Creativity'> = {
-    DEVELOPMENT: 'Development',
-    CREATIVITY: 'Creativity',
+  const categoryMap: Record<string, "Development" | "Creativity"> = {
+    DEVELOPMENT: "Development",
+    CREATIVITY: "Creativity",
   };
 
   const formatDate = (iso: string) =>
-    new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short' }).format(new Date(iso));
+    new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short" }).format(
+      new Date(iso)
+    );
 
   return posts.map((post) => ({
     id: post.id,
     title: post.title,
     excerpt: post.excerpt,
-    category: categoryMap[post.category] ?? 'Development',
-    status: post.status as FeaturedArticle['status'],
+    category: categoryMap[post.category] ?? "Development",
+    status: post.status as FeaturedArticle["status"],
     date: formatDate(post.publishedAt ?? post.createdAt),
     slug: post.slug,
     coverImage: post.coverImage,
   }));
 }
 
-/**
- * Map SeriesSummary (API response) → SeriesCardData (CategorySection series cards).
- * - category: DEVELOPMENT/CREATIVITY enum → lowercase for component tab filter
- * - status:   PostStatus → narrowed to ACTIVE/ONGOING/RESOLVED
- */
 function mapToSeriesCards(series: SeriesSummary[]): SeriesCardData[] {
-  const categoryMap: Record<string, 'development' | 'creativity'> = {
-    DEVELOPMENT: 'development',
-    CREATIVITY: 'creativity',
+  const categoryMap: Record<string, "development" | "creativity"> = {
+    DEVELOPMENT: "development",
+    CREATIVITY: "creativity",
   };
 
   return series.map((s) => ({
@@ -52,8 +61,8 @@ function mapToSeriesCards(series: SeriesSummary[]): SeriesCardData[] {
     slug: s.slug,
     title: s.title,
     description: s.description,
-    category: categoryMap[s.category] ?? 'development',
-    status: s.status as SeriesCardData['status'],
+    category: categoryMap[s.category] ?? "development",
+    status: s.status as SeriesCardData["status"],
     totalParts: s.totalPosts,
     coverImage: s.coverImage,
     updatedAt: s.updatedAt,
@@ -61,61 +70,46 @@ function mapToSeriesCards(series: SeriesSummary[]): SeriesCardData[] {
 }
 
 export default async function Home() {
-  // ── Featured carousel + Series showcase + Sidebar data (parallel) ────────
   const [featuredRes, seriesRes, postsRes] = await Promise.allSettled([
-    getFeaturedPosts(5),
+    getFeaturedPosts(6),
     getFeaturedSeries(6),
-    getPosts({ limit: 10, sortBy: 'publishedAt', sortOrder: 'desc' }),
+    getPosts({ limit: 5, sortBy: "publishedAt", sortOrder: "desc" }),
   ]);
 
-  const featuredArticles =
-    featuredRes.status === 'fulfilled'
-      ? mapToFeaturedArticles(featuredRes.value.data ?? [])
-      : [];
+  const allPosts = postsRes.status === "fulfilled" ? (postsRes.value.data ?? []) : [];
+  const latestPost = allPosts[0] ?? null;
+  const secondPost = allPosts[1] ?? null;
+  const heroEntry = latestPost ? mapToHeroEntry(latestPost) : null;
+  const heroNextEntry: HeroNextEntry | null = secondPost
+    ? { title: secondPost.title, slug: secondPost.slug }
+    : null;
+
+  const rawFeatured =
+    featuredRes.status === "fulfilled" ? (featuredRes.value.data ?? []) : [];
+  const featuredFiltered = latestPost
+    ? rawFeatured.filter((p) => p.id !== latestPost.id)
+    : rawFeatured;
+  const featuredArticles = mapToFeaturedArticles(featuredFiltered);
 
   const seriesCards =
-    seriesRes.status === 'fulfilled'
+    seriesRes.status === "fulfilled"
       ? mapToSeriesCards(seriesRes.value.data ?? [])
       : [];
 
-  // ── Sidebar: split latest (ACTIVE/RESOLVED) and upcoming (ONGOING) ───────
-  const allPosts = postsRes.status === 'fulfilled' ? (postsRes.value.data ?? []) : [];
-
-  const formatDateShort = (iso: string) =>
-    new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short' }).format(new Date(iso));
-
-  const sidebarLatest = allPosts
-    .filter((p) => p.status === 'ACTIVE' || p.status === 'RESOLVED')
-    .slice(0, 2)
-    .map((p) => ({
-      id: p.id,
-      title: p.title,
-      slug: p.slug,
-      status: p.status as 'RESOLVED' | 'ACTIVE',
-      publishedAt: formatDateShort(p.publishedAt ?? p.createdAt),
-      imageUrl: p.coverImage ?? undefined,
-    }));
-
-  const sidebarUpcoming = allPosts
-    .filter((p) => p.status === 'ONGOING')
-    .slice(0, 2)
-    .map((p) => ({
-      id: p.id,
-      title: p.title,
-      expectedDate: p.expectedDate ? formatDateShort(p.expectedDate) : 'Soon',
-      imageUrl: p.coverImage ?? undefined,
-    }));
+  const rulerSections: RulerSection[] = [
+    { id: "hero", label: "01 Hero" },
+    ...(featuredArticles.length > 0 ? [{ id: "featured", label: "02 Featured" }] : []),
+    { id: "series", label: "03 Series" },
+    { id: "about", label: "04 About" },
+  ];
 
   return (
     <>
-      <JournalTab
-        latestArticles={sidebarLatest}
-        upcomingArticles={sidebarUpcoming}
-      />
-      <Hero />
+      <ScrollRuler sections={rulerSections} />
+      <Hero entry={heroEntry} nextEntry={heroNextEntry} />
       {featuredArticles.length > 0 && <Featured articles={featuredArticles} />}
+      <SeriesSection series={seriesCards} />
       <ShortAbout />
-      {seriesCards.length > 0 && <CategorySection series={seriesCards} />}
     </>
   );
 }
