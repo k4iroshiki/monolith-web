@@ -1,135 +1,145 @@
+"use client";
+
 import Link from "next/link";
-import { Home, ChevronRight, Code2, Palette } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import { GridLine } from "@/components/layout/grid/GridLine";
+import { SplitText } from "@/components/motion/SplitText";
+import { useOracleTranslation } from "@/components/providers/LanguageProvider";
 import styles from "./Header.module.css";
 
 export type SeriesListingCategory = "development" | "creativity";
 
-const CATEGORY_CONFIG: Record<
-  SeriesListingCategory,
-  { label: string; title: string; description: string; icon: typeof Code2 }
-> = {
-  development: {
-    label: "Development",
-    title: "Engineering\nSeries",
-    description:
-      "Multi-part deep dives into building real systems — from architecture to deployment.",
-    icon: Code2,
-  },
-  creativity: {
-    label: "Creativity",
-    title: "Design\nSeries",
-    description:
-      "Sequential design explorations, visual walkthroughs, and creative process documentation.",
-    icon: Palette,
-  },
-};
-
 interface SeriesListingHeaderProps {
   category?: SeriesListingCategory;
-  totalCount: number;
+  totalSeries: number;
+  totalParts: number;
 }
+
+const RULER_TICK_COUNT = 49;
 
 export function SeriesListingHeader({
   category,
-  totalCount,
+  totalSeries,
+  totalParts,
 }: SeriesListingHeaderProps) {
-  const cfg = category ? CATEGORY_CONFIG[category] : null;
-  const title = cfg ? cfg.title : "All\nSeries";
-  const description = cfg
-    ? cfg.description
-    : "Curated multi-part collections — case studies, engineering logs, and design walkthroughs.";
-  const titleLines = title.split("\n");
+  const { t } = useOracleTranslation();
+
+  const categoryLabel =
+    category === "development"
+      ? t.articles.categoryDevelopment
+      : category === "creativity"
+        ? t.articles.categoryCreativity
+        : null;
 
   return (
-    <header className={styles.header}>
-      <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
-        <ol className={styles.breadcrumbList} role="list">
-          <li className={styles.breadcrumbItem}>
-            <Link href="/" className={styles.breadcrumbLink}>
-              <Home size={11} aria-hidden="true" />
-              <span>Home</span>
-            </Link>
-          </li>
-          <li className={styles.breadcrumbSeparator} aria-hidden="true">
-            <ChevronRight size={11} />
-          </li>
-          <li className={styles.breadcrumbItem}>
-            {category ? (
-              <Link href="/series" className={styles.breadcrumbLink}>
-                Series
-              </Link>
-            ) : (
-              <span className={styles.breadcrumbCurrent} aria-current="page">
-                Series
-              </span>
-            )}
-          </li>
-          {category && (
-            <>
-              <li className={styles.breadcrumbSeparator} aria-hidden="true">
-                <ChevronRight size={11} />
-              </li>
-              <li className={styles.breadcrumbItem}>
-                <span className={styles.breadcrumbCurrent} aria-current="page">
-                  {cfg?.label}
-                </span>
-              </li>
-            </>
-          )}
-        </ol>
-      </nav>
-
-      <div className={styles.headerBody}>
-        <div className={styles.textCol}>
-          <div className={styles.eyebrowRow}>
-            <span className={`${styles.eyebrow} font-mono`}>
-              ARTICLE PLAYLISTS
-            </span>
-            {cfg && (
-              <span className={`${styles.categoryPill} font-mono`}>
-                <cfg.icon size={10} aria-hidden="true" />
-                {cfg.label}
-              </span>
-            )}
-          </div>
-
-          <h1
-            className={`${styles.title} font-zzz`}
-            aria-label={title.replace("\n", " ")}
-          >
-            {titleLines.map((line, i) => (
-              <span key={i} className={styles.titleLine}>
-                {line}
-              </span>
-            ))}
-          </h1>
-
-          <p className={`${styles.description} font-body`}>{description}</p>
+    <header className={styles.header} aria-labelledby="series-listing-heading">
+      <div className={styles.rail}>
+        <div className={styles.auroraLayer} aria-hidden="true">
+          <div className={styles.auroraPrimary} />
+          <div className={styles.auroraSecondary} />
         </div>
 
-        <div className={styles.metaCol}>
-          <div className={styles.metaDivider} aria-hidden="true" />
-          <div className={styles.metaContent}>
-            <span
-              className={styles.counter}
-              aria-label={`${totalCount} series available`}
-            >
-              <span className={styles.counterDot} aria-hidden="true" />
-              <span className={`${styles.counterNumber} font-mono`}>
-                {totalCount}
-              </span>
-              <span className={`${styles.counterLabel} font-mono`}>
-                series
-              </span>
-            </span>
-            <span className={`${styles.statusLabel} font-mono`}>
-              {category ? `${cfg?.label} series` : "All series"}
-            </span>
+        <div className={styles.grid}>
+          <div className={styles.leftCell}>
+            <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
+              <ol className={`${styles.breadcrumbList} font-mono`}>
+                <li>
+                  <Link href="/" className={styles.breadcrumbLink}>
+                    {t.seriesPage.breadcrumbHome}
+                  </Link>
+                </li>
+                <li className={styles.breadcrumbSep} aria-hidden="true">
+                  <ChevronRight size={12} />
+                </li>
+                <li>
+                  {categoryLabel ? (
+                    <Link href="/series" className={styles.breadcrumbLink}>
+                      {t.seriesPage.breadcrumbSeries}
+                    </Link>
+                  ) : (
+                    <span className={styles.breadcrumbCurrent} aria-current="page">
+                      {t.seriesPage.breadcrumbSeries}
+                    </span>
+                  )}
+                </li>
+                {categoryLabel && (
+                  <>
+                    <li className={styles.breadcrumbSep} aria-hidden="true">
+                      <ChevronRight size={12} />
+                    </li>
+                    <li>
+                      <span className={styles.breadcrumbCurrent} aria-current="page">
+                        {categoryLabel}
+                      </span>
+                    </li>
+                  </>
+                )}
+              </ol>
+            </nav>
+
+            <div className={styles.titleBlock}>
+              <SplitText
+                id="series-listing-heading"
+                as="h1"
+                text={t.seriesPage.title}
+                className={`${styles.title} font-display`}
+                delay={0.08}
+              />
+              <p className={styles.description}>{t.seriesPage.description}</p>
+            </div>
           </div>
+
+          <GridLine
+            orientation="vertical"
+            origin="top"
+            delay={0.08}
+            className={styles.verticalDivider}
+          />
+
+          <div className={styles.rightCell}>
+            <dl className={styles.statsGrid}>
+              <div className={styles.statRow}>
+                <dt className={`${styles.statLabel} font-mono`}>
+                  {t.seriesPage.statsSeries}
+                </dt>
+                <dd className={`${styles.statValue} font-mono`}>
+                  {String(totalSeries).padStart(2, "0")}
+                </dd>
+              </div>
+              <div className={styles.statRow}>
+                <dt className={`${styles.statLabel} font-mono`}>
+                  {t.seriesPage.statsParts}
+                </dt>
+                <dd className={`${styles.statValue} font-mono`}>
+                  {String(totalParts).padStart(2, "0")}
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div className={styles.rulerTrack} aria-hidden="true">
+          <div className={styles.rulerTicks}>
+            {Array.from({ length: RULER_TICK_COUNT }).map((_, i) => {
+              const isMajor = i % 6 === 0;
+              const isMid = !isMajor && i % 3 === 0;
+              return (
+                <span
+                  key={i}
+                  className={`${styles.tick} ${
+                    isMajor
+                      ? styles.tickMajor
+                      : isMid
+                        ? styles.tickMid
+                        : styles.tickMinor
+                  }`}
+                />
+              );
+            })}
+          </div>
+          <GridLine orientation="horizontal" origin="left" delay={0.14} />
         </div>
       </div>
-
-      <div className={styles.bottomRule} aria-hidden="true" />
     </header>
   );
 }
