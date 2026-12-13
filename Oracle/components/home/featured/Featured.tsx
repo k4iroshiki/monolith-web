@@ -1,21 +1,21 @@
-'use client';
+"use client";
 
-import { useState, useEffect, useCallback, useRef } from 'react';
-import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import styles from './Featured.module.css';
-
-// ─── Types ────────────────────────────────────────────────────────────────────
+import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { GridLine } from "@/components/layout/grid/GridLine";
+import { SplitText } from "@/components/motion/SplitText";
+import styles from "./Featured.module.css";
 
 export interface FeaturedArticle {
   id: string;
   title: string;
   excerpt: string;
-  category: 'Development' | 'Creativity';
-  status: 'RESOLVED' | 'ONGOING' | 'ACTIVE';
-  date: string;        // pre-formatted, e.g. "Aug 12"
-  slug: string;        // bare slug only — Link href assembled in component
+  category: "Development" | "Creativity";
+  status: "RESOLVED" | "ONGOING" | "ACTIVE";
+  date: string;
+  slug: string;
   coverImage?: string | null;
 }
 
@@ -25,184 +25,12 @@ interface FeaturedProps {
   enableAutoplay?: boolean;
 }
 
-// ─── Placeholder Pattern (SVG, bukan kotak abu polos) ─────────────────────────
-
-function PlaceholderPattern({ category }: { category: FeaturedArticle['category'] }) {
-  const accentColor = category === 'Development' ? '#5C6BC0' : '#8676D9';
-  const bgColor =
-    category === 'Development'
-      ? 'rgba(92,107,192,0.08)'
-      : 'rgba(134,118,217,0.08)';
-
-  // ─── Note: the else branch covers 'Creativity' — same color family as the
-  // ─── former 'Design' label, just renamed to match the PostCategory enum.
-
-  return (
-    <div className={styles.placeholder} style={{ backgroundColor: bgColor }}>
-      <svg
-        className={styles.placeholderSvg}
-        viewBox="0 0 480 360"
-        fill="none"
-        aria-hidden="true"
-        preserveAspectRatio="xMidYMid slice"
-      >
-        {Array.from({ length: 9 }).map((_, i) => (
-          <line
-            key={`v${i}`}
-            x1={i * 60}
-            y1={0}
-            x2={i * 60}
-            y2={360}
-            stroke={accentColor}
-            strokeOpacity={0.08}
-            strokeWidth={1}
-          />
-        ))}
-        {Array.from({ length: 7 }).map((_, i) => (
-          <line
-            key={`h${i}`}
-            x1={0}
-            y1={i * 60}
-            x2={480}
-            y2={i * 60}
-            stroke={accentColor}
-            strokeOpacity={0.08}
-            strokeWidth={1}
-          />
-        ))}
-        <rect
-          x={168}
-          y={108}
-          width={144}
-          height={144}
-          rx={10}
-          fill="none"
-          stroke={accentColor}
-          strokeOpacity={0.2}
-          strokeWidth={1}
-        />
-        <rect
-          x={192}
-          y={132}
-          width={96}
-          height={96}
-          rx={6}
-          fill={accentColor}
-          fillOpacity={0.1}
-          stroke={accentColor}
-          strokeOpacity={0.35}
-          strokeWidth={1}
-        />
-        <circle cx={240} cy={180} r={8} fill={accentColor} fillOpacity={0.5} />
-      </svg>
-    </div>
-  );
-}
-
-// ─── Badges ───────────────────────────────────────────────────────────────────
-
-function StatusBadge({ status }: { status: FeaturedArticle['status'] }) {
-  return (
-    <span className={`${styles.badge} ${styles[`badge--${status.toLowerCase()}`]} font-mono`}>
-      {status}
-    </span>
-  );
-}
-
-function CategoryBadge({ category }: { category: FeaturedArticle['category'] }) {
-  return (
-    <span
-      className={`${styles.badge} ${styles[`badge--${category.toLowerCase()}`]} font-mono`}
-    >
-      {category}
-    </span>
-  );
-}
-
-// ─── Card ─────────────────────────────────────────────────────────────────────
-
-interface FeaturedCardProps {
-  article: FeaturedArticle;
-  onPrev?: () => void;
-  onNext?: () => void;
-  showTapZones?: boolean;
-}
-
-function FeaturedCard({ article, onPrev, onNext, showTapZones }: FeaturedCardProps) {
-  return (
-    <div className={styles.card}>
-      {/* Image side */}
-      <div className={styles.cardImage}>
-        {article.coverImage ? (
-          <img
-            src={article.coverImage}
-            alt=""
-            className={styles.cardImg}
-            loading="lazy"
-          />
-        ) : (
-          <PlaceholderPattern category={article.category} />
-        )}
-        <div className={styles.cardImageOverlay} aria-hidden="true" />
-
-        {/* Mobile tap zones — hanya aktif di layar sempit, menggantikan panah mengambang */}
-        {showTapZones && (
-          <>
-            <button
-              type="button"
-              className={`${styles.imageTapZone} ${styles.imageTapZonePrev}`}
-              onClick={onPrev}
-              aria-label="Previous featured article"
-            >
-              <ChevronLeft size={18} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className={`${styles.imageTapZone} ${styles.imageTapZoneNext}`}
-              onClick={onNext}
-              aria-label="Next featured article"
-            >
-              <ChevronRight size={18} aria-hidden="true" />
-            </button>
-          </>
-        )}
-      </div>
-
-      {/* Content side */}
-      <div className={styles.cardContent}>
-        <div className={styles.badgeRow}>
-          <CategoryBadge category={article.category} />
-          <StatusBadge status={article.status} />
-        </div>
-
-        <h3 className={`${styles.cardTitle} font-zzz`}>{article.title}</h3>
-
-        <p className={`${styles.cardExcerpt} font-body`}>{article.excerpt}</p>
-
-        <div className={styles.cardFooter}>
-          <time className={`${styles.cardDate} font-mono`}>{article.date}</time>
-
-          <Link
-            href={`/articles/${article.slug}`}
-            className={styles.cardCta}
-            id={`read-article-${article.slug.replace(/\//g, '-')}`}
-          >
-            <span>Read article</span>
-            <ArrowRight size={15} className={styles.cardCtaIcon} aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ─── Main Component ───────────────────────────────────────────────────────────
-
 export function Featured({
   articles,
-  autoplayInterval = 6000,
+  autoplayInterval = 6500,
   enableAutoplay = true,
 }: FeaturedProps) {
+  const prefersReduced = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [direction, setDirection] = useState<1 | -1>(1);
@@ -219,17 +47,11 @@ export function Featured({
     [count]
   );
 
-  const goPrev = useCallback(() => {
-    goTo(activeIndex - 1, -1);
-  }, [activeIndex, goTo]);
-
-  const goNext = useCallback(() => {
-    goTo(activeIndex + 1, 1);
-  }, [activeIndex, goTo]);
+  const goPrev = useCallback(() => goTo(activeIndex - 1, -1), [activeIndex, goTo]);
+  const goNext = useCallback(() => goTo(activeIndex + 1, 1), [activeIndex, goTo]);
 
   useEffect(() => {
-    if (!enableAutoplay || !multiSlide || isPaused) return;
-
+    if (!enableAutoplay || !multiSlide || isPaused || prefersReduced) return;
     timerRef.current = setInterval(() => {
       setDirection(1);
       setActiveIndex((prev) => (prev + 1) % count);
@@ -238,154 +60,164 @@ export function Featured({
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [enableAutoplay, multiSlide, isPaused, autoplayInterval, count]);
+  }, [enableAutoplay, multiSlide, isPaused, prefersReduced, autoplayInterval, count]);
 
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key === 'ArrowLeft') goPrev();
-      if (e.key === 'ArrowRight') goNext();
-    },
-    [goPrev, goNext]
-  );
-
-  const slideVariants = {
-    enter: (dir: number) => ({
-      x: dir > 0 ? '6%' : '-6%',
-      opacity: 0,
-    }),
-    center: {
-      x: 0,
-      opacity: 1,
-      transition: {
-        x: { duration: 0.48, ease: [0.76, 0, 0.24, 1] as [number, number, number, number] },
-        opacity: { duration: 0.28, ease: 'easeOut' as const },
-      },
-    },
-    exit: (dir: number) => ({
-      x: dir > 0 ? '-4%' : '4%',
-      opacity: 0,
-      transition: {
-        x: { duration: 0.32, ease: [0.4, 0, 1, 1] as [number, number, number, number] },
-        opacity: { duration: 0.2, ease: 'easeIn' as const },
-      },
-    }),
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowLeft") goPrev();
+    if (e.key === "ArrowRight") goNext();
   };
 
-  const sectionVariants = {
-    hidden: {},
-    visible: {
-      transition: { staggerChildren: 0.09, delayChildren: 0.05 },
-    },
-  };
-
-  const fadeUp = {
-    hidden: { opacity: 0, y: 18 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.4, ease: [0.76, 0, 0.24, 1] as [number, number, number, number] },
-    },
-  };
+  const current = articles[activeIndex];
+  if (!current) return null;
 
   return (
     <section
+      id="featured"
       className={styles.section}
       aria-labelledby="featured-heading"
       onKeyDown={handleKeyDown}
     >
-      <div className={styles.topRule} aria-hidden="true" />
-
-      <motion.div
-        className={styles.inner}
-        variants={sectionVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: '-80px' }}
-      >
-        <motion.div className={styles.header} variants={fadeUp}>
-          <span className={`${styles.eyebrow} font-mono`}>FEATURED</span>
-          <h2 id="featured-heading" className={`${styles.sectionTitle} font-zzz`}>
-            Featured story
-          </h2>
-        </motion.div>
-
-        <motion.div
-          className={styles.carouselShell}
-          variants={fadeUp}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
-          {multiSlide && (
-            <button
-              className={`${styles.navBtn} ${styles.navBtnPrev}`}
-              onClick={goPrev}
-              aria-label="Previous featured article"
-              id="featured-prev"
-            >
-              <ChevronLeft size={20} aria-hidden="true" />
-            </button>
-          )}
-
-          <div
-            className={styles.viewport}
-            aria-live="polite"
-            aria-atomic="true"
-          >
-            <AnimatePresence initial={false} custom={direction} mode="wait">
-              <motion.div
-                key={activeIndex}
-                custom={direction}
-                variants={slideVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                className={styles.slide}
-              >
-                <FeaturedCard
-                  article={articles[activeIndex]}
-                  onPrev={goPrev}
-                  onNext={goNext}
-                  showTapZones={multiSlide}
-                />
-              </motion.div>
-            </AnimatePresence>
+      <div className={styles.rail}>
+        <div className={styles.headerRow}>
+          <div>
+            <span className={`${styles.eyebrow} font-mono`}>FEATURED</span>
+            <SplitText
+              id="featured-heading"
+              as="h2"
+              text="Featured Story"
+              className={`${styles.sectionTitle} font-display`}
+              inView
+            />
           </div>
 
           {multiSlide && (
-            <button
-              className={`${styles.navBtn} ${styles.navBtnNext}`}
-              onClick={goNext}
-              aria-label="Next featured article"
-              id="featured-next"
-            >
-              <ChevronRight size={20} aria-hidden="true" />
-            </button>
+            <div className={styles.controls}>
+              <span className={`${styles.counter} font-mono`} aria-live="polite">
+                {String(activeIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+              </span>
+              <button
+                type="button"
+                className={styles.navBtn}
+                onClick={goPrev}
+                aria-label="Previous featured article"
+              >
+                <ChevronLeft size={18} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className={styles.navBtn}
+                onClick={goNext}
+                aria-label="Next featured article"
+              >
+                <ChevronRight size={18} aria-hidden="true" />
+              </button>
+            </div>
           )}
-        </motion.div>
+        </div>
+
+        <GridLine orientation="horizontal" origin="left" />
+
+        <div
+          className={styles.viewport}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <AnimatePresence initial={false} custom={direction} mode="wait">
+            <motion.div
+              key={current.id}
+              custom={direction}
+              initial={prefersReduced ? false : { opacity: 0, x: direction > 0 ? 18 : -18 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={prefersReduced ? undefined : { opacity: 0, x: direction > 0 ? -12 : 12 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className={styles.cardGrid}
+            >
+              {/* Left: Media */}
+              <div className={styles.mediaCell}>
+                {current.coverImage ? (
+                  <>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={current.coverImage}
+                      alt=""
+                      className={styles.cardImg}
+                      loading="lazy"
+                    />
+                    <div className={styles.mediaTint} aria-hidden="true" />
+                  </>
+                ) : (
+                  <div className={styles.placeholder} aria-hidden="true">
+                    <svg width="140" height="140" viewBox="0 0 140 140" fill="none">
+                      <rect
+                        x="18"
+                        y="18"
+                        width="104"
+                        height="104"
+                        stroke="currentColor"
+                        strokeOpacity="0.22"
+                      />
+                      <circle
+                        cx="70"
+                        cy="70"
+                        r="22"
+                        stroke="currentColor"
+                        strokeOpacity="0.35"
+                      />
+                    </svg>
+                  </div>
+                )}
+              </div>
+
+              <GridLine
+                orientation="vertical"
+                origin="top"
+                className={styles.verticalDivider}
+              />
+
+              {/* Right: Content */}
+              <div className={styles.contentCell}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+                  <div className={styles.metaRow}>
+                    <span className={`${styles.metaTag} font-mono`}>{current.category}</span>
+                    <span className={`${styles.metaStatus} font-mono`}>{current.status}</span>
+                  </div>
+
+                  <h3 className={`${styles.cardTitle} font-display`}>{current.title}</h3>
+                  <p className={styles.cardExcerpt}>{current.excerpt}</p>
+                </div>
+
+                <div className={styles.cardFooter}>
+                  <time className={`${styles.cardDate} font-mono`}>{current.date}</time>
+                  <Link href={`/articles/${current.slug}`} className={styles.readLink}>
+                    <span>Read article</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
 
         {multiSlide && (
-          <motion.div
-            className={styles.dots}
-            role="tablist"
-            aria-label="Featured articles navigation"
-            variants={fadeUp}
-          >
-            {articles.map((_, i) => (
+          <div className={styles.dotsBar} role="tablist" aria-label="Featured articles">
+            {articles.map((art, i) => (
               <button
-                key={i}
+                key={art.id}
+                type="button"
                 role="tab"
-                className={`${styles.dot} ${i === activeIndex ? styles.dotActive : ''}`}
-                onClick={() => goTo(i, i > activeIndex ? 1 : -1)}
-                aria-label={`Go to slide ${i + 1}`}
                 aria-selected={i === activeIndex}
-                id={`featured-dot-${i}`}
+                aria-label={`Slide ${i + 1}: ${art.title}`}
+                onClick={() => goTo(i, i > activeIndex ? 1 : -1)}
+                className={`${styles.dot} ${i === activeIndex ? styles.dotActive : ""}`}
               />
             ))}
-          </motion.div>
+          </div>
         )}
-      </motion.div>
 
-      <div className={styles.bottomRule} aria-hidden="true" />
+        <GridLine orientation="horizontal" origin="right" />
+      </div>
     </section>
   );
 }
