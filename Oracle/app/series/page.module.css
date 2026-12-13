@@ -1,9 +1,28 @@
 .page {
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 120px 24px 80px;
+  background-color: var(--color-bg-canvas);
+}
+
+.rail {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  border-inline: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
+.content {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 2rem;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem) clamp(1.5rem, 4vw, 3.25rem);
+}
+
+@media (max-width: 640px) {
+  .rail {
+    border-inline: none;
+  }
+
+  .content {
+    padding: 1.25rem;
+  }
 }
