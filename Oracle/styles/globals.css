@@ -11,7 +11,7 @@
   }
 
   ::selection {
-    background-color: rgba(253, 138, 52, 0.25);
+    background-color: rgba(25, 81, 252, 0.25);
     color: #ffffff;
   }
 
@@ -23,10 +23,10 @@
     background: var(--color-base);
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--color-muted-hover);
+    background: var(--color-bg-elevated);
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-prima-border);
+    background: var(--color-accent-text);
   }
 }
