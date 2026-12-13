@@ -1,85 +1,109 @@
-.trigger {
+.mobileBar {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  background-color: var(--color-surface);
-  color: #fff;
-  border: 1px solid var(--color-muted);
-  border-radius: 8px;
-  padding: 0.5rem 1rem;
-  font-family: inherit;
-  cursor: pointer;
-  margin-bottom: 1.5rem;
+  align-items: stretch;
+  gap: 0.75rem;
+  width: 100%;
 }
 
-@media (min-width: 1024px) {
-  .trigger {
-    display: none;
-  }
+.mobileSearch {
+  flex: 1;
+  min-width: 0;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  background-color: var(--color-bg-surface);
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 16%, transparent);
+  color: var(--color-text-primary);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 150ms ease-out, background-color 150ms ease-out;
+}
+
+.trigger:hover,
+.trigger:focus-visible {
+  border-color: var(--color-accent-text);
+  background-color: var(--color-bg-elevated);
+  outline: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 0.3rem;
+  background-color: var(--color-accent);
+  color: var(--color-text-primary);
+  font-size: 0.6875rem;
+  font-weight: 600;
 }
 
 .overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.7);
-  z-index: 100;
+  inset: 0;
+  z-index: 300;
+  background-color: color-mix(in srgb, var(--color-bg-deep) 82%, transparent);
+  backdrop-filter: blur(8px);
   display: flex;
   justify-content: flex-end;
 }
 
 .drawer {
-  width: 100%;
-  max-width: 320px;
+  width: min(360px, 90vw);
   height: 100%;
-  background-color: var(--color-base);
+  background-color: var(--color-bg-canvas);
+  border-left: 1px solid color-mix(in srgb, var(--color-text-primary) 14%, transparent);
   display: flex;
   flex-direction: column;
-  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes slideIn {
-  from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0);
-  }
 }
 
 .header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 1.5rem;
-  border-bottom: 1px solid var(--color-surface);
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
 }
 
 .title {
-  font-size: 1.25rem;
-  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
 }
 
 .closeBtn {
-  background: none;
-  border: none;
-  color: var(--color-warm-silver);
-  cursor: pointer;
-  padding: 0.5rem;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.2s ease;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  color: var(--color-text-secondary);
+  cursor: pointer;
 }
 
-.closeBtn:hover {
-  color: #fff;
+.closeBtn:hover,
+.closeBtn:focus-visible {
+  color: var(--color-text-primary);
+  border-color: var(--color-accent-text);
+  outline: none;
 }
 
 .content {
-  padding: 1.5rem;
-  overflow-y: auto;
   flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
 }
