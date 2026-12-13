@@ -5,28 +5,17 @@
 
 .rail {
   width: 100%;
-  max-width: 1440px;
-  margin-inline: auto;
-  border-inline: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
   background-color: var(--color-bg-canvas);
+  border-left: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
 }
 
 .headerRow {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1.5rem;
   padding: 2rem clamp(1.5rem, 4vw, 3.5rem);
-}
-
-.eyebrow {
-  display: block;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-accent-soft);
-  margin-bottom: 0.5rem;
 }
 
 .sectionTitle {
@@ -46,16 +35,15 @@
 
 .tabs {
   display: inline-flex;
-  border: 1px solid color-mix(in srgb, var(--color-text-primary) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 16%, transparent);
 }
 
 .tab {
-  position: relative;
   min-height: 40px;
   padding: 0.5rem 0.875rem;
   background: transparent;
   border: none;
-  border-right: 1px solid color-mix(in srgb, var(--color-text-primary) 14%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--color-text-primary) 16%, transparent);
   color: var(--color-text-secondary);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
@@ -79,12 +67,12 @@
 
 .tabActive {
   color: var(--color-text-primary);
-  background-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  background-color: color-mix(in srgb, var(--color-accent) 22%, transparent);
 }
 
 .tabCount {
-  font-size: 0.6875rem;
-  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
 }
 
 .viewAll {
@@ -96,9 +84,9 @@
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-accent-text);
+  color: var(--color-accent-soft);
   text-decoration: none;
-  border: 1px solid color-mix(in srgb, var(--color-accent-text) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent-text) 45%, transparent);
   transition: color 140ms ease-out, border-color 140ms ease-out, background-color 140ms ease-out;
 }
 
@@ -110,43 +98,30 @@
   outline: none;
 }
 
-.cardsGrid {
+.seriesList {
+  display: flex;
+  flex-direction: column;
+}
+
+.seriesCard {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.card {
-  border-right: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  grid-template-columns: 1fr 1px 1.15fr;
   border-bottom: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
-  background-color: var(--color-bg-canvas);
-  transition: background-color 160ms ease-out;
 }
 
-.card:nth-child(3n) {
-  border-right: none;
+.seriesCard:last-child {
+  border-bottom: none;
 }
 
-.card:hover {
-  background-color: var(--color-bg-subtle);
-}
-
-.cardLink {
+.infoCell {
+  padding: 2rem clamp(1.5rem, 3.5vw, 3rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.25rem;
-  height: 100%;
-  padding: 2rem clamp(1.25rem, 2.5vw, 2rem);
-  text-decoration: none;
-  color: inherit;
+  gap: 1.5rem;
 }
 
-.cardLink:focus-visible {
-  outline: 2px solid var(--color-focus-ring);
-  outline-offset: -2px;
-}
-
-.cardTop {
+.metaRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -154,98 +129,181 @@
 }
 
 .badgeCategory {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-accent-soft);
 }
 
-.badgeStatus {
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
+.partsCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
 }
 
 .cardTitle {
-  font-size: 1.375rem;
-  font-weight: 600;
-  line-height: 1.25;
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.2;
   color: var(--color-text-primary);
 }
 
 .cardExcerpt {
   font-size: 0.9375rem;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--color-text-secondary);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  max-width: 48ch;
 }
 
-.cardFooter {
+.cardActions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 0.75rem;
-  padding-top: 1rem;
-  border-top: 1px solid color-mix(in srgb, var(--color-text-primary) 8%, transparent);
-  margin-top: auto;
 }
 
-.cardMeta {
+.startBtn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-}
-
-.cardArrow {
-  color: var(--color-accent-text);
-  transition: transform 150ms ease-out;
-}
-
-.card:hover .cardArrow {
-  transform: translateX(3px);
-}
-
-.emptyCell {
-  padding: 3rem 2rem;
-  text-align: center;
-  color: var(--color-text-muted);
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  background-color: var(--color-accent);
+  color: var(--color-text-primary);
   font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  transition: background-color 150ms ease-out;
 }
 
-@media (max-width: 1024px) {
-  .cardsGrid {
-    grid-template-columns: repeat(2, 1fr);
+.startBtn:hover,
+.startBtn:focus-visible {
+  background-color: var(--color-accent-hover);
+  outline: none;
+}
+
+.seriesDetailLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  padding: 0.625rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 16%, transparent);
+  color: var(--color-text-primary);
+  font-size: 0.8125rem;
+  text-decoration: none;
+  transition: border-color 150ms ease-out, background-color 150ms ease-out;
+}
+
+.seriesDetailLink:hover,
+.seriesDetailLink:focus-visible {
+  border-color: var(--color-accent-text);
+  background-color: var(--color-bg-elevated);
+  outline: none;
+}
+
+.verticalDivider {
+  height: 100%;
+}
+
+/* Numbered parts list connected by grid lines */
+.partsCell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--color-bg-subtle);
+}
+
+.partList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.partItem {
+  flex: 1;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
+.partItem:last-child {
+  border-bottom: none;
+}
+
+.partLink {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  height: 100%;
+  min-height: 52px;
+  text-decoration: none;
+  color: var(--color-text-primary);
+  transition: background-color 140ms ease-out;
+}
+
+.partLink:hover,
+.partLink:focus-visible {
+  background-color: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  outline: none;
+}
+
+.partOrder {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--color-accent-soft);
+  border-right: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
+.partTitle {
+  padding: 0.75rem 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+
+.partArrow {
+  margin-right: 1.25rem;
+  color: var(--color-text-secondary);
+  transition: transform 140ms ease-out, color 140ms ease-out;
+}
+
+.partLink:hover .partArrow {
+  transform: translateX(3px);
+  color: var(--color-accent-soft);
+}
+
+@media (max-width: 960px) {
+  .seriesCard {
+    grid-template-columns: 1fr;
   }
 
-  .card:nth-child(3n) {
-    border-right: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  .verticalDivider {
+    display: none;
   }
 
-  .card:nth-child(2n) {
-    border-right: none;
+  .partsCell {
+    border-top: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
   }
 }
 
 @media (max-width: 640px) {
   .rail {
-    border-inline: none;
+    border-left: none;
   }
 
   .headerRow {
     padding: 1.5rem 1.25rem;
   }
 
-  .cardsGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .card {
-    border-right: none;
+  .infoCell {
+    padding: 1.5rem 1.25rem;
   }
 }
