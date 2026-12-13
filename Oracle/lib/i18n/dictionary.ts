@@ -139,6 +139,25 @@ export interface OracleDictionary {
     seriesReadingBadge: string;
     relatedHeading: string;
   };
+  seriesPage: {
+    breadcrumbHome: string;
+    breadcrumbSeries: string;
+    title: string;
+    description: string;
+    statsSeries: string;
+    statsParts: string;
+    partSingular: string;
+    partPlural: string;
+    updatedPrefix: string;
+    startFromPartOne: string;
+    playlistHeading: string;
+    playlistEmpty: string;
+    emptyTitle: string;
+    emptyMessage: string;
+    errorTitle: string;
+    errorMessage: string;
+    errorRetry: string;
+  };
 }
 
 export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
@@ -280,6 +299,25 @@ export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
       seriesReadingBadge: "Sedang dibaca",
       relatedHeading: "Artikel Terkait",
     },
+    seriesPage: {
+      breadcrumbHome: "Beranda",
+      breadcrumbSeries: "Seri",
+      title: "Seri",
+      description: "Kumpulan tulisan berurutan dari studi kasus, arsitektur sistem, hingga catatan desain.",
+      statsSeries: "Total Seri",
+      statsParts: "Total Bagian",
+      partSingular: "bagian",
+      partPlural: "bagian",
+      updatedPrefix: "Diperbarui",
+      startFromPartOne: "Mulai dari bagian 1",
+      playlistHeading: "Jalur Baca",
+      playlistEmpty: "Belum ada artikel dalam seri ini.",
+      emptyTitle: "Belum ada seri",
+      emptyMessage: "Koleksi seri akan tampil di sini setelah dipublikasikan.",
+      errorTitle: "Gagal memuat halaman seri",
+      errorMessage: "Terjadi gangguan saat mengambil data seri dari server. Silakan coba lagi.",
+      errorRetry: "Coba lagi",
+    },
   },
   en: {
     nav: {
@@ -418,6 +456,25 @@ export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
       seriesViewAllParts: "View all {total} parts",
       seriesReadingBadge: "Reading",
       relatedHeading: "Related Articles",
+    },
+    seriesPage: {
+      breadcrumbHome: "Home",
+      breadcrumbSeries: "Series",
+      title: "Series",
+      description: "Sequential multi-part collections — case studies, system architecture, and design logs.",
+      statsSeries: "Total Series",
+      statsParts: "Total Parts",
+      partSingular: "part",
+      partPlural: "parts",
+      updatedPrefix: "Updated",
+      startFromPartOne: "Start from part 1",
+      playlistHeading: "Reading Path",
+      playlistEmpty: "No articles in this series yet.",
+      emptyTitle: "No series yet",
+      emptyMessage: "Series collections will appear here once they are published.",
+      errorTitle: "Failed to load series",
+      errorMessage: "Something went wrong while fetching series data. Please try again.",
+      errorRetry: "Try again",
     },
   },
 };
