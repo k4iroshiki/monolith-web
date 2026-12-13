@@ -65,7 +65,7 @@
   display: inline-block;
   font-size: 0.6875rem;
   letter-spacing: 0.18em;
-  color: var(--color-prima);
+  color: var(--color-accent-text);
   opacity: 0.85;
 }
 
@@ -223,7 +223,7 @@
 
 .imageTapZone:focus-visible {
   opacity: 1;
-  outline: 2px solid var(--color-prima);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: -3px;
 }
 
@@ -296,11 +296,11 @@
   border: 1px solid transparent;
 }
 
-/* Status: RESOLVED — Slate Indigo */
+/* Status: RESOLVED — accent blue */
 .badge--resolved {
-  color: #5C6BC0;
-  background-color: rgba(92, 107, 192, 0.1);
-  border-color: rgba(92, 107, 192, 0.22);
+  color: var(--color-accent-text);
+  background-color: rgba(55, 129, 252, 0.1);
+  border-color: rgba(55, 129, 252, 0.22);
 }
 
 /* Status: ONGOING — Amber */
@@ -317,11 +317,11 @@
   border-color: rgba(245, 185, 66, 0.22);
 }
 
-/* Category: Development — Slate Indigo */
+/* Category: Development — accent blue */
 .badge--development {
-  color: #5C6BC0;
-  background-color: rgba(92, 107, 192, 0.08);
-  border-color: rgba(92, 107, 192, 0.18);
+  color: var(--color-accent-text);
+  background-color: rgba(55, 129, 252, 0.08);
+  border-color: rgba(55, 129, 252, 0.18);
 }
 
 /* Category: Creativity — Soft Violet-Indigo */
@@ -393,10 +393,10 @@
   gap: 0.375rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--color-prima);
+  color: var(--color-accent-text);
   text-decoration: none;
   padding-bottom: 0.125rem;
-  border-bottom: 1px solid rgba(253, 138, 52, 0.3);
+  border-bottom: 1px solid rgba(55, 129, 252, 0.3);
   transition:
     color 200ms ease,
     border-color 200ms ease,
@@ -410,7 +410,7 @@
 }
 
 .cardCta:focus-visible {
-  outline: 2px solid var(--color-prima);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 4px;
   border-radius: 2px;
 }
@@ -456,7 +456,7 @@
 }
 
 .navBtn:focus-visible {
-  outline: 2px solid var(--color-prima);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 3px;
 }
 
@@ -511,13 +511,13 @@
 }
 
 .dot:focus-visible {
-  outline: 2px solid var(--color-prima);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 3px;
 }
 
 .dotActive {
   width: 2.25rem;
-  background-color: var(--color-prima);
+  background-color: var(--color-accent);
 }
 
 /* ─── Accessibility — Reduced Motion ─────────────────────────────────────── */
