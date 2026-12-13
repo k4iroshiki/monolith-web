@@ -1,7 +1,11 @@
-import Link from 'next/link';
-import { ArrowUpRight, Clock } from 'lucide-react';
-import styles from './ArticleHighlight.module.css';
-import { ArticleCategory, ArticleStatus } from '../../shared/article-card/ArticleCard';
+"use client";
+
+import Link from "next/link";
+import { ArrowRight, Clock, Layers } from "lucide-react";
+import { useOracleTranslation } from "@/components/providers/LanguageProvider";
+import type { ArticleSeriesBadge } from "@/types/post";
+import type { ArticleCategory, ArticleStatus } from "../../shared/article-card/ArticleCard";
+import styles from "./ArticleHighlight.module.css";
 
 export interface ArticleHighlightProps {
   slug: string;
@@ -12,66 +16,100 @@ export interface ArticleHighlightProps {
   date: string;
   readTime: string;
   tags?: string[];
-  imageUrl?: string;
+  imageUrl?: string | null;
+  series?: ArticleSeriesBadge | null;
 }
-
-const CATEGORY_LABEL: Record<ArticleCategory, string> = {
-  development: 'Development',
-  creativity: 'Creativity',
-};
-
-const STATUS_LABEL: Record<ArticleStatus, string> = {
-  active: 'Active',
-  ongoing: 'Ongoing',
-  resolved: 'Resolved',
-  archived: 'Archived',
-  critical: 'Critical',
-};
 
 export function ArticleHighlight({
   slug,
   title,
   excerpt,
   category,
-  status,
   date,
   readTime,
   imageUrl,
+  series,
 }: ArticleHighlightProps) {
+  const { t } = useOracleTranslation();
+
+  const categoryLabel =
+    category === "development"
+      ? t.articles.categoryDevelopment
+      : t.articles.categoryCreativity;
+
   return (
-    <div className={styles.highlight}>
-      <Link href={`/articles/${slug}`} className={styles.container}>
-        {imageUrl && (
-          <div className={styles.imageWrapper}>
-            <img src={imageUrl} alt={title} className={styles.image} />
-          </div>
-        )}
-        <div className={styles.content}>
-          <div className={styles.badgeRow}>
-            <span className={`${styles.categoryBadge} ${styles[category]}`}>
-              {CATEGORY_LABEL[category]}
-            </span>
-            {status && (
-              <span className={`${styles.statusBadge} ${styles[`status-${status}`]}`}>
-                {STATUS_LABEL[status]}
-              </span>
-            )}
-          </div>
-          <h2 className={`${styles.title} font-zzz`}>{title}</h2>
-          <p className={`${styles.excerpt} font-body`}>{excerpt}</p>
-          <div className={styles.footer}>
-            <div className={`${styles.meta} font-mono`}>
-              <span>{date}</span>
-              <span className={styles.metaDot} aria-hidden="true" />
-              <span className={styles.readTime}>
-                <Clock size={12} />
-                {readTime}
-              </span>
-            </div>
-            <ArrowUpRight size={20} className={styles.arrow} />
-          </div>
+    <Link href={`/articles/${slug}`} className={styles.highlight}>
+      {imageUrl ? (
+        <div className={styles.mediaLayer} aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={imageUrl} alt={t.articles.noThumbnailAlt} className={styles.mediaImg} />
+          <div className={styles.mediaScrim} />
         </div>
-      </Link>
-    </div>
+      ) : (
+        <div className={styles.gridFallback} aria-hidden="true" />
+      )}
+
+      <span className={styles.hoverStroke} aria-hidden="true">
+        <span className={styles.strokeTop} />
+        <svg
+          className={styles.strokeChamfer}
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+        >
+          <line
+            x1="0"
+            y1="0.5"
+            x2="23.5"
+            y2="24"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+        </svg>
+        <span className={styles.strokeRight} />
+      </span>
+
+      <div className={styles.content}>
+        <div className={styles.badgeRow}>
+          <span className={`${styles.highlightBadge} font-mono`}>
+            {t.articles.highlightBadge}
+          </span>
+          <span className={`${styles.categoryLabel} font-mono`}>
+            {categoryLabel}
+          </span>
+          {series && (
+            <span className={`${styles.seriesBadge} font-mono`}>
+              <Layers size={11} aria-hidden="true" />
+              <span>{series.title}</span>
+              <span className={styles.seriesPart}>
+                {t.articles.seriesPartPrefix} {series.order}/{series.totalParts}
+              </span>
+            </span>
+          )}
+        </div>
+
+        <h2 className={`${styles.title} font-display`}>{title}</h2>
+        <p className={styles.excerpt}>{excerpt}</p>
+
+        <div className={styles.footer}>
+          <div className={`${styles.meta} font-mono`}>
+            <time>{date}</time>
+            <span className={styles.metaSep} aria-hidden="true">
+              /
+            </span>
+            <span className={styles.readTime}>
+              <Clock size={13} aria-hidden="true" />
+              <span>{readTime}</span>
+            </span>
+          </div>
+
+          <span className={`${styles.readCta} font-mono`}>
+            <span>{t.articles.readArticle}</span>
+            <ArrowRight size={15} className={styles.arrow} aria-hidden="true" />
+          </span>
+        </div>
+      </div>
+    </Link>
   );
 }
