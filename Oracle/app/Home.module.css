@@ -1,0 +1,37 @@
+.homeShell {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  display: block;
+}
+
+.contentColumn {
+  min-width: 0;
+  /* Right border lines up with the fixed ruler track (48px from viewport right) */
+  border-right: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  margin-right: 48px;
+}
+
+/* Fixed decorative strip behind the ruler track */
+.rulerLane {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 100%;
+  border-right: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  background-color: var(--color-bg-canvas);
+  pointer-events: none;
+  z-index: 39;
+}
+
+@media (max-width: 1024px) {
+  .contentColumn {
+    margin-right: 0;
+    border-right: none;
+  }
+
+  .rulerLane {
+    display: none;
+  }
+}
