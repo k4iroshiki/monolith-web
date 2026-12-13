@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, GitBranch, Layers, PenLine } from "lucide-react";
 import { GridLine } from "@/components/layout/grid/GridLine";
 import { SplitText, WordReveal } from "@/components/motion/SplitText";
+import { useOracleTranslation } from "@/components/providers/LanguageProvider";
 import styles from "./ShortAbout.module.css";
 
 const PILLARS = [
@@ -26,6 +27,7 @@ const PILLARS = [
 ] as const;
 
 export function ShortAbout() {
+  const { t } = useOracleTranslation();
   const prefersReduced = useReducedMotion();
 
   return (
