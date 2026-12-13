@@ -1,11 +1,5 @@
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 24px;
-}
-
-@media (max-width: 768px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }

@@ -7,7 +7,7 @@ interface SeriesListProps {
 
 export function SeriesList({ series }: SeriesListProps) {
   return (
-    <div className={styles.grid}>
+    <div className={styles.list}>
       {series.map((item) => (
         <SeriesCard key={item.slug} {...item} />
       ))}
