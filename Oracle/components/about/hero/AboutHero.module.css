@@ -7,20 +7,139 @@
 .rail {
   position: relative;
   width: 100%;
-  border-left: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--color-text-primary) 16%, transparent);
   background-color: var(--color-bg-canvas);
+  box-shadow: inset 1px 0 0 color-mix(in srgb, var(--color-accent-soft) 10%, transparent);
+}
+
+/* Soft radial-masked aurora backdrop extending past hero bounds (no hard edges) */
+.auroraBackdrop {
+  position: absolute;
+  inset: -18% -12%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: radial-gradient(ellipse 85% 80% at 24% 82%, black 15%, rgba(0, 0, 0, 0.55) 55%, transparent 92%);
+}
+
+.auroraBlobOne {
+  position: absolute;
+  bottom: -12%;
+  left: -8%;
+  width: 72%;
+  height: 76%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 65%,
+    color-mix(in srgb, var(--color-accent) 34%, transparent) 0%,
+    color-mix(in srgb, var(--color-accent-text) 20%, transparent) 46%,
+    transparent 76%
+  );
+  filter: blur(64px);
+  animation: auroraDriftOne 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.auroraBlobTwo {
+  position: absolute;
+  bottom: 4%;
+  left: 12%;
+  width: 62%;
+  height: 64%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 42% 58%,
+    color-mix(in srgb, var(--color-atmosphere) 18%, transparent) 0%,
+    color-mix(in srgb, var(--color-accent-soft) 16%, transparent) 44%,
+    transparent 78%
+  );
+  filter: blur(72px);
+  animation: auroraDriftTwo 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.auroraBlobThree {
+  position: absolute;
+  bottom: -18%;
+  left: 24%;
+  width: 58%;
+  height: 58%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-accent) 24%, transparent) 0%,
+    color-mix(in srgb, var(--color-accent-soft) 12%, transparent) 48%,
+    transparent 80%
+  );
+  filter: blur(68px);
+  animation: auroraDriftThree 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Thin vertical monolith slit blended inside the aurora */
+.monolithSlit {
+  position: absolute;
+  bottom: 10%;
+  left: clamp(4rem, 16vw, 13rem);
+  width: 4px;
+  height: 46%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-accent-soft) 28%, transparent) 30%,
+    color-mix(in srgb, var(--color-atmosphere) 46%, transparent) 62%,
+    transparent 100%
+  );
+  filter: blur(6px);
+  animation: slitBreath 20s ease-in-out infinite alternate;
+}
+
+@keyframes auroraDriftOne {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(6%, -7%, 0) scale(1.08);
+  }
+}
+
+@keyframes auroraDriftTwo {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-5%, -6%, 0) scale(1.06);
+  }
+}
+
+@keyframes auroraDriftThree {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(4%, -5%, 0) scale(0.96);
+  }
+}
+
+@keyframes slitBreath {
+  0% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0.85;
+  }
+}
+
+.litLine {
+  background-color: color-mix(in srgb, var(--color-accent-soft) 20%, color-mix(in srgb, var(--color-text-primary) 12%, transparent));
 }
 
 .grid {
-  display: grid;
-  grid-template-columns: 1.25fr 1px 0.95fr;
-  min-height: 540px;
-}
-
-.leftColumn {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-rows: auto 1px 1fr 1px auto;
-  min-height: 0;
+  min-height: calc(100svh - 61px);
 }
 
 .metaCell {
@@ -40,97 +159,74 @@
 }
 
 .mainCell {
-  padding: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 4vw, 3.25rem);
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 3.25rem);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 1.25rem;
+  justify-content: flex-end;
   min-height: 0;
+}
+
+.bottomLeftContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 72rem;
 }
 
 .headline {
   display: flex;
   flex-direction: column;
-  gap: 0.08em;
-  font-size: clamp(2rem, 4.2vw, 3.5rem);
-  line-height: 1.08;
-  max-width: 18ch;
+  gap: 0.06em;
+  font-size: clamp(2.75rem, 7.5vw, 7rem);
+  line-height: 1.02;
+  max-width: 15ch;
 }
 
 .headlineMain {
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   color: var(--color-text-primary);
 }
 
 .headlineAccent {
   font-weight: 400;
   font-style: italic;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   color: var(--color-accent-soft);
 }
 
 .summary {
-  font-size: 1rem;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
   line-height: 1.65;
   color: var(--color-text-secondary);
-  max-width: 52ch;
+  max-width: 54ch;
 }
 
-.ctaRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.875rem;
+.scrollCueRow {
   margin-top: 0.25rem;
 }
 
-.ctaPrimary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  min-height: 44px;
-  padding: 0.75rem 1.5rem;
-  background-color: var(--color-accent);
-  color: var(--color-text-primary);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
-  transition: background-color 150ms ease-out;
-}
-
-.ctaPrimary:hover,
-.ctaPrimary:focus-visible {
-  background-color: var(--color-accent-hover);
-  outline: none;
-}
-
-.ctaPrimary:focus-visible {
-  box-shadow: 0 0 0 2px var(--color-focus-ring);
-}
-
-.ctaSecondary {
+.scrollCueLink {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   min-height: 44px;
-  padding: 0.75rem 1.25rem;
-  background-color: color-mix(in srgb, var(--color-bg-surface) 78%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-text-primary) 16%, transparent);
-  color: var(--color-text-primary);
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
   text-decoration: none;
-  transition: border-color 150ms ease-out, background-color 150ms ease-out;
+  transition: color 150ms ease-out;
 }
 
-.ctaSecondary:hover,
-.ctaSecondary:focus-visible {
-  border-color: var(--color-accent-text);
-  background-color: var(--color-bg-elevated);
+.scrollCueLink:hover,
+.scrollCueLink:focus-visible {
+  color: var(--color-accent-soft);
   outline: none;
+}
+
+.scrollCueLink:focus-visible {
+  box-shadow: 0 2px 0 0 var(--color-focus-ring);
 }
 
 .bottomCell {
@@ -149,117 +245,10 @@
   color: var(--color-text-muted);
 }
 
-.verticalDivider {
-  height: 100%;
-}
-
-.rightCell {
-  padding: 1.5rem;
-  display: flex;
-  min-height: 0;
-}
-
-.monolithFrame {
-  position: relative;
-  width: 100%;
-  min-height: 380px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--color-bg-deep);
-  border: 1px solid color-mix(in srgb, var(--color-text-primary) 14%, transparent);
-  clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 32px, 100% 100%, 0 100%);
-  overflow: hidden;
-  color: var(--color-accent-soft);
-}
-
-.monolithGridSvg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.monolithSlab {
-  position: relative;
-  width: clamp(88px, 11vw, 128px);
-  height: clamp(220px, 32vw, 310px);
-  background: linear-gradient(
-    180deg,
-    var(--color-bg-elevated) 0%,
-    var(--color-bg-surface) 50%,
-    var(--color-bg-deep) 100%
-  );
-  border: 1px solid color-mix(in srgb, var(--color-text-primary) 18%, transparent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 24px 48px color-mix(in srgb, var(--color-bg-deep) 85%, transparent);
-}
-
-.monolithAuroraSlit {
-  position: relative;
-  width: 3px;
-  height: 76%;
-  overflow: hidden;
-  background-color: var(--color-bg-deep);
-  box-shadow:
-    0 0 14px color-mix(in srgb, var(--color-accent-text) 55%, transparent),
-    0 0 28px color-mix(in srgb, var(--color-accent) 40%, transparent);
-}
-
-.auroraStream {
-  position: absolute;
-  inset: -100% 0;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    var(--color-accent) 22%,
-    var(--color-atmosphere) 48%,
-    var(--color-accent-soft) 68%,
-    var(--color-accent) 84%,
-    transparent 100%
-  );
-  animation: auroraSlitDrift 22s linear infinite;
-  will-change: transform;
-}
-
-@keyframes auroraSlitDrift {
-  0% {
-    transform: translateY(-25%);
-  }
-  50% {
-    transform: translateY(25%);
-  }
-  100% {
-    transform: translateY(-25%);
-  }
-}
-
-@media (max-width: 960px) {
-  .grid {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-
-  .verticalDivider {
-    display: none;
-  }
-
-  .rightCell {
-    border-top: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
-    padding: 1.5rem;
-  }
-
-  .monolithFrame {
-    min-height: 280px;
-  }
-}
-
 @media (max-width: 640px) {
   .rail {
-    border-inline: none;
+    border-left: none;
+    box-shadow: none;
   }
 
   .metaCell,
@@ -273,19 +262,13 @@
     align-items: flex-start;
     gap: 0.35rem;
   }
-
-  .rightCell {
-    padding: 1.25rem;
-  }
-
-  .monolithFrame {
-    min-height: 240px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .auroraStream {
+  .auroraBlobOne,
+  .auroraBlobTwo,
+  .auroraBlobThree,
+  .monolithSlit {
     animation: none;
-    transform: translateY(0);
   }
 }
