@@ -179,6 +179,7 @@ export interface OracleDictionary {
       ctaPrimary: string;
       ctaSecondary: string;
       bottomLeft: string;
+      bottomEdition: string;
       bottomRight: string;
       monolithAria: string;
     };
@@ -239,6 +240,8 @@ export interface OracleDictionary {
       specsLabel: string;
       metricsLabel: string;
       statsUnavailable: string;
+      establishedKey: string;
+      establishedUnavailable: string;
       specs: {
         key: string;
         value: string;
@@ -252,6 +255,8 @@ export interface OracleDictionary {
     closing: {
       label: string;
       heading: string;
+      latestArticleLabel: string;
+      readLatestArticle: string;
       readArticles: string;
       viewSeries: string;
       visitAether: string;
@@ -445,6 +450,7 @@ export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
         ctaPrimary: "Baca artikel",
         ctaSecondary: "Lihat seri",
         bottomLeft: "PUBLIKASI EDITORIAL",
+        bottomEdition: "ORACLE — INDEKS PUBLIKASI",
         bottomRight: "BAGIAN DARI MONOLITH",
         monolithAria: "Ilustrasi monolit vertikal dengan celah cahaya aurora biru",
       },
@@ -453,19 +459,19 @@ export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
         label: "MANIFESTO",
         lines: [
           {
-            prefix: "[PLACEHOLDER] Kami menulis bukan untuk mengejar ",
+            prefix: "Saya menulis bukan untuk mengejar ",
             keyword: "kecepatan berita",
             suffix: ", melainkan untuk merawat konteks teknis yang sering hilang setelah rilis.",
           },
           {
             prefix: "Setiap keputusan arsitektur dan ",
             keyword: "kompromi desain",
-            suffix: " dicatat saat alasannya masih jernih dan bisa diuji ulang.",
+            suffix: " saya catat saat alasannya masih jernih dan bisa diuji ulang.",
           },
           {
             prefix: "Di antara kode yang berjalan dan ",
             keyword: "pikiran yang terstruktur",
-            suffix: ", dokumentasi adalah bentuk penghormatan pada pembaca berikutnya.",
+            suffix: ", dokumentasi adalah bentuk penghormatan saya pada pembaca berikutnya.",
           },
         ],
       },
@@ -523,9 +529,9 @@ export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
         label: "PENULIS",
         name: "Kairoshi",
         role: "Software Engineer & Interface Designer",
-        photoAlt: "Potret penulis Kairoshi (placeholder)",
-        photoPlaceholderLabel: "PORTRAIT PLACEHOLDER",
-        bio: "[PLACEHOLDER] Kairoshi adalah pengembang dan perancang antarmuka yang membangun sistem web dengan pendekatan arsitektur yang terukur. Fokus utamanya berada di persimpangan antara rekayasa frontend, sistem desain modular, dan backend yang mudah dirawat. ORACLE menjadi catatan kerja terbuka dari proyek dan eksperimen yang ia bangun.",
+        photoAlt: "Potret penulis Kairoshi",
+        photoPlaceholderLabel: "POTRET",
+        bio: "Saya adalah pengembang dan perancang antarmuka yang membangun sistem web dengan pendekatan arsitektur yang terukur. Fokus saya berada di persimpangan antara rekayasa frontend, sistem desain modular, dan backend yang mudah dirawat. ORACLE saya jadikan catatan kerja terbuka dari proyek dan eksperimen yang saya bangun.",
         aetherLinkLabel: "AETHER Portfolio",
         aetherHref: "https://kairoshi.dev",
       },
@@ -536,10 +542,11 @@ export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
         specsLabel: "LINGKUNGAN PUBLIKASI",
         metricsLabel: "STATISTIK ARSIP",
         statsUnavailable: "Data statistik sementara tidak tersedia.",
+        establishedKey: "Mulai Diterbitkan",
+        establishedUnavailable: "—",
         specs: [
-          { key: "Tipografi", value: "ZZZ Display / Instrument Serif / Metropolis / IBM Plex Mono" },
-          { key: "Stack Web", value: "Next.js 15 / React 19 / NestJS / PostgreSQL" },
-          { key: "Mulai Diterbitkan", value: "Desember 2025 [Placeholder]" },
+          { key: "Tipografi", value: "Instrument Serif / Metropolis / Montserrat / IBM Plex Mono" },
+          { key: "Stack Web", value: "Next.js 15.3 / React 19 / NestJS 11 / PostgreSQL" },
           { key: "Ekosistem", value: "MONOLITH — ORACLE Editorial" },
         ],
         metrics: {
@@ -549,8 +556,10 @@ export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
         },
       },
       closing: {
-        label: "LANJUTKAN MEMBACA",
+        label: "LANJUT MEMBACA",
         heading: "Jelajahi arsip tulisan atau lihat karya terpasang.",
+        latestArticleLabel: "Artikel terbaru",
+        readLatestArticle: "Baca artikel terbaru",
         readArticles: "Baca artikel",
         viewSeries: "Lihat seri",
         visitAether: "AETHER Portfolio",
@@ -742,6 +751,7 @@ export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
         ctaPrimary: "Read articles",
         ctaSecondary: "View series",
         bottomLeft: "EDITORIAL PUBLICATION",
+        bottomEdition: "ORACLE — PUBLICATION INDEX",
         bottomRight: "PART OF MONOLITH",
         monolithAria: "Abstract vertical monolith with slow blue aurora slit",
       },
@@ -750,19 +760,19 @@ export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
         label: "MANIFESTO",
         lines: [
           {
-            prefix: "[PLACEHOLDER] We write not to chase ",
+            prefix: "I write not to chase ",
             keyword: "news velocity",
             suffix: ", but to preserve technical context that often fades right after release.",
           },
           {
             prefix: "Every architectural choice and ",
             keyword: "design tradeoff",
-            suffix: " is recorded while the reasoning is still sharp and verifiable.",
+            suffix: " is something I record while the reasoning is still sharp and verifiable.",
           },
           {
             prefix: "Between running code and ",
             keyword: "structured thought",
-            suffix: ", clear documentation is how we respect the next reader.",
+            suffix: ", clear documentation is how I respect the next reader.",
           },
         ],
       },
@@ -820,9 +830,9 @@ export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
         label: "AUTHOR",
         name: "Kairoshi",
         role: "Software Engineer & Interface Designer",
-        photoAlt: "Author portrait of Kairoshi (placeholder)",
-        photoPlaceholderLabel: "PORTRAIT PLACEHOLDER",
-        bio: "[PLACEHOLDER] Kairoshi is a developer and interface designer building web systems with deliberate architectural structure. His focus sits at the intersection of frontend engineering, modular design systems, and maintainable backends. ORACLE serves as an open working log of the projects and studies he ships.",
+        photoAlt: "Author portrait of Kairoshi",
+        photoPlaceholderLabel: "PORTRAIT",
+        bio: "I am a developer and interface designer building web systems with deliberate architectural structure. My focus sits at the intersection of frontend engineering, modular design systems, and maintainable backends. I keep ORACLE as an open working log of the projects and studies I ship.",
         aetherLinkLabel: "AETHER Portfolio",
         aetherHref: "https://kairoshi.dev",
       },
@@ -833,10 +843,11 @@ export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
         specsLabel: "PUBLICATION STACK",
         metricsLabel: "ARCHIVE METRICS",
         statsUnavailable: "Archive metrics are temporarily unavailable.",
+        establishedKey: "Established",
+        establishedUnavailable: "—",
         specs: [
-          { key: "Typography", value: "ZZZ Display / Instrument Serif / Metropolis / IBM Plex Mono" },
-          { key: "Web Stack", value: "Next.js 15 / React 19 / NestJS / PostgreSQL" },
-          { key: "Established", value: "December 2025 [Placeholder]" },
+          { key: "Typography", value: "Instrument Serif / Metropolis / Montserrat / IBM Plex Mono" },
+          { key: "Web Stack", value: "Next.js 15.3 / React 19 / NestJS 11 / PostgreSQL" },
           { key: "Ecosystem", value: "MONOLITH — ORACLE Editorial" },
         ],
         metrics: {
@@ -848,6 +859,8 @@ export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
       closing: {
         label: "CONTINUE READING",
         heading: "Browse the written archive or explore shipped work.",
+        latestArticleLabel: "Latest article",
+        readLatestArticle: "Read latest article",
         readArticles: "Read articles",
         viewSeries: "View series",
         visitAether: "AETHER Portfolio",
