@@ -158,6 +158,110 @@ export interface OracleDictionary {
     errorMessage: string;
     errorRetry: string;
   };
+  aboutPage: {
+    metaTitle: string;
+    metaDescription: string;
+    ruler: {
+      hero: string;
+      manifesto: string;
+      pillars: string;
+      process: string;
+      author: string;
+      colophon: string;
+      closing: string;
+    };
+    hero: {
+      eyebrow: string;
+      metaTag: string;
+      titleMain: string;
+      titleAccent: string;
+      summary: string;
+      ctaPrimary: string;
+      ctaSecondary: string;
+      bottomLeft: string;
+      bottomRight: string;
+      monolithAria: string;
+    };
+    manifesto: {
+      sectionNumber: string;
+      label: string;
+      lines: {
+        prefix: string;
+        keyword: string;
+        suffix: string;
+      }[];
+    };
+    pillars: {
+      sectionNumber: string;
+      label: string;
+      heading: string;
+      articlesLabel: string;
+      seriesLabel: string;
+      unavailableLabel: string;
+      emptyNotice: string;
+      errorNotice: string;
+      items: {
+        development: {
+          title: string;
+          description: string;
+        };
+        creativity: {
+          title: string;
+          description: string;
+        };
+      };
+    };
+    process: {
+      sectionNumber: string;
+      label: string;
+      heading: string;
+      steps: {
+        number: string;
+        title: string;
+        description: string;
+      }[];
+    };
+    author: {
+      sectionNumber: string;
+      label: string;
+      name: string;
+      role: string;
+      photoAlt: string;
+      photoPlaceholderLabel: string;
+      bio: string;
+      aetherLinkLabel: string;
+      aetherHref: string;
+    };
+    colophon: {
+      sectionNumber: string;
+      label: string;
+      heading: string;
+      specsLabel: string;
+      metricsLabel: string;
+      statsUnavailable: string;
+      specs: {
+        key: string;
+        value: string;
+      }[];
+      metrics: {
+        articles: string;
+        series: string;
+        topics: string;
+      };
+    };
+    closing: {
+      label: string;
+      heading: string;
+      readArticles: string;
+      viewSeries: string;
+      visitAether: string;
+    };
+    error: {
+      title: string;
+      message: string;
+      retry: string;
+    };
+  };
 }
 
 export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
@@ -318,6 +422,145 @@ export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
       errorMessage: "Terjadi gangguan saat mengambil data seri dari server. Silakan coba lagi.",
       errorRetry: "Coba lagi",
     },
+    aboutPage: {
+      metaTitle: "Tentang",
+      metaDescription:
+        "Masthead dan colophon ORACLE — publikasi catatan rekayasa, arsitektur sistem, dan proses desain oleh Kairoshi.",
+      ruler: {
+        hero: "Masthead",
+        manifesto: "01 Manifesto",
+        pillars: "02 Pilar",
+        process: "03 Proses",
+        author: "04 Penulis",
+        colophon: "05 Colophon",
+        closing: "Arsip",
+      },
+      hero: {
+        eyebrow: "TENTANG",
+        metaTag: "MASTHEAD & COLOPHON",
+        titleMain: "Catatan yang dibangun",
+        titleAccent: "untuk bertahan.",
+        summary:
+          "ORACLE adalah ruang publikasi tempat keputusan rekayasa, struktur sistem, dan proses desain didokumentasikan secara terbuka dan tenang.",
+        ctaPrimary: "Baca artikel",
+        ctaSecondary: "Lihat seri",
+        bottomLeft: "PUBLIKASI EDITORIAL",
+        bottomRight: "BAGIAN DARI MONOLITH",
+        monolithAria: "Ilustrasi monolit vertikal dengan celah cahaya aurora biru",
+      },
+      manifesto: {
+        sectionNumber: "01",
+        label: "MANIFESTO",
+        lines: [
+          {
+            prefix: "[PLACEHOLDER] Kami menulis bukan untuk mengejar ",
+            keyword: "kecepatan berita",
+            suffix: ", melainkan untuk merawat konteks teknis yang sering hilang setelah rilis.",
+          },
+          {
+            prefix: "Setiap keputusan arsitektur dan ",
+            keyword: "kompromi desain",
+            suffix: " dicatat saat alasannya masih jernih dan bisa diuji ulang.",
+          },
+          {
+            prefix: "Di antara kode yang berjalan dan ",
+            keyword: "pikiran yang terstruktur",
+            suffix: ", dokumentasi adalah bentuk penghormatan pada pembaca berikutnya.",
+          },
+        ],
+      },
+      pillars: {
+        sectionNumber: "02",
+        label: "PILAR",
+        heading: "Dua jalur utama tulisan.",
+        articlesLabel: "Artikel",
+        seriesLabel: "Seri",
+        unavailableLabel: "—",
+        emptyNotice: "Belum ada publikasi tercatat pada kategori ini.",
+        errorNotice: "Statistik API sedang tidak dapat dijangkau.",
+        items: {
+          development: {
+            title: "Development",
+            description:
+              "Catatan arsitektur, pola implementasi, debugging produksi, dan pelajaran dari membangun sistem nyata.",
+          },
+          creativity: {
+            title: "Creativity",
+            description:
+              "Eksplorasi tipografi, sistem grid, keputusan antarmuka, dan pemikiran visual di balik setiap produk.",
+          },
+        },
+      },
+      process: {
+        sectionNumber: "03",
+        label: "PROSES",
+        heading: "Dari pengamatan ke arsip.",
+        steps: [
+          {
+            number: "01",
+            title: "Amati",
+            description: "Menemukan masalah nyata, batas teknis, atau pola berulang di tengah pekerjaan.",
+          },
+          {
+            number: "02",
+            title: "Bangun",
+            description: "Menguji solusi langsung di kode atau tata letak hingga trade-off-nya terasa jelas.",
+          },
+          {
+            number: "03",
+            title: "Catat",
+            description: "Menyaring keputusan, diagram, dan angka penting ke dalam struktur tulisan yang ringkas.",
+          },
+          {
+            number: "04",
+            title: "Terbit",
+            description: "Dipublikasikan ke arsip ORACLE agar mudah dirujuk ulang oleh diri sendiri maupun pembaca lain.",
+          },
+        ],
+      },
+      author: {
+        sectionNumber: "04",
+        label: "PENULIS",
+        name: "Kairoshi",
+        role: "Software Engineer & Interface Designer",
+        photoAlt: "Potret penulis Kairoshi (placeholder)",
+        photoPlaceholderLabel: "PORTRAIT PLACEHOLDER",
+        bio: "[PLACEHOLDER] Kairoshi adalah pengembang dan perancang antarmuka yang membangun sistem web dengan pendekatan arsitektur yang terukur. Fokus utamanya berada di persimpangan antara rekayasa frontend, sistem desain modular, dan backend yang mudah dirawat. ORACLE menjadi catatan kerja terbuka dari proyek dan eksperimen yang ia bangun.",
+        aetherLinkLabel: "AETHER Portfolio",
+        aetherHref: "https://kairoshi.dev",
+      },
+      colophon: {
+        sectionNumber: "05",
+        label: "COLOPHON",
+        heading: "Spesifikasi & indeks arsip.",
+        specsLabel: "LINGKUNGAN PUBLIKASI",
+        metricsLabel: "STATISTIK ARSIP",
+        statsUnavailable: "Data statistik sementara tidak tersedia.",
+        specs: [
+          { key: "Tipografi", value: "ZZZ Display / Instrument Serif / Metropolis / IBM Plex Mono" },
+          { key: "Stack Web", value: "Next.js 15 / React 19 / NestJS / PostgreSQL" },
+          { key: "Mulai Diterbitkan", value: "Desember 2025 [Placeholder]" },
+          { key: "Ekosistem", value: "MONOLITH — ORACLE Editorial" },
+        ],
+        metrics: {
+          articles: "Artikel Terbit",
+          series: "Seri Kurasi",
+          topics: "Topik Aktif",
+        },
+      },
+      closing: {
+        label: "LANJUTKAN MEMBACA",
+        heading: "Jelajahi arsip tulisan atau lihat karya terpasang.",
+        readArticles: "Baca artikel",
+        viewSeries: "Lihat seri",
+        visitAether: "AETHER Portfolio",
+      },
+      error: {
+        title: "Gagal memuat halaman Tentang",
+        message: "Terjadi gangguan saat menyiapkan data publikasi. Silakan coba muat ulang.",
+        retry: "Coba lagi",
+      },
+    },
   },
   en: {
     nav: {
@@ -475,6 +718,145 @@ export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
       errorTitle: "Failed to load series",
       errorMessage: "Something went wrong while fetching series data. Please try again.",
       errorRetry: "Try again",
+    },
+    aboutPage: {
+      metaTitle: "About",
+      metaDescription:
+        "Masthead and colophon of ORACLE — a publication of engineering notes, system architecture, and design process by Kairoshi.",
+      ruler: {
+        hero: "Masthead",
+        manifesto: "01 Manifesto",
+        pillars: "02 Pillars",
+        process: "03 Process",
+        author: "04 Author",
+        colophon: "05 Colophon",
+        closing: "Archive",
+      },
+      hero: {
+        eyebrow: "ABOUT",
+        metaTag: "MASTHEAD & COLOPHON",
+        titleMain: "Notes built",
+        titleAccent: "to endure.",
+        summary:
+          "ORACLE is an editorial publication where engineering decisions, system structure, and design process are documented openly and calmly.",
+        ctaPrimary: "Read articles",
+        ctaSecondary: "View series",
+        bottomLeft: "EDITORIAL PUBLICATION",
+        bottomRight: "PART OF MONOLITH",
+        monolithAria: "Abstract vertical monolith with slow blue aurora slit",
+      },
+      manifesto: {
+        sectionNumber: "01",
+        label: "MANIFESTO",
+        lines: [
+          {
+            prefix: "[PLACEHOLDER] We write not to chase ",
+            keyword: "news velocity",
+            suffix: ", but to preserve technical context that often fades right after release.",
+          },
+          {
+            prefix: "Every architectural choice and ",
+            keyword: "design tradeoff",
+            suffix: " is recorded while the reasoning is still sharp and verifiable.",
+          },
+          {
+            prefix: "Between running code and ",
+            keyword: "structured thought",
+            suffix: ", clear documentation is how we respect the next reader.",
+          },
+        ],
+      },
+      pillars: {
+        sectionNumber: "02",
+        label: "PILLARS",
+        heading: "Two core publishing tracks.",
+        articlesLabel: "Articles",
+        seriesLabel: "Series",
+        unavailableLabel: "—",
+        emptyNotice: "No publications recorded in this track yet.",
+        errorNotice: "API statistics are currently unreachable.",
+        items: {
+          development: {
+            title: "Development",
+            description:
+              "Architecture notes, implementation patterns, production debugging, and lessons from building real systems.",
+          },
+          creativity: {
+            title: "Creativity",
+            description:
+              "Typography studies, grid systems, interface decisions, and visual thinking behind every shipped product.",
+          },
+        },
+      },
+      process: {
+        sectionNumber: "03",
+        label: "PROCESS",
+        heading: "From observation to archive.",
+        steps: [
+          {
+            number: "01",
+            title: "Observe",
+            description: "Spot real constraints, recurring patterns, or friction in the middle of actual work.",
+          },
+          {
+            number: "02",
+            title: "Build",
+            description: "Test solutions directly in code or layout until the tradeoffs become concrete.",
+          },
+          {
+            number: "03",
+            title: "Record",
+            description: "Distill decisions, structure, and real metrics into concise, readable prose.",
+          },
+          {
+            number: "04",
+            title: "Publish",
+            description: "Release into the ORACLE archive as a durable reference for future work.",
+          },
+        ],
+      },
+      author: {
+        sectionNumber: "04",
+        label: "AUTHOR",
+        name: "Kairoshi",
+        role: "Software Engineer & Interface Designer",
+        photoAlt: "Author portrait of Kairoshi (placeholder)",
+        photoPlaceholderLabel: "PORTRAIT PLACEHOLDER",
+        bio: "[PLACEHOLDER] Kairoshi is a developer and interface designer building web systems with deliberate architectural structure. His focus sits at the intersection of frontend engineering, modular design systems, and maintainable backends. ORACLE serves as an open working log of the projects and studies he ships.",
+        aetherLinkLabel: "AETHER Portfolio",
+        aetherHref: "https://kairoshi.dev",
+      },
+      colophon: {
+        sectionNumber: "05",
+        label: "COLOPHON",
+        heading: "Specifications & archive index.",
+        specsLabel: "PUBLICATION STACK",
+        metricsLabel: "ARCHIVE METRICS",
+        statsUnavailable: "Archive metrics are temporarily unavailable.",
+        specs: [
+          { key: "Typography", value: "ZZZ Display / Instrument Serif / Metropolis / IBM Plex Mono" },
+          { key: "Web Stack", value: "Next.js 15 / React 19 / NestJS / PostgreSQL" },
+          { key: "Established", value: "December 2025 [Placeholder]" },
+          { key: "Ecosystem", value: "MONOLITH — ORACLE Editorial" },
+        ],
+        metrics: {
+          articles: "Published Articles",
+          series: "Curated Series",
+          topics: "Active Topics",
+        },
+      },
+      closing: {
+        label: "CONTINUE READING",
+        heading: "Browse the written archive or explore shipped work.",
+        readArticles: "Read articles",
+        viewSeries: "View series",
+        visitAether: "AETHER Portfolio",
+      },
+      error: {
+        title: "Failed to load About page",
+        message: "Something went wrong while preparing publication data. Please try again.",
+        retry: "Try again",
+      },
     },
   },
 };
