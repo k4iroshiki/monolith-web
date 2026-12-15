@@ -1,0 +1,57 @@
+.wrapper {
+  min-height: 60vh;
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3.25rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1rem;
+  border-left: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  background-color: var(--color-bg-canvas);
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--color-danger);
+}
+
+.title {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.message {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+  max-width: 48ch;
+}
+
+.retryBtn {
+  margin-top: 0.5rem;
+  min-height: 44px;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-accent);
+  color: var(--color-text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  transition: background-color 150ms ease-out;
+}
+
+.retryBtn:hover,
+.retryBtn:focus-visible {
+  background-color: var(--color-accent-hover);
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  .wrapper {
+    border-left: none;
+    padding-inline: 1.25rem;
+  }
+}
