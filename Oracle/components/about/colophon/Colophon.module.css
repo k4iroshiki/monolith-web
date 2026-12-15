@@ -1,0 +1,169 @@
+.section {
+  position: relative;
+  width: 100%;
+}
+
+.rail {
+  width: 100%;
+  background-color: var(--color-bg-canvas);
+  border-left: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
+.headerCell {
+  padding: clamp(2.25rem, 4.5vw, 3.5rem) clamp(1.5rem, 4vw, 3.25rem) 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sectionMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sectionNumber {
+  color: var(--color-accent-text);
+}
+
+.sectionLabel {
+  color: var(--color-text-secondary);
+}
+
+.heading {
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1px 0.85fr;
+}
+
+.specsCell,
+.metricsCell {
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.subLabel {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent-soft);
+}
+
+.specsList {
+  display: flex;
+  flex-direction: column;
+}
+
+.specRow {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 1rem;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text-primary) 10%, transparent);
+  font-size: 0.8125rem;
+}
+
+.specRow:last-child {
+  border-bottom: none;
+}
+
+.specKey {
+  color: var(--color-text-muted);
+}
+
+.specValue {
+  color: var(--color-text-primary);
+}
+
+.verticalDivider {
+  height: 100%;
+}
+
+.metricsHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.errorTag {
+  font-size: 0.75rem;
+  color: var(--color-danger);
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.metricCard {
+  padding: 1.25rem;
+  background-color: var(--color-bg-subtle);
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 10%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.metricValue {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-text-primary);
+}
+
+.metricLabel {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .verticalDivider {
+    display: none;
+  }
+
+  .metricsCell {
+    border-top: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  }
+}
+
+@media (max-width: 640px) {
+  .rail {
+    border-left: none;
+  }
+
+  .headerCell,
+  .specsCell,
+  .metricsCell {
+    padding-inline: 1.25rem;
+  }
+
+  .specRow {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .metricsGrid {
+    grid-template-columns: 1fr;
+  }
+}
