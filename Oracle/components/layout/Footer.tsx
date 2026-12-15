@@ -7,19 +7,6 @@ import { GridLine } from "./grid/GridLine";
 import { useOracleTranslation } from "@/components/providers/LanguageProvider";
 import styles from "./Footer.module.css";
 
-const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Articles", href: "/articles" },
-  { label: "Series", href: "/series" },
-  { label: "About", href: "/about" },
-];
-
-const TOPIC_LINKS = [
-  { label: "Development", href: "/articles?category=development" },
-  { label: "Creativity", href: "/articles?category=creativity" },
-  { label: "Series Archive", href: "/series" },
-];
-
 const SOCIAL_ITEMS = [
   { label: "GitHub", icon: Github, href: "https://github.com/yourhandle" },
   { label: "LinkedIn", icon: Linkedin, href: "https://linkedin.com/in/yourhandle" },
@@ -28,17 +15,31 @@ const SOCIAL_ITEMS = [
 
 export function BlogFooter() {
   const { t } = useOracleTranslation();
+  const f = t.footer;
   const year = new Date().getFullYear();
 
+  const navLinks = [
+    { label: t.nav.home, href: "/" },
+    { label: t.nav.articles, href: "/articles" },
+    { label: t.nav.series, href: "/series" },
+    { label: t.nav.about, href: "/about" },
+  ];
+
+  const topicLinks = [
+    { label: t.nav.development, href: "/articles?category=development" },
+    { label: t.nav.creativity, href: "/articles?category=creativity" },
+    { label: f.seriesArchive, href: "/series" },
+  ];
+
   return (
-    <footer className={styles.footer} aria-label="Site footer">
+    <footer className={styles.footer} aria-label="ORACLE Footer">
       <div className={styles.rail}>
         <GridLine orientation="horizontal" origin="left" />
 
         <div className={styles.grid}>
           {/* Cell 1: Brand + Aether link */}
           <div className={`${styles.cell} ${styles.cellBorderRight}`}>
-            <Link href="/" aria-label="ORACLE Home">
+            <Link href="/" aria-label={`ORACLE — ${t.nav.home}`}>
               <Image
                 src="/assets/logo/Oracle - Logo - Light.svg"
                 alt="ORACLE"
@@ -47,29 +48,28 @@ export function BlogFooter() {
                 className={styles.brandLogo}
               />
             </Link>
-            <p className={styles.tagline}>
-              Public engineering journal &amp; personal notes from Kairoshi —
-              written slowly, documented in the open.
-            </p>
+            <p className={styles.tagline}>{f.tagline}</p>
             <a
               href="https://kairoshi.dev"
               target="_blank"
               rel="noopener noreferrer"
               className={`${styles.aetherLink} font-mono`}
             >
-              <span>Visit AETHER Portfolio</span>
+              <span>{f.visitAether}</span>
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </div>
 
           {/* Cell 2: Navigation */}
           <nav
-            aria-label="Footer navigation"
+            aria-label={f.navigationHeading}
             className={`${styles.cell} ${styles.cellBorderRight}`}
           >
-            <span className={`${styles.colHeading} font-mono`}>Navigation</span>
+            <span className={`${styles.colHeading} font-mono`}>
+              {f.navigationHeading}
+            </span>
             <ul className={styles.linkList}>
-              {NAV_LINKS.map((link) => (
+              {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={styles.linkItem}>
                     {link.label}
@@ -81,9 +81,11 @@ export function BlogFooter() {
 
           {/* Cell 3: Topics + Socials */}
           <div className={styles.cell}>
-            <span className={`${styles.colHeading} font-mono`}>Topics &amp; Social</span>
+            <span className={`${styles.colHeading} font-mono`}>
+              {f.topicsHeading}
+            </span>
             <ul className={styles.linkList}>
-              {TOPIC_LINKS.map((link) => (
+              {topicLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={styles.linkItem}>
                     {link.label}
@@ -92,7 +94,7 @@ export function BlogFooter() {
               ))}
             </ul>
 
-            <div className={styles.socialRow} aria-label="Social links">
+            <div className={styles.socialRow} aria-label={f.topicsHeading}>
               {SOCIAL_ITEMS.map((social) => {
                 const Icon = social.icon;
                 return (
@@ -116,7 +118,7 @@ export function BlogFooter() {
 
         <div className={`${styles.bottomBar} font-mono`}>
           <span>&copy; {year} k4iroshiki — ORACLE / MONOLITH PROJECT</span>
-          <span>Editorial Knowledge Base</span>
+          <span>{f.subtitle}</span>
         </div>
       </div>
     </footer>
