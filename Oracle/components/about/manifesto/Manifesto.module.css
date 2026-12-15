@@ -4,16 +4,43 @@
 }
 
 .rail {
+  position: relative;
   width: 100%;
   background-color: var(--color-bg-canvas);
   border-left: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  overflow: hidden;
 }
 
-.inner {
-  padding: clamp(3rem, 6vw, 5.5rem) clamp(1.5rem, 4vw, 3.25rem);
+/* Full-section background ASCII layer fading to left so prose stays clean */
+.asciiBackdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.18) 38%,
+    black 72%
+  );
+}
+
+.asciiCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.proseColumn {
+  padding: clamp(3.5rem, 7vw, 6rem) clamp(1.5rem, 4vw, 3.25rem);
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 2.25rem;
 }
 
 .sectionHeader {
@@ -38,15 +65,19 @@
 .statementList {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 2rem;
   max-width: 44ch;
 }
 
 .statementLine {
   font-size: clamp(1.25rem, 2.2vw, 1.75rem);
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--color-text-secondary);
   font-weight: 400;
+}
+
+.word {
+  transition: color 150ms ease-out;
 }
 
 .keyword {
@@ -54,12 +85,46 @@
   font-weight: 600;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .word:hover {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--color-text-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .word,
+  .word:hover {
+    color: inherit;
+    -webkit-text-stroke: 0;
+    transition: none;
+  }
+
+  .keyword,
+  .keyword:hover {
+    color: var(--color-text-primary);
+    -webkit-text-stroke: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .asciiBackdrop {
+    inset: auto 0 0 0;
+    height: 84px;
+    mask-image: linear-gradient(180deg, transparent 0%, black 45%);
+  }
+
+  .proseColumn {
+    padding: 2.5rem 1.5rem 6rem;
+  }
+}
+
 @media (max-width: 640px) {
   .rail {
     border-left: none;
   }
 
-  .inner {
-    padding: 2.5rem 1.25rem;
+  .proseColumn {
+    padding: 2.5rem 1.25rem 6rem;
   }
 }
