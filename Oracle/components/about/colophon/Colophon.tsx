@@ -10,6 +10,7 @@ export interface ColophonStats {
   totalArticles: number | null;
   totalSeries: number | null;
   totalTopics: number | null;
+  firstPublishedDate: string | null;
   hasError?: boolean;
 }
 
@@ -68,6 +69,14 @@ export function Colophon({ stats }: ColophonProps) {
   const { t } = useOracleTranslation();
   const c = t.aboutPage.colophon;
 
+  const specsWithDate = [
+    ...c.specs,
+    {
+      key: c.establishedKey,
+      value: stats.firstPublishedDate ?? c.establishedUnavailable,
+    },
+  ];
+
   const metrics = [
     { key: "articles", label: c.metrics.articles, value: stats.totalArticles },
     { key: "series", label: c.metrics.series, value: stats.totalSeries },
@@ -94,12 +103,32 @@ export function Colophon({ stats }: ColophonProps) {
           <div className={styles.specsCell}>
             <span className={`${styles.subLabel} font-mono`}>{c.specsLabel}</span>
             <dl className={`${styles.specsList} font-mono`}>
-              {c.specs.map((item) => (
-                <div key={item.key} className={styles.specRow}>
-                  <dt className={styles.specKey}>{item.key}</dt>
-                  <dd className={styles.specValue}>{item.value}</dd>
-                </div>
-              ))}
+              {specsWithDate.map((item) => {
+                const parts = item.value.split(" / ");
+                return (
+                  <div key={item.key} className={styles.specRow}>
+                    <dt className={styles.specKey}>{item.key}</dt>
+                    <dd className={styles.specValue}>
+                      {parts.length > 1 ? (
+                        <span className={styles.specParts}>
+                          {parts.map((part, idx) => (
+                            <span key={part} className={styles.specPart}>
+                              {part}
+                              {idx < parts.length - 1 && (
+                                <span className={styles.specSep} aria-hidden="true">
+                                  /
+                                </span>
+                              )}
+                            </span>
+                          ))}
+                        </span>
+                      ) : (
+                        item.value
+                      )}
+                    </dd>
+                  </div>
+                );
+              })}
             </dl>
           </div>
 

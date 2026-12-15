@@ -87,6 +87,23 @@
   color: var(--color-text-primary);
 }
 
+.specParts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+
+.specPart {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.specSep {
+  color: var(--color-text-muted);
+}
+
 .verticalDivider {
   height: 100%;
 }
