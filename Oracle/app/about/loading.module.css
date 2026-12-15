@@ -1,0 +1,117 @@
+.heroSkeleton {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  min-height: 520px;
+  border-left: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
+.leftSkeleton {
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 4vw, 3.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  border-right: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
+.rightSkeleton {
+  margin: 1.5rem;
+  min-height: 360px;
+  background-color: var(--color-bg-surface);
+  clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 32px, 100% 100%, 0 100%);
+  animation: pulseOpacity 1.8s ease-in-out infinite;
+}
+
+.sectionSkeleton {
+  padding: 3rem clamp(1.5rem, 4vw, 3.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-left: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
+.pillarsSkeleton {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-left: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
+.pillarBox {
+  min-height: 220px;
+  margin: 1.5rem;
+  background-color: var(--color-bg-surface);
+  animation: pulseOpacity 1.8s ease-in-out infinite;
+}
+
+.ctaSkeletonRow {
+  display: flex;
+  gap: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+.bar {
+  background-color: var(--color-bg-elevated);
+  animation: pulseOpacity 1.8s ease-in-out infinite;
+}
+
+.barShort {
+  width: 120px;
+  height: 14px;
+}
+
+.barTitle {
+  width: 78%;
+  height: 44px;
+}
+
+.barTitleSm {
+  width: 54%;
+  height: 44px;
+}
+
+.barBody {
+  width: 88%;
+  height: 18px;
+}
+
+.barBtn {
+  width: 140px;
+  height: 44px;
+}
+
+@keyframes pulseOpacity {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@media (max-width: 960px) {
+  .heroSkeleton {
+    grid-template-columns: 1fr;
+  }
+
+  .leftSkeleton {
+    border-right: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  }
+}
+
+@media (max-width: 768px) {
+  .pillarsSkeleton {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rightSkeleton,
+  .pillarBox,
+  .bar {
+    animation: none;
+  }
+}
