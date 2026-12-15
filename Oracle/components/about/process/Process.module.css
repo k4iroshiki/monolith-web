@@ -1,0 +1,127 @@
+.section {
+  position: relative;
+  width: 100%;
+}
+
+.rail {
+  width: 100%;
+  background-color: var(--color-bg-canvas);
+  border-left: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
+.headerCell {
+  padding: clamp(2.25rem, 4.5vw, 3.5rem) clamp(1.5rem, 4vw, 3.25rem) 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sectionMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sectionNumber {
+  color: var(--color-accent-text);
+}
+
+.sectionLabel {
+  color: var(--color-text-secondary);
+}
+
+.heading {
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.stepsGrid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stepWrapper {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+.stepCell {
+  flex: 1;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: background-color 150ms ease-out;
+}
+
+.stepCell:hover {
+  background-color: var(--color-bg-subtle);
+}
+
+.stepNumber {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--color-accent-soft);
+}
+
+.stepTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.stepDesc {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.verticalDivider {
+  height: 100%;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .stepsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stepWrapper:nth-child(2n) .verticalDivider {
+    display: none;
+  }
+
+  .stepWrapper:nth-child(n + 3) {
+    border-top: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  }
+}
+
+@media (max-width: 640px) {
+  .rail {
+    border-left: none;
+  }
+
+  .headerCell,
+  .stepCell {
+    padding-inline: 1.25rem;
+  }
+
+  .stepsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .verticalDivider {
+    display: none;
+  }
+
+  .stepWrapper + .stepWrapper {
+    border-top: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  }
+}
