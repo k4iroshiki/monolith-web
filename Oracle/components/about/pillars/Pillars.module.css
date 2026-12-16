@@ -179,6 +179,24 @@
   opacity: 1;
 }
 
+/* Scrim keeps pillar text readable over the animated grid */
+.devCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--color-bg-deep) 38%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease-out;
+  z-index: 1;
+}
+
+.devCard:hover::before,
+.devCard:focus-within::before,
+.devCardActive::before {
+  opacity: 1;
+}
+
 /* ── Creativity: aurora gradient border + pointer drag selection ─────────── */
 .creativityCard::before {
   content: "";
@@ -288,6 +306,10 @@
   }
 
   .devCanvas {
+    transition: none;
+  }
+
+  .devCard::before {
     transition: none;
   }
 }

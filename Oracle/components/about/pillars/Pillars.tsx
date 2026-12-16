@@ -59,7 +59,7 @@ function DevelopmentCanvasGrid({ active }: { active: boolean }) {
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const level = cells[r * cols + c] ?? 0;
-          ctx.globalAlpha = level === 0 ? 0.14 : 0.18 + level * 0.14;
+          ctx.globalAlpha = level === 0 ? 0.1 : 0.12 + level * 0.1;
           ctx.fillStyle = levels[level] ?? levels[0];
           ctx.fillRect(c * GRID_STEP, r * GRID_STEP, CELL_SIZE, CELL_SIZE);
         }
@@ -310,7 +310,7 @@ export function Pillars({ stats }: PillarsProps) {
           {/* Development Pillar */}
           <div className={styles.columnWrapper}>
             <motion.article
-              className={`${styles.pillarCard} ${styles.devCard}`}
+              className={`${styles.pillarCard} ${styles.devCard} ${devActive ? styles.devCardActive : ""}`}
               onMouseEnter={() => setDevHovered(true)}
               onMouseLeave={() => setDevHovered(false)}
               onFocus={() => setDevHovered(true)}
