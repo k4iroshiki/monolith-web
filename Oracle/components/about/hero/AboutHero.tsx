@@ -5,6 +5,7 @@ import { ArrowDown } from "lucide-react";
 import { GridLine } from "@/components/layout/grid/GridLine";
 import { SplitText, WordReveal } from "@/components/motion/SplitText";
 import { useOracleTranslation } from "@/components/providers/LanguageProvider";
+import { HeroSigil } from "./HeroSigil";
 import styles from "./AboutHero.module.css";
 
 export function AboutHero() {
@@ -32,7 +33,8 @@ export function AboutHero() {
           <GridLine orientation="horizontal" origin="left" delay={0.05} className={styles.litLine} />
 
           <div className={styles.mainCell}>
-            <div className={styles.bottomLeftContent}>
+            <div className={styles.columns}>
+              <div className={styles.bottomLeftContent}>
               <h1 id="about-hero-heading" className={styles.headline}>
                 <SplitText
                   as="span"
@@ -66,6 +68,11 @@ export function AboutHero() {
                   <ArrowDown size={14} aria-hidden="true" />
                 </a>
               </motion.div>
+              </div>
+
+              <div className={styles.sigilPanel}>
+                <HeroSigil />
+              </div>
             </div>
           </div>
 
