@@ -65,11 +65,11 @@ export function Manifesto() {
 
   const [hoveredIdx, setHoveredIdx] = useState<LineIndex | null>(null);
   const [scrollIdx, setScrollIdx] = useState<LineIndex>(0);
-  const [glow, setGlow] = useState<{ line: LineIndex; x: number } | null>(null);
   const [rail, setRail] = useState<{ top: number; height: number } | null>(null);
 
   const listRef = useRef<HTMLDivElement | null>(null);
   const lineRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const glowRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
   useEffect(() => {
     const els = lineRefs.current.filter(Boolean) as HTMLDivElement[];
@@ -111,6 +111,14 @@ export function Manifesto() {
   }, [hoveredIdx, measureRail]);
 
   const activeMode: LineIndex = hoveredIdx ?? scrollIdx;
+
+  const moveGlow = (idx: LineIndex, clientX: number, target: HTMLElement) => {
+    const glowEl = glowRefs.current[idx];
+    if (!glowEl) return;
+    const rect = target.getBoundingClientRect();
+    const localX = clientX - rect.left;
+    glowEl.style.transform = `translateX(${localX - GLOW_WIDTH_PX / 2}px)`;
+  };
 
   return (
     <section id="manifesto" className={styles.section} aria-labelledby="manifesto-heading">
@@ -155,15 +163,14 @@ export function Manifesto() {
                     }}
                     data-para-index={idx}
                     className={shellClass}
-                    onMouseEnter={() => setHoveredIdx(idx)}
-                    onMouseLeave={() => {
-                      setHoveredIdx(null);
-                      setGlow(null);
+                    onMouseEnter={(event) => {
+                      setHoveredIdx(idx);
+                      moveGlow(idx, event.clientX, event.currentTarget);
                     }}
-                    onMouseMove={(event) => {
-                      const rect = event.currentTarget.getBoundingClientRect();
-                      setGlow({ line: idx, x: event.clientX - rect.left });
-                    }}
+                    onMouseLeave={() => setHoveredIdx(null)}
+                    onMouseMove={(event) =>
+                      moveGlow(idx, event.clientX, event.currentTarget)
+                    }
                     initial={prefersReduced ? false : { opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: "some" }}
@@ -173,15 +180,13 @@ export function Manifesto() {
                       ease: [0.16, 1, 0.3, 1],
                     }}
                   >
-                    {isActive && glow && glow.line === idx ? (
-                      <span
-                        className={styles.lineGlow}
-                        aria-hidden="true"
-                        style={{
-                          transform: `translateX(${glow.x - GLOW_WIDTH_PX / 2}px)`,
-                        }}
-                      />
-                    ) : null}
+                    <span
+                      ref={(el) => {
+                        glowRefs.current[idx] = el;
+                      }}
+                      className={styles.lineGlow}
+                      aria-hidden="true"
+                    />
 
                     <span className={`${styles.lineIndex} font-mono`}>
                       {`0${idx + 1}`}
