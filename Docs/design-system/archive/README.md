@@ -8,4 +8,4 @@
 **Aturan:** dokumen di sini HANYA historis. Jangan dijadikan acuan desain —
 banyak nilainya (aksen Slate Indigo, `bg-muted #27272A`, komentar Blog,
 split-view panel, badge `RESOLVED`/`ONGOING` di Client) sudah tidak cocok
-dengan kode. Kontradiksi tercatat di `../TODO-KONFIRMASI.md`.
+dengan kode. Kontradiksi tidak dipakai sebagai acuan; arah resmi ada di dokumen aktif di atas.
