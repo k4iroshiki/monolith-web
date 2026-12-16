@@ -1,99 +1,125 @@
-# AGENTS.md — KairoshiPortfolio
+# AGENTS.md — MONOLITH
 
-Instruksi ini dibaca otomatis oleh AI coding agent (Antigravity, Claude Code, dll) sebelum mulai bekerja di project ini. Isinya ringkas dan mengarah ke dokumen detail di `Docs/` bila perlu konteks lebih dalam.
+File ini dibaca otomatis oleh AI coding agent sebelum bekerja. Isinya sengaja tipis:
+aturan keras + router. Detail ada di `Docs/`. Jangan menyalin isi dokumen lain ke sini.
+
+Bahasa kerja: Indonesia. Istilah teknis tetap bahasa Inggris.
 
 ---
 
-## 1. Gambaran Besar
+## 1. Gambaran Proyek
 
-KairoshiPortfolio adalah monorepo **npm workspaces** (bukan Turborepo/Nx) berisi tiga aplikasi web, satu REST API terpusat, dan satu shared package UI:
+Monorepo **npm workspaces** (bukan Turborepo/Nx) berisi tiga web app, satu REST API,
+dan satu shared package.
 
-| Workspace | Framework | Peran |
+| Nama | Peran | Karakter desain |
 |---|---|---|
-| `Aether` | Next.js 15.3.3 | Portofolio publik pengembang (Showcase Development & Design, Three.js, Contact) |
-| `Atlas` | Next.js 15.3.3 | Dashboard manajemen internal (Artikel, Kontak, Laporan Bug, Proyek) |
-| `Oracle` | Next.js 15.3.3 | Web artikel/blog teknis mandiri (Markdown, Dynamic TOC, ISR) |
-| `Server` | NestJS 11.1.3 | API terpusat (Auth, JWT Redis, Endpoints CRUD, Cloudinary CDN, Nodemailer) |
-| `Packages/ui` | React 19 / TS | Shared UI component library (`@kairoshi/ui`) |
-| `Database` | Prisma + PostgreSQL | Skema database terpusat & migrasi (**bukan workspace npm**, dipakai via `Server`) |
+| **ATLAS** | Dashboard admin | Technical grid |
+| **ORACLE** | Web publik: artikel blog dan kabar pribadi | Editorial, industrial Swiss modern. Efek secukupnya, tidak padat elemen |
+| **AETHER** | Portfolio pribadi | Cinematic technical. Efek lebih kaya diizinkan di sini saja |
+| `Server` | NestJS, API terpusat | - |
+| `Packages/*` | Shared UI, token, font | - |
+| `Database` | Prisma + PostgreSQL (bukan workspace npm) | - |
 
-**Aturan arsitektur yang wajib dipatuhi:**
-- **Oracle dan Aether TIDAK PERNAH connect ke database secara langsung.** Semua data diambil lewat endpoint di `Server`.
-- **Atlas beroperasi di workspace mandiri `Atlas`**, terhubung ke `Server` melalui Server Actions dan otentikasi Bearer JWT.
-- Root `package.json` mengatur workspaces: `["Aether", "Server", "Oracle", "Atlas", "Packages/ui"]`. Nama folder **case-sensitive** di Docker/Linux — jangan pernah rename folder tanpa update di `workspaces` array dan semua path terkait (`docker-compose.yml`, Dockerfile, dsb).
-- **Dokumentasi Terstruktur Tersedia di `Docs/`:**
-  - 🏛️ **Arsitektur Sistem & Data Flow:** [`Docs/architecture/OVERVIEW.md`](Docs/architecture/OVERVIEW.md)
-  - 🗄️ **Skema Database & Redis:** [`Docs/database/SCHEMA.md`](Docs/database/SCHEMA.md)
-  - 🔌 **Spesifikasi REST API:** [`Docs/api/SPECIFICATION.md`](Docs/api/SPECIFICATION.md)
-  - 🚢 **Deployment & Docker:** [`Docs/deployment/DEPLOYMENT.md`](Docs/deployment/DEPLOYMENT.md)
-  - 🌿 **Git Workflow & Branching:** [`Docs/git/WORKFLOW.md`](Docs/git/WORKFLOW.md)
-  - 🎨 **Design System (modular):** mulai dari [`Docs/design-system/README.md`](Docs/design-system/README.md) — principles, foundations/tokens, motion, components, pages, copywriting, decisions, plus [`TODO-KONFIRMASI.md`](Docs/design-system/TODO-KONFIRMASI.md) (pertanyaan terbuka untuk user, jangan diselesaikan agent). Dokumen lama (`DESIGN.md`, `DESIGN-SYSTEM.md`) diarsipkan di `Docs/design-system/archive/` dan tidak lagi jadi acuan.
+> Nama folder workspace di disk bisa berbeda dari nama di atas. Cek `package.json`
+> root (`workspaces`) sebelum membuat path. Folder bersifat case-sensitive di Docker/Linux.
+
+Palet global: charcoal + electric blue/cyan. Font: ZZZ, Manrope, Cormorant Garamond,
+IBM Plex Mono (aset global di `Packages/`). Nilai token **hanya** dari file token, bukan dari dokumen ini.
 
 ---
 
-## 2. Konvensi Styling — WAJIB DIIKUTI
+## 2. Aturan Keras (jangan dilanggar tanpa konfirmasi eksplisit user)
 
-Ini keputusan sudah final, jangan diubah tanpa konfirmasi eksplisit dari user:
-
-- **Tailwind v4 HANYA dipakai untuk token warna & tipografi dasar** (`text-white`, `bg-[#111216]`, ukuran teks, font weight). Tidak ada `tailwind.config.js`/`.ts` — Tailwind v4 cukup lewat `postcss.config.mjs` + `@tailwindcss/postcss`.
-- **Semua layout, spacing custom, posisi, animasi/transform, breakpoint custom pakai CSS Modules** (`*.module.css`), bukan utility class Tailwind. Alasan: lebih mudah di-maintain untuk kasus non-standar (lihat contoh nyata di `Aether/.../Hero.module.css`, pakai `clamp()`, `translateY()`, dll).
-- Jangan campur pola sembarangan — kalau ragu apakah sesuatu masuk "token" atau "layout", defaultkan ke CSS Modules kecuali itu murni warna/ukuran teks/font weight.
-
-### Warna & tipografi
-
-Arah resmi adalah **MONOLITH** (electric blue, satu palet global). Lihat [`Docs/design-system/foundations/tokens.md`](Docs/design-system/foundations/tokens.md) dan [`typography.md`](Docs/design-system/foundations/typography.md).
-
-Kode masih memakai token lama sampai migrasi di [`Docs/design-system/ROADMAP.md`](Docs/design-system/ROADMAP.md) selesai. Jangan menambah hex baru atau pemakaian oranye prima baru.
-
----
-
-## 3. Motion / Animasi
-
-- **Framer Motion** — animasi berbasis komponen React dengan state (dropdown navbar, entrance/exit panel, hover micro-interaction).
-- **GSAP** — hanya untuk timeline/scroll-linked kompleks yang tidak terikat lifecycle React murni.
-- **CSS native transition** — micro-interaction ringan (hover border, underline).
-
-Pola `AnimatePresence` dengan hover delay (`setTimeout` ~150ms sebelum close) dan `padding-top` sebagai jembatan hover (bukan `margin-top`) adalah konvensi resmi untuk dropdown/popover.
+1. Web publik (ORACLE, AETHER) **tidak pernah** connect langsung ke database. Semua lewat `Server`.
+2. **Warna selalu dari token.** Dilarang hardcode hex/rgb di komponen.
+3. Tailwind v4 hanya untuk token warna dan tipografi dasar. Layout, spacing custom,
+   posisi, animasi, breakpoint custom memakai **CSS Modules**. Ragu? Default CSS Modules.
+4. Jangan rename folder workspace tanpa update `workspaces`, `docker-compose.yml`, dan Dockerfile.
+5. Versi Next.js/React/Tailwind harus sama di semua workspace.
+6. Jangan menyelesaikan item di `Docs/design-system/TODO-KONFIRMASI.md` sendiri.
+   Kontradiksi dicatat, bukan dipilih sepihak.
+7. Jangan menambah efek/kepadatan visual di ORACLE di luar yang diminta.
+   Efek kaya hanya untuk AETHER.
 
 ---
 
-## 4. Oracle & On-Demand Revalidation
+## 3. Alur Wajib
 
-- Aether (Projects) sekarang **hanya punya 2 kategori**: Development dan Design. "Reports" sudah sengaja dihapus dari variant kartu Aether.
-- Oracle adalah aplikasi mandiri dengan layout dan On-Demand ISR.
-- Saat ada perubahan artikel di `Atlas`, `Server` otomatis memanggil webhook `POST /api/revalidate` ke `Oracle` dengan header otentikasi `REVALIDATE_SECRET`, memicu `revalidateTag('posts')`, `revalidateTag('post:slug')`, dan `revalidateTag('tags')`.
-
----
-
-## 5. Database (Prisma & Redis)
-
-- Schema: `Database/prisma/schema.prisma` (lengkap dengan model `User`, `Project`, `Contact`, `Report`, `Post`, dan `Tag`).
-- Skrip root: `npm run db:generate`, `npm run db:migrate`, `npm run db:push`, `npm run db:seed`, `npm run db:studio`, `npm run db:reset`.
-- Redis digunakan untuk session token rotation (`refresh:<userId>`), password reset verification code (`reset:code:<email>`), dan HTTP response caching.
-- Dokumentasi lengkap model dan relasi ada di [`Docs/database/SCHEMA.md`](Docs/database/SCHEMA.md).
+1. Baca dokumen yang relevan (lihat router).
+2. **Kirim TODO dan tunggu konfirmasi** sebelum eksekusi. Detail: `docs/agents/workflow.md`.
+3. Eksekusi sesuai ruang lingkup yang disetujui.
+4. Verifikasi dengan `Docs/agents/done-checklist.md` sebelum menyatakan selesai.
 
 ---
 
-## 6. Autentikasi yang Telah Diterapkan
+## 4. Router
 
-- **Server (`Server/src/modules/auth`)**: Dual JWT Token (`accessToken` masa aktif 7 hari, `refreshToken` 30 hari di Redis). Dilengkapi endpoint registrasi, login, rotasi token, logout (revokasi token di Redis), profil, dan flow reset sandi via kode 6-digit email.
-- **Atlas (`Atlas/lib/auth.ts`)**: Server Actions memanggil `Server` dan menyimpan token dalam HttpOnly, Secure, SameSite=Lax cookie (`krs_admin_session` dan `krs_admin_refresh`). `middleware.ts` memproteksi rute dashboard internal.
-- Detail endpoint & flow ada di [`Docs/api/SPECIFICATION.md`](Docs/api/SPECIFICATION.md).
+| Pemicu | Baca |
+|---|---|
+| Input singkat atau belum jelas | `Docs/agents/prompt-expander.md` |
+| Mengubah visual apa pun | `Docs/design-system/README.md` (lalu ikuti urutan bacanya) |
+| Redesign satu halaman | `Docs/agents/templates/page-redesign.md` |
+| Revisi hasil sebelumnya | `Docs/agents/templates/revision.md` |
+| Komponen UI atau animasi | `Docs/agents/templates/ui-component.md` |
+| Fitur baru (FE/BE) | `Docs/agents/templates/feature-spec.md` |
+| Memilih skill | `Docs/agents/skills-routing.md` |
+| Sebelum menyatakan selesai | `Docs/agents/done-checklist.md` |
+| Butuh tahu posisi pekerjaan terkini | `Docs/agents/state/CURRENT.md` |
+| Butuh contoh format prompt | `Docs/agents/examples/` |
 
----
+## 5. Sumber Kebenaran
 
-## 7. Keputusan Arsitektur Terbaru (Final)
+Bila konflik: (1) kode yang berjalan dan file token, (2) `DECISIONS.md` dan file ini,
+(3) dokumen di `Docs/`. Selisih dicatat ke `TODO-KONFIRMASI.md`.
 
-- **Sistem Komentar Artikel Oracle Ditiadakan**: Oracle berfokus murni sebagai portal publikasi artikel teknis & engineering log tanpa sistem komentar. Komponen rail & panel komentar telah dihapus dari `Oracle`.
-- **i18n Eksklusif untuk Aether**: Multi-bahasa (`next-intl`) hanya diterapkan pada `Aether` (portofolio publik). `Oracle` saat ini beroperasi single-language tanpa `next-intl`.
-- **Penghapusan Total Reports di Aether**: Seluruh fungsi dan tipe `Report` pada `Aether` telah dibersihkan. Aether hanya berfokus pada showcase proyek `DEVELOPMENT` dan `DESIGN`.
-- **Docker Multi-Stage & Orkestrasi Lengkap**: Tersedia multi-stage Dockerfile di folder `Docker/` untuk `Server`, `Aether`, `Oracle`, dan `Atlas`, serta terorkestrasi penuh di `docker-compose.yml` dengan reverse proxy Nginx.
+# Code Writing & Clean Code Guidelines
 
----
+## Core Principles
 
-## 8. Yang TIDAK Boleh Dilakukan Agent Tanpa Konfirmasi
+Write clean, readable, and maintainable code. Prioritize clarity, consistency, and proper structure over unnecessary complexity or excessive explanations.
 
-- Menambahkan kembali "Reports" sebagai card variant di Aether (`cardVariants`, `intent`, dsb).
-- Membuat Oracle atau Aether connect langsung ke Prisma/PostgreSQL.
-- Mengubah versi Next.js/React/Tailwind di salah satu workspace tanpa menyamakan ke workspace lain.
-- Menambahkan tema HUD/militer/sci-fi ke elemen visual apapun (pelanggaran prinsip desain Kairoshi).
+## 1. Comments & Documentation
+
+- Avoid excessive or unnecessary comments in source code.
+- Do not add comments that simply describe what the code already makes obvious.
+- Do not explain every function, variable, condition, or statement through comments.
+- Only add comments when the logic is genuinely complex, non-obvious, or requires important context.
+- Use comments to explain **why something is done**, not merely **what the code does**.
+- Preserve existing meaningful comments and documentation.
+- Do not add redundant TODOs, decorative comments, or unnecessary section dividers.
+
+## 2. Code Structure & Readability
+
+- Maintain a clean, consistent, and logical code structure.
+- Follow the existing project architecture, naming conventions, and formatting standards.
+- Keep functions and components focused on a single responsibility.
+- Avoid unnecessarily long functions, deeply nested conditions, and excessive abstractions.
+- Separate concerns appropriately without overengineering.
+- Use meaningful and descriptive names for variables, functions, components, and files.
+- Maintain consistent indentation, spacing, and line breaks.
+- Group related logic together and separate unrelated responsibilities.
+- Avoid unnecessary one-liners when they reduce readability.
+
+## 3. Implementation Discipline
+
+- Prefer simple, efficient, and maintainable solutions.
+- Avoid duplicate code and unnecessary dependencies.
+- Do not introduce abstractions unless they provide practical value.
+- Avoid modifying unrelated code or changing existing behavior without a clear reason.
+- Reuse existing utilities, components, types, and project conventions whenever possible.
+- Keep the implementation proportional to the actual requirements.
+
+## 4. Final Quality Standard
+
+Before considering an implementation complete:
+
+- Ensure the code is properly formatted and easy to navigate.
+- Remove unnecessary comments, unused imports, variables, and dead code.
+- Check for duplicated logic and avoid unnecessary complexity.
+- Ensure naming and structure remain consistent with the project.
+- Verify that the implementation works as intended.
+
+## Final Rule
+
+**Write code that explains itself through its structure and naming. Keep comments minimal, meaningful, and intentional. Prioritize clean architecture, readability, and maintainability without overengineering.**
