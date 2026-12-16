@@ -117,7 +117,7 @@ export class SeriesService {
 
   private primaryRow(rows: SeriesPostRow[]): SeriesPostRow {
     const published = rows.find((r) =>
-      [PostStatus.ACTIVE, PostStatus.ONGOING, PostStatus.RESOLVED].includes(r.post.status as PostStatus),
+      ([PostStatus.ACTIVE, PostStatus.ONGOING, PostStatus.RESOLVED] as PostStatus[]).includes(r.post.status as PostStatus),
     );
     const pool = published ? [published] : rows;
     return [...pool].sort(
@@ -233,7 +233,7 @@ export class SeriesService {
 
     if (
       !series ||
-      ![PostStatus.ACTIVE, PostStatus.ONGOING, PostStatus.RESOLVED].includes(series.status as PostStatus)
+      !([PostStatus.ACTIVE, PostStatus.ONGOING, PostStatus.RESOLVED] as PostStatus[]).includes(series.status as PostStatus)
     ) {
       throw new ResourceNotFoundException('Series', slug);
     }

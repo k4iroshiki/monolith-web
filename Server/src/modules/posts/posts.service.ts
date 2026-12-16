@@ -505,8 +505,8 @@ export class PostsService {
     // Set publishedAt saat pertama kali artikel dipublikasikan
     const isBeingPublished =
       dto.status &&
-      [PostStatus.ACTIVE, PostStatus.ONGOING].includes(dto.status as PostStatus) &&
-      ![PostStatus.ACTIVE, PostStatus.ONGOING].includes(existing.status as PostStatus);
+      ([PostStatus.ACTIVE, PostStatus.ONGOING] as PostStatus[]).includes(dto.status as PostStatus) &&
+      !([PostStatus.ACTIVE, PostStatus.ONGOING] as PostStatus[]).includes(existing.status as PostStatus);
 
     // language & translationGroupId tidak bisa diubah lewat PATCH —
     // versi bahasa dibuat lewat POST dengan translationGroupId.
