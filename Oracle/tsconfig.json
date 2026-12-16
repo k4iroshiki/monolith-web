@@ -36,11 +36,6 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "references": [
-    {
-      "path": "../Packages/ui"
-    }
-  ],
   "exclude": [
     "node_modules"
   ]
