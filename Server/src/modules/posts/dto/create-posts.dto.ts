@@ -18,7 +18,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-import { PostCategory, PostStatus } from '@prisma/client';
+import { PostCategory, PostStatus, ContentLanguage } from '@prisma/client';
 
 export enum ResourceType {
   LIVE_DEMO     = 'LIVE_DEMO',
@@ -135,6 +135,23 @@ export class CreatePostDto {
   @IsOptional()
   @IsDateString()
   expectedDate?: string;
+
+  @ApiPropertyOptional({
+    description: 'Content language of this record (article language is bound to the record/slug, not to UI preferences)',
+    enum: ContentLanguage,
+    default: ContentLanguage.ID,
+  })
+  @IsOptional()
+  @IsEnum(ContentLanguage)
+  language?: ContentLanguage;
+
+  @ApiPropertyOptional({
+    description: 'Shared translation group id. Omit to start a new group; send an existing group id to add another language version of the same article.',
+    example: 'legacy-cm0abc123',
+  })
+  @IsOptional()
+  @IsString()
+  translationGroupId?: string;
 
   @ApiPropertyOptional({
     description: 'Tag slugs to attach to this post',
