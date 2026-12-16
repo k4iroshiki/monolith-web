@@ -72,7 +72,5 @@
     ".next",
     "out"
   ],
-  "references": [
-    { "path": "../Packages/ui" }
-  ]
+
 }
