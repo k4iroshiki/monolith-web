@@ -37,7 +37,7 @@ Mengontrol warna border dan hover shadow. Default: `surface`.
 | `reports` | ~~deprecated~~ — jangan dipakai di Aether |
 
 > `intent="reports"` masih ada di CSS tapi **tidak boleh dipakai di Aether**.
-> Reports adalah entitas Atlas internal. Lihat DECISIONS.md #6.
+> Reports adalah entitas Atlas internal.
 
 ## Prop: `layout`
 
