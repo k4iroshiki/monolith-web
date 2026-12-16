@@ -11,13 +11,13 @@ const STROKE_COLOR_TOKENS = [
   "--color-atmosphere",
 ];
 
-const STROKE_POINT_COUNT = 26;
+const STROKE_POINT_COUNT = 34;
 const STROKE_LIFE_MS = 7000;
-const STROKE_GROWTH = 0.55;
-const MAX_STROKES = 3;
-const SPAWN_INTERVAL_MS = 2100;
-const MAX_ALPHA = 0.45;
-const MAX_WIDTH = 5;
+const STROKE_GROWTH = 0.5;
+const MAX_STROKES = 5;
+const SPAWN_INTERVAL_MS = 1200;
+const MAX_ALPHA = 0.6;
+const MAX_WIDTH = 50;
 
 interface Stroke {
   points: { x: number; y: number }[];
@@ -55,8 +55,8 @@ function spawnStroke(
 ): Stroke | null {
   if (colors.length === 0) return null;
 
-  const marginX = rect.width * 0.14;
-  const marginY = rect.height * 0.14;
+  const marginX = rect.width * 0.04;
+  const marginY = rect.height * 0.04;
   const side = Math.floor(Math.random() * 4);
   let x: number;
   let y: number;
@@ -80,7 +80,7 @@ function spawnStroke(
     angle = (Math.random() - 0.5) * 1.2;
   }
 
-  const pathLength = Math.hypot(rect.width, rect.height) * (0.7 + Math.random() * 0.5);
+  const pathLength = Math.hypot(rect.width, rect.height) * (1.05 + Math.random() * 0.55);
   const segment = pathLength / STROKE_POINT_COUNT;
   const curveAmp = segment * (0.8 + Math.random() * 1.6);
   const curveFreq = 0.14 + Math.random() * 0.22;
@@ -99,8 +99,8 @@ function spawnStroke(
     bornAt: now,
     lifeMs: STROKE_LIFE_MS * (0.8 + Math.random() * 0.5),
     rgb: colors[Math.floor(Math.random() * colors.length)],
-    width: 1.4 + Math.random() * (MAX_WIDTH - 1.4),
-    alpha: 0.16 + Math.random() * (MAX_ALPHA - 0.16),
+    width: 2.6 + Math.random() * (MAX_WIDTH - 4.5),
+    alpha: 0.22 + Math.random() * (MAX_ALPHA - 0.22),
   };
 }
 
@@ -111,12 +111,11 @@ function seedStrokes(
   colors: { r: number; g: number; b: number }[],
   now: number,
 ): Stroke[] {
-  const strokes = [
+  const strokes = Array.from({ length: 3 }, () =>
     spawnStroke(rect, colors, now),
-    spawnStroke(rect, colors, now),
-  ].filter((stroke): stroke is Stroke => stroke !== null);
+  ).filter((stroke): stroke is Stroke => stroke !== null);
   strokes.forEach((stroke, index) => {
-    stroke.bornAt = now - stroke.lifeMs * (index === 0 ? 0.35 : 0.6);
+    stroke.bornAt = now - stroke.lifeMs * (0.2 + index * 0.2);
   });
   return strokes;
 }
