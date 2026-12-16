@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Layers, List } from "lucide-react";
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ChevronDown, ChevronLeft, ChevronRight, Layers, List } from "lucide-react";
 import { GridLine } from "@/components/layout/grid/GridLine";
 import { useOracleTranslation } from "@/components/providers/LanguageProvider";
 import type { PostSeriesContext } from "@/types/post";
@@ -17,10 +19,45 @@ export function SeriesNavigation({
   currentSlug,
 }: SeriesNavigationProps) {
   const { t } = useOracleTranslation();
+  const [open, setOpen] = useState(false);
+  const prefersReduced = useReducedMotion();
 
   const partLabel = t.articleDetail.seriesPartOf
     .replace("{current}", String(series.currentOrder))
     .replace("{total}", String(series.totalParts));
+
+  const partList = (
+    <ol id="series-part-list" className={styles.partList}>
+      {series.parts.map((part) => {
+        const isCurrent = part.slug === currentSlug;
+        return (
+          <li key={part.id} className={styles.partItem}>
+            {isCurrent ? (
+              <span
+                className={`${styles.partLink} ${styles.partCurrent}`}
+                aria-current="page"
+              >
+                <span className={`${styles.partOrder} font-mono`}>
+                  {String(part.order).padStart(2, "0")}
+                </span>
+                <span className={styles.partTitle}>{part.title}</span>
+                <span className={`${styles.partCurrentBadge} font-mono`}>
+                  {t.articleDetail.seriesReadingBadge}
+                </span>
+              </span>
+            ) : (
+              <Link href={`/articles/${part.slug}`} className={styles.partLink}>
+                <span className={`${styles.partOrder} font-mono`}>
+                  {String(part.order).padStart(2, "0")}
+                </span>
+                <span className={styles.partTitle}>{part.title}</span>
+              </Link>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  );
 
   const viewAllLabel = t.articleDetail.seriesViewAllParts.replace(
     "{total}",
@@ -102,47 +139,44 @@ export function SeriesNavigation({
           )}
         </div>
 
-        <details className={styles.playlist}>
-          <summary className={styles.playlistSummary}>
+        <div className={styles.playlist}>
+          <button
+            type="button"
+            className={styles.playlistSummary}
+            aria-expanded={open}
+            aria-controls="series-part-list"
+            onClick={() => setOpen((value) => !value)}
+          >
             <List size={14} aria-hidden="true" />
             <span className={`${styles.playlistSummaryText} font-mono`}>
               {viewAllLabel}
             </span>
-          </summary>
-          <ol className={styles.partList}>
-            {series.parts.map((part) => {
-              const isCurrent = part.slug === currentSlug;
-              return (
-                <li key={part.id} className={styles.partItem}>
-                  {isCurrent ? (
-                    <span
-                      className={`${styles.partLink} ${styles.partCurrent}`}
-                      aria-current="page"
-                    >
-                      <span className={`${styles.partOrder} font-mono`}>
-                        {String(part.order).padStart(2, "0")}
-                      </span>
-                      <span className={styles.partTitle}>{part.title}</span>
-                      <span className={`${styles.partCurrentBadge} font-mono`}>
-                        {t.articleDetail.seriesReadingBadge}
-                      </span>
-                    </span>
-                  ) : (
-                    <Link
-                      href={`/articles/${part.slug}`}
-                      className={styles.partLink}
-                    >
-                      <span className={`${styles.partOrder} font-mono`}>
-                        {String(part.order).padStart(2, "0")}
-                      </span>
-                      <span className={styles.partTitle}>{part.title}</span>
-                    </Link>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </details>
+            <ChevronDown
+              size={14}
+              aria-hidden="true"
+              className={`${styles.playlistChevron} ${open ? styles.playlistChevronOpen : ""}`}
+            />
+          </button>
+          {prefersReduced ? (
+            open ? (
+              partList
+            ) : null
+          ) : (
+            <motion.div
+              initial={false}
+              animate={open ? { height: "auto", opacity: 1, visibility: "visible" } : { height: 0, opacity: 0, visibility: "hidden" }}
+              transition={
+                open
+                  ? { duration: 0.2, ease: [0.16, 1, 0.3, 1] }
+                  : { duration: 0.18, ease: [0.4, 0, 1, 1] }
+              }
+              style={{ overflow: "hidden" }}
+              aria-hidden={!open}
+            >
+              {partList}
+            </motion.div>
+          )}
+        </div>
 
         <GridLine orientation="horizontal" origin="left" delay={0.1} />
       </div>
