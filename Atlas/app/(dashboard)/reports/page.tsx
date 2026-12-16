@@ -1,8 +1,18 @@
 import { Bug, FileText, AlertTriangle, HelpCircle, CheckCircle2 } from 'lucide-react';
-import { getReports } from '../../../lib/api/reports';
+import { getReports, type ReportStatus, type ReportType } from '../../../lib/api/reports';
 
 interface ReportsPageProps {
   searchParams: Promise<{ page?: string; status?: string; type?: string }>;
+}
+
+const REPORT_STATUSES: ReportStatus[] = ['PENDING', 'IN_PROGRESS', 'RESOLVED', 'DISMISSED'];
+const REPORT_TYPES: ReportType[] = ['BUG', 'CONTENT', 'SPAM', 'OTHER'];
+
+function toReportStatus(v?: string): ReportStatus | undefined {
+  return REPORT_STATUSES.includes(v as ReportStatus) ? (v as ReportStatus) : undefined;
+}
+function toReportType(v?: string): ReportType | undefined {
+  return REPORT_TYPES.includes(v as ReportType) ? (v as ReportType) : undefined;
 }
 
 const TYPE_ICON: Record<string, React.ReactNode> = {
@@ -26,8 +36,8 @@ export default async function ReportsPage({ searchParams }: ReportsPageProps) {
   try {
     const res = await getReports({
       page: params.page ? Number(params.page) : 1,
-      status: params.status as any,
-      type: params.type as any,
+      status: toReportStatus(params.status),
+      type: toReportType(params.type),
     });
     data = res;
   } catch {
