@@ -25,4 +25,4 @@ Transisi antar entry: Exit 180ms → Snappy Entrance 200ms berurutan.
 ## Yang sengaja tidak ada
 
 - Komentar/diskusi di detail Development/Design — showcase kurasi, bukan konten diskusi.
-- Sistem komentar Oracle juga sudah dihapus total (lihat `DECISIONS.md`).
+- Sistem komentar Oracle juga sudah dihapus total.
