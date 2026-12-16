@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Activity, FileText, Plus, X } from 'lucide-react';
+import { Activity, Plus, X } from 'lucide-react';
 import type { DashboardStats } from '../../lib/api/stats';
 import styles from './DashboardGrid.module.css';
 
@@ -268,8 +268,6 @@ export function DashboardGrid({
   const byStatus = (stats?.posts.byStatus ?? {}) as Record<string, number>;
   const resolvedCount = byStatus.resolved ?? 0;
   const ongoingCount = byStatus.ongoing ?? 0;
-  const activeCount = byStatus.active ?? 0;
-  const draftCount = byStatus.draft ?? 0;
   const totalPosts = stats?.posts.total ?? 0;
   const totalProjects = stats?.projects.total ?? 0;
   const intent: Record<string, number> =
