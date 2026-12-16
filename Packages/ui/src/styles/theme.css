@@ -9,6 +9,7 @@
   /* Used as the primary interactive accent across Admin & UI components. */
   --color-prima:              #FD8A34;
   --color-prima-hover:        #FC7A1E;
+  --color-prima-deep:         #E8741A;
   --color-prima-muted:        rgba(253, 138, 52, 0.12);
   --color-prima-border:       rgba(253, 138, 52, 0.25);
   --color-prima-glow:         rgba(253, 138, 52, 0.20);
@@ -43,6 +44,8 @@
   --color-success:            #4ADE80;
   --color-warning:            #F5B942;
   --color-danger:             #F87171;
+  --color-shadow:             #000000;
+  --mask-solid:               #000000;
   --color-info:               #73B8FC;
 
   /* Colors — Text */
@@ -50,6 +53,7 @@
   --color-text-secondary:     #A0A0A0;
   --color-text-muted:         #888888;
   --color-text-disabled:      #4B5563;
+  --color-text-inverse:       #ffffff;
 
   /* Colors — Status */
   --color-status-resolved:    #5C6BC0;
