@@ -1,8 +1,14 @@
 import { Mail, MailOpen, MessageSquare, Archive } from 'lucide-react';
-import { getContacts } from '../../../lib/api/contacts';
+import { getContacts, type ContactStatus } from '../../../lib/api/contacts';
 
 interface ContactsPageProps {
   searchParams: Promise<{ page?: string; status?: string }>;
+}
+
+const CONTACT_STATUSES: ContactStatus[] = ['UNREAD', 'READ', 'REPLIED', 'ARCHIVED'];
+
+function toContactStatus(v?: string): ContactStatus | undefined {
+  return CONTACT_STATUSES.includes(v as ContactStatus) ? (v as ContactStatus) : undefined;
 }
 
 const STATUS_COLOR: Record<string, { bg: string; text: string }> = {
@@ -26,7 +32,7 @@ export default async function ContactsPage({ searchParams }: ContactsPageProps) 
   try {
     const res = await getContacts({
       page: params.page ? Number(params.page) : 1,
-      status: params.status as any,
+      status: toContactStatus(params.status),
     });
     data = res;
   } catch {
