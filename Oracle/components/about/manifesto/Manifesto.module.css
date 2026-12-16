@@ -63,17 +63,78 @@
 }
 
 .statementList {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 2rem;
   max-width: 44ch;
+
+  --sweep-duration: 350ms;
+  --sweep-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.statementLine {
+.railTrack {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -0.85rem;
+  width: 1px;
+  background: color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
+.railSegment {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background: var(--color-accent-text);
+  opacity: 0;
+  transition:
+    opacity 250ms ease,
+    top var(--sweep-duration) var(--sweep-ease),
+    height var(--sweep-duration) var(--sweep-ease);
+}
+
+.railSegmentVisible {
+  opacity: 1;
+}
+
+.lineShell {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+}
+
+.lineIndex {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--color-accent-text);
+  opacity: 0.45;
+  transition: opacity 250ms ease;
+}
+
+.lineShell.active .lineIndex {
+  opacity: 1;
+}
+
+.lineStack {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  transition: opacity 250ms ease;
+}
+
+.lineText {
+  margin: 0;
   font-size: clamp(1.25rem, 2.2vw, 1.75rem);
   line-height: 1.55;
   color: var(--color-text-secondary);
   font-weight: 400;
+  transition: color 200ms ease-out;
 }
 
 .word {
@@ -85,25 +146,72 @@
   font-weight: 600;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .word:hover {
-    color: transparent;
-    -webkit-text-stroke: 1px var(--color-text-primary);
-  }
+.kwBracket {
+  color: var(--color-accent-text);
+  -webkit-text-stroke-width: 0;
+  opacity: 0.55;
+  transition: opacity 250ms ease;
+}
+
+.lineShell.active .kwBracket {
+  opacity: 1;
+}
+
+.lineShell.outline .lineText {
+  color: transparent;
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: color-mix(in srgb, var(--color-text-primary) 42%, transparent);
+}
+
+.lineShell.outline .lineText .keyword {
+  color: transparent;
+}
+
+.lineShell.faded .lineStack {
+  opacity: 0.35;
+}
+
+.lineGlow {
+  position: absolute;
+  top: -25%;
+  height: 150%;
+  left: 0;
+  width: 250px;
+  pointer-events: none;
+  opacity: 0.07;
+  background: radial-gradient(closest-side, var(--color-accent-soft), transparent 75%);
+  transition: transform 120ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce), (prefers-contrast: more), (forced-colors: active) {
-  .word,
-  .word:hover {
-    color: inherit;
-    -webkit-text-stroke: 0;
+  .lineText,
+  .lineShell.outline .lineText,
+  .lineShell.outline .lineText .keyword {
+    color: var(--color-text-secondary);
+    -webkit-text-stroke-width: 0;
+    -webkit-text-stroke-color: transparent;
     transition: none;
   }
 
-  .keyword,
-  .keyword:hover {
+  .lineText .keyword {
     color: var(--color-text-primary);
-    -webkit-text-stroke: 0;
+  }
+
+  .lineShell.faded .lineStack {
+    opacity: 1;
+    transition: none;
+  }
+
+  .lineGlow,
+  .railTrack,
+  .railSegment {
+    display: none;
+  }
+
+  .lineIndex,
+  .kwBracket,
+  .railSegment {
+    transition: none;
   }
 }
 
@@ -112,6 +220,12 @@
     inset: auto 0 0 0;
     height: 84px;
     mask-image: linear-gradient(180deg, transparent 0%, black 45%);
+  }
+
+  .railTrack,
+  .railSegment,
+  .lineGlow {
+    display: none;
   }
 
   .proseColumn {
