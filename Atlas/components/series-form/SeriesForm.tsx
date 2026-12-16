@@ -77,7 +77,7 @@ export function SeriesForm({ initialData, availableArticles }: SeriesFormProps) 
     watch,
     formState: { errors, isSubmitting },
   } = useForm<SeriesFormValues>({
-    resolver: zodResolver(seriesSchema) as any,
+    resolver: zodResolver(seriesSchema) as ReturnType<typeof zodResolver>,
     defaultValues: {
       title: initialData?.title ?? '',
       slug: initialData?.slug ?? '',
@@ -170,8 +170,8 @@ export function SeriesForm({ initialData, availableArticles }: SeriesFormProps) 
       }
       router.push('/series');
       router.refresh();
-    } catch (err: any) {
-      setServerError(err.message || 'Failed to save series');
+    } catch (err: unknown) {
+      setServerError(err instanceof Error ? err.message : 'Failed to save series');
     }
   }
 
@@ -315,7 +315,7 @@ export function SeriesForm({ initialData, availableArticles }: SeriesFormProps) 
             <div className={styles.playlistList}>
               {playlist.length === 0 ? (
                 <div className={styles.emptyPlaylist}>
-                  No articles added yet. Pick an article above and click "Add Part" to build the chronological roadmap.
+                  No articles added yet. Pick an article above and click &quot;Add Part&quot; to build the chronological roadmap.
                 </div>
               ) : (
                 playlist.map((item, index) => (
