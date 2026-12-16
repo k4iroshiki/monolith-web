@@ -5,6 +5,7 @@ import { BlogNavbar } from "@/components/layout/Navbar";
 import { BlogFooter } from "@/components/layout/Footer";
 import { AnimationProvider } from "@/components/layout/AnimationProvider";
 import { LanguageProvider } from "@/components/providers/LanguageProvider";
+import { UI_COLOR_FALLBACKS } from "@/lib/design/tokens";
 import "../styles/globals.css";
 
 // ── Font Loaders ──────────────────────────────────────────────────────────────
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111111",
+  themeColor: UI_COLOR_FALLBACKS.bgCanvas,
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
