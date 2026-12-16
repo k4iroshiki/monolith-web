@@ -134,6 +134,8 @@ model Post {
   category    PostCategory
   status      PostStatus   @default(DRAFT)
   featured    Boolean      @default(false)
+  language        ContentLanguage @default(ID)
+  translationGroupId String        @map("translation_group_id")
   expectedDate DateTime?   @map("expected_date")  // Tanggal rilis yang dijadwalkan untuk artikel ONGOING
   resources   Json[]       @default([])
   tags        Tag[]        @relation("PostTags")
@@ -142,6 +144,8 @@ model Post {
   createdAt   DateTime     @default(now()) @map("created_at")
   updatedAt   DateTime     @updatedAt @map("updated_at")
 
+  @@index([translationGroupId])
+  @@unique([translationGroupId, language])
   @@map("posts")
 }
 
@@ -166,13 +170,15 @@ model SeriesPost {
   id        String   @id @default(cuid())
   seriesId  String   @map("series_id")
   postId    String   @map("post_id")
-  order     Int      // Urutan part (1, 2, 3, ...)
+  translationGroupId String @map("translation_group_id")
+  order     Int      // Urutan part (1, 2, 3, ...) — berlaku per translationGroupId
   series    Series   @relation(fields: [seriesId], references: [id], onDelete: Cascade)
   post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now()) @map("created_at")
 
   @@unique([seriesId, postId])
-  @@unique([seriesId, order])
+  @@unique([seriesId, translationGroupId])
+  @@index([seriesId, order])
   @@map("series_posts")
 }
 
@@ -188,6 +194,11 @@ enum ResourceType {
 enum PostCategory {
   DEVELOPMENT
   CREATIVITY
+}
+
+enum ContentLanguage {
+  ID
+  EN
 }
 
 enum PostStatus {
