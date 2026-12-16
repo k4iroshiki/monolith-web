@@ -20,8 +20,8 @@
   mask-image: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(0, 0, 0, 0.18) 38%,
-    black 72%
+    color-mix(in srgb, var(--mask-solid) 18%, transparent) 38%,
+    var(--mask-solid) 72%
   );
 }
 
