@@ -7,7 +7,7 @@ import { z } from 'zod';
 import { useState } from 'react';
 import { Save, Loader2, ArrowLeft, Eye, EyeOff, Plus, Trash2 } from 'lucide-react';
 import { apiFetchBrowser } from '../../lib/api/client-browser';
-import type { PostDetail, PostCategory, PostStatus, ResourceType } from '../../lib/api/posts';
+import type { PostDetail, PostCategory, PostStatus, ResourceType, ContentLanguage } from '../../lib/api/posts';
 import { ImageUpload } from './ImageUpload';
 import styles from './PostForm.module.css';
 
@@ -52,6 +52,8 @@ const postSchema = z.object({
   category: z.enum(['DEVELOPMENT', 'CREATIVITY'] as const),
   status: z.enum(['DRAFT', 'ACTIVE', 'ONGOING', 'RESOLVED', 'ARCHIVED', 'CRITICAL'] as const),
   featured: z.boolean(),
+  language: z.enum(['ID', 'EN'] as const),
+  translationGroupId: z.string().optional().or(z.literal('')),
   tagSlugs: z.string().optional(),
   resources: z.array(resourceSchema).max(MAX_RESOURCES).optional(),
 });
@@ -65,6 +67,8 @@ interface PostFormValues {
   category: PostCategory;
   status: PostStatus;
   featured: boolean;
+  language: ContentLanguage;
+  translationGroupId?: string;
   tagSlugs?: string;
   resources?: {
     type: ResourceType;
@@ -98,16 +102,18 @@ export function PostForm({ initialData }: PostFormProps) {
   } = useForm<PostFormValues>({
     resolver: zodResolver(postSchema) as any,
     defaultValues: {
-      title:      initialData?.title ?? '',
-      slug:       initialData?.slug ?? '',
-      excerpt:    initialData?.excerpt ?? '',
-      content:    initialData?.content ?? '',
-      coverImage: initialData?.coverImage ?? '',
-      category:   initialData?.category ?? 'DEVELOPMENT',
-      status:     initialData?.status ?? 'DRAFT',
-      featured:   initialData?.featured ?? false,
-      tagSlugs:   initialData?.tags.map((t) => t.slug).join(', ') ?? '',
-      resources:  initialData?.resources?.map((r) => ({
+      title:               initialData?.title ?? '',
+      slug:                initialData?.slug ?? '',
+      excerpt:             initialData?.excerpt ?? '',
+      content:             initialData?.content ?? '',
+      coverImage:          initialData?.coverImage ?? '',
+      category:            initialData?.category ?? 'DEVELOPMENT',
+      status:              initialData?.status ?? 'DRAFT',
+      featured:            initialData?.featured ?? false,
+      language:            initialData?.language ?? 'ID',
+      translationGroupId:  initialData?.translationGroupId ?? '',
+      tagSlugs:            initialData?.tags.map((t) => t.slug).join(', ') ?? '',
+      resources:           initialData?.resources?.map((r) => ({
         type:        r.type,
         url:         r.url,
         description: r.description ?? '',
@@ -151,11 +157,13 @@ export function PostForm({ initialData }: PostFormProps) {
       ...(r.description ? { description: r.description } : {}),
     }));
 
+    const translationGroupId = values.translationGroupId?.trim() || undefined;
+
     try {
       if (isEdit && initialData) {
-        await updatePost(initialData.slug, { ...values, tagSlugs, resources });
+        await updatePost(initialData.slug, { ...values, tagSlugs, resources, translationGroupId });
       } else {
-        await createPost({ ...values, tagSlugs, resources });
+        await createPost({ ...values, tagSlugs, resources, translationGroupId });
       }
       router.push('/articles');
       router.refresh();
@@ -350,6 +358,36 @@ export function PostForm({ initialData }: PostFormProps) {
                   <option key={c} value={c}>{c}</option>
                 ))}
               </select>
+            </div>
+
+            {/* Language */}
+            <div className={styles.field}>
+              <label className={`${styles.label} font-mono`}>Language</label>
+              <select {...register('language')} className={styles.select}>
+                <option value="ID">Indonesia</option>
+                <option value="EN">English</option>
+              </select>
+              <p className={styles.fieldHint}>Article content language. Cannot be changed after publish.</p>
+            </div>
+
+            {/* Translation Group ID */}
+            <div className={styles.field}>
+              <label className={`${styles.label} font-mono`}>Translation Group ID</label>
+              <input
+                {...register('translationGroupId')}
+                className={styles.input}
+                placeholder="Leave blank to start a new group"
+                readOnly={isEdit}
+                style={isEdit ? { opacity: 0.5, cursor: 'not-allowed' } : undefined}
+              />
+              <p className={styles.fieldHint}>
+                {isEdit
+                  ? 'Read-only after creation — edit via the other language version.'
+                  : 'Paste an existing group ID to link this as a translation of another article.'}
+              </p>
+              {errors.translationGroupId && (
+                <p className={styles.fieldError}>{errors.translationGroupId.message}</p>
+              )}
             </div>
 
             {/* Cover Image */}

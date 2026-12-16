@@ -6,6 +6,7 @@ import { apiFetch } from './client';
 
 export type PostCategory = 'DEVELOPMENT' | 'CREATIVITY';
 export type PostStatus = 'DRAFT' | 'ACTIVE' | 'ONGOING' | 'RESOLVED' | 'ARCHIVED' | 'CRITICAL';
+export type ContentLanguage = 'ID' | 'EN';
 
 export interface PostTag {
   id: string;
@@ -22,6 +23,8 @@ export interface PostSummary {
   category: PostCategory;
   status: PostStatus;
   featured: boolean;
+  language: ContentLanguage;
+  translationGroupId: string;
   tags: PostTag[];
   readTime: string;
   publishedAt: string | null;
@@ -82,6 +85,8 @@ export interface CreatePostDto {
   category: PostCategory;
   status?: PostStatus;
   featured?: boolean;
+  language?: ContentLanguage;
+  translationGroupId?: string;
   tagSlugs?: string[];
   resources?: PostResource[];
 }
