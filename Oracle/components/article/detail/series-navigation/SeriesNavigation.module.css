@@ -138,17 +138,17 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  width: 100%;
   min-height: 44px;
   padding: 0.875rem clamp(1.5rem, 4vw, 3.25rem);
   cursor: pointer;
   user-select: none;
-  color: var(--color-text-secondary);
-  list-style: none;
+  color: var(--color-accent-soft);
+  background: transparent;
+  border: none;
+  font: inherit;
+  text-align: left;
   transition: color 140ms ease-out, background-color 140ms ease-out;
-}
-
-.playlistSummary::-webkit-details-marker {
-  display: none;
 }
 
 .playlistSummary:hover,
@@ -156,6 +156,26 @@
   color: var(--color-text-primary);
   background-color: var(--color-bg-subtle);
   outline: none;
+}
+
+.playlistChevron {
+  margin-left: auto;
+  color: var(--color-accent-text);
+  transition: transform 150ms ease-out;
+}
+
+.playlistChevronOpen {
+  transform: rotate(180deg);
+}
+
+.playlistSummary:hover .playlistChevron,
+.playlistSummary:focus-visible .playlistChevron {
+  transform: translateX(2px);
+}
+
+.playlistSummary:hover .playlistChevronOpen,
+.playlistSummary:focus-visible .playlistChevronOpen {
+  transform: rotate(180deg) translateX(2px);
 }
 
 .playlistSummaryText {
