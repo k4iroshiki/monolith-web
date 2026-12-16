@@ -1,0 +1,11 @@
+.panel {
+  position: relative;
+  width: 100%;
+  pointer-events: none;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
