@@ -34,7 +34,7 @@ Tag Footer (pills, sama styling Tag Pills Aether)
 ```
 
 > ⚠️ Bab 6 dokumen lama masih memuat **Comment/Thread Section** — sistem
-> komentar sudah **dihapus total** dari Oracle (lihat DECISIONS.md). Bagian itu
+> komentar sudah **dihapus total** dari Oracle. Bagian itu
 > tidak berlaku; rail & panel komentar sudah dihapus dari kode.
 
 ## Mobile
