@@ -244,7 +244,7 @@
   .asciiBackdrop {
     inset: auto 0 0 0;
     height: 84px;
-    mask-image: linear-gradient(180deg, transparent 0%, black 45%);
+    mask-image: linear-gradient(180deg, transparent 0%, var(--mask-solid) 45%);
   }
 
   .railTrack,
