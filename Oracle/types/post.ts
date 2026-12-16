@@ -3,6 +3,7 @@
 // =============================================================================
 // Types ini di-derive dari response Server (PostsService + TagsService).
 // Field `readTime` di-inject Server, bukan dari DB langsung.
+// Listing dikembalikan per translationGroupId (satu grup = satu item).
 
 export type PostCategory = 'DEVELOPMENT' | 'CREATIVITY';
 
@@ -13,6 +14,8 @@ export type PostStatus =
   | 'RESOLVED'
   | 'ARCHIVED'
   | 'CRITICAL';
+
+export type ContentLanguage = 'ID' | 'EN';
 
 export interface PostTag {
   id: string;
@@ -34,7 +37,29 @@ export interface PostResource {
   description?: string;
 }
 
+// ── Translation variant (ringkasan per bahasa dalam satu grup) ────────────────
+export interface PostTranslationVariant {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string;
+  coverImage: string | null;
+  language: ContentLanguage;
+  translationGroupId: string;
+  status: PostStatus;
+  readTime: string;
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  expectedDate: string | null;
+  tags: PostTag[];
+  featured: boolean;
+  category: PostCategory;
+}
+
 // ── Response dari GET /posts (listing) ────────────────────────────────────────
+// Setiap item mewakili satu translationGroupId. `translations` berisi semua
+// versi bahasa termasuk dirinya sendiri, diurutkan ID → EN.
 export interface PostSummary {
   id: string;
   title: string;
@@ -44,19 +69,37 @@ export interface PostSummary {
   category: PostCategory;
   status: PostStatus;
   featured: boolean;
-  expectedDate: string | null;  // Tanggal rilis yang dijadwalkan (untuk artikel ONGOING)
+  language: ContentLanguage;
+  translationGroupId: string;
+  expectedDate: string | null;
   tags: PostTag[];
-  readTime: string;       // dihitung Server dari panjang content
+  readTime: string;
   publishedAt: string | null;
   createdAt: string;
   updatedAt: string;
+  translations: PostTranslationVariant[];
+}
+
+// ── Series navigation parts (satu part = satu grup terjemahan) ─────────────────
+export interface SeriesTranslationRef {
+  language: ContentLanguage;
+  title: string;
+  slug: string;
 }
 
 export interface SeriesPlaylistPart {
   order: number;
+  groupId: string;
   id: string;
   title: string;
   slug: string;
+  translations: SeriesTranslationRef[];
+}
+
+export interface SeriesNavRef {
+  title: string;
+  slug: string;
+  translations: SeriesTranslationRef[];
 }
 
 export interface PostSeriesContext {
@@ -65,9 +108,16 @@ export interface PostSeriesContext {
   slug: string;
   currentOrder: number;
   totalParts: number;
-  previousPost: { title: string; slug: string } | null;
-  nextPost: { title: string; slug: string } | null;
+  previousPost: SeriesNavRef | null;
+  nextPost: SeriesNavRef | null;
   parts: SeriesPlaylistPart[];
+}
+
+// ── Translation link (sibling bahasa untuk artikel detail) ────────────────────
+export interface PostTranslationLink {
+  language: ContentLanguage;
+  slug: string;
+  status: PostStatus;
 }
 
 // ── Response dari GET /posts/:slug (detail) ───────────────────────────────────
@@ -75,6 +125,7 @@ export interface PostDetail extends PostSummary {
   content: string;
   resources: PostResource[];
   series?: PostSeriesContext | null;
+  translations: PostTranslationVariant[];
 }
 
 // ── Series (Case Studies / Article Playlist) ──────────────────────────────────
@@ -92,19 +143,25 @@ export interface SeriesSummary {
   updatedAt: string;
 }
 
+export interface SeriesPartPost {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string;
+  coverImage: string | null;
+  category: PostCategory;
+  status: PostStatus;
+  language: ContentLanguage;
+  translationGroupId: string;
+  publishedAt: string | null;
+  createdAt: string;
+}
+
 export interface SeriesDetailItem {
   order: number;
-  post: {
-    id: string;
-    title: string;
-    slug: string;
-    excerpt: string;
-    coverImage: string | null;
-    category: PostCategory;
-    status: PostStatus;
-    publishedAt: string | null;
-    createdAt: string;
-  };
+  groupId: string;
+  post: SeriesPartPost;
+  translations: SeriesPartPost[];
 }
 
 export interface SeriesDetail extends Omit<SeriesSummary, 'totalPosts'> {

@@ -23,6 +23,7 @@ import type {
 /**
  * Ambil daftar artikel publik (ACTIVE/ONGOING/RESOLVED).
  * Dipakai di /articles page (Server Component).
+ * Response sudah dikelompokkan per translationGroupId oleh Server.
  */
 export async function getPosts(
   query: PostQuery = {},
@@ -67,12 +68,20 @@ export async function getFeaturedPosts(
 
 /**
  * Generate static params untuk halaman /articles/[slug].
- * Dipakai di generateStaticParams() Next.js.
+ * Listing dikelompokkan per translationGroupId: tiap item mewakili satu grup.
+ * Semua slug dari semua versi bahasa dalam `translations` perlu di-prerender.
  */
 export async function getAllPostSlugs(): Promise<string[]> {
   try {
     const res = await getPosts({ limit: 100 });
-    return res.data.map((post) => post.slug);
+    const slugs = new Set<string>();
+    for (const item of res.data) {
+      slugs.add(item.slug);
+      for (const variant of item.translations ?? []) {
+        slugs.add(variant.slug);
+      }
+    }
+    return Array.from(slugs);
   } catch {
     return [];
   }
@@ -93,7 +102,12 @@ export async function getTags(): Promise<ApiResponse<TagWithCount[]>> {
 
 /**
  * Ambil ringkasan statistik arsip global (total artikel, jumlah per kategori,
- * tanggal pembaruan terakhir) tanpa mengubah Server API.
+ * tanggal pembaruan terakhir).
+ *
+ * Total dan per-kategori dihitung per translationGroupId oleh Server —
+ * meta.total dari tiap request sudah mencerminkan jumlah grup, bukan record.
+ * Karena satu grup tidak bisa masuk dua kategori sekaligus, jumlah bisa
+ * dijumlahkan langsung untuk mendapat total grup.
  */
 export async function getArchiveOverviewStats(): Promise<ArchiveOverviewStats> {
   const [devRes, creaRes, latestUpdatedRes] = await Promise.all([
@@ -110,20 +124,21 @@ export async function getArchiveOverviewStats(): Promise<ArchiveOverviewStats> {
   ];
 
   const activeCategories = categoryCounts.filter((c) => c.count > 0).length;
-  const latestPost = latestUpdatedRes.data?.[0];
+  const latestItem = latestUpdatedRes.data?.[0];
 
   return {
     totalArticles: devCount + creaCount,
     categoriesCount: activeCategories,
     categoryCounts,
-    lastUpdatedAt: latestPost
-      ? latestPost.updatedAt ?? latestPost.publishedAt ?? latestPost.createdAt
+    lastUpdatedAt: latestItem
+      ? latestItem.updatedAt ?? latestItem.publishedAt ?? latestItem.createdAt
       : null,
   };
 }
 
 /**
  * Bangun lookup map postId -> info series dari endpoint publik /series.
+ * Tiap part dalam SeriesDetailItem sekarang membawa `translations[]`.
  */
 export async function getPostSeriesMap(): Promise<Record<string, ArticleSeriesBadge>> {
   try {
@@ -140,13 +155,21 @@ export async function getPostSeriesMap(): Promise<Record<string, ArticleSeriesBa
       if (result.status !== 'fulfilled' || !result.value.data) return;
       const detail = result.value.data;
       for (const part of detail.parts) {
-        if (!map[part.post.id]) {
-          map[part.post.id] = {
-            title: detail.title,
-            slug: detail.slug,
-            order: part.order,
-            totalParts: detail.totalParts,
-          };
+        const badge: ArticleSeriesBadge = {
+          title: detail.title,
+          slug: detail.slug,
+          order: part.order,
+          totalParts: detail.totalParts,
+        };
+        // Index primary post
+        if (part.post.id && !map[part.post.id]) {
+          map[part.post.id] = badge;
+        }
+        // Index semua varian bahasa agar lookup berhasil dari slug mana pun
+        for (const variant of part.translations ?? []) {
+          if (variant.id && !map[variant.id]) {
+            map[variant.id] = badge;
+          }
         }
       }
     });
