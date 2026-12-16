@@ -140,14 +140,14 @@
   z-index: 0;
   -webkit-mask-image: radial-gradient(
     ellipse 130% 90% at 50% 0%,
-    #000 55%,
-    rgba(0, 0, 0, 0.55) 75%,
+    var(--mask-solid) 55%,
+    color-mix(in srgb, var(--mask-solid) 55%, transparent) 75%,
     transparent 100%
   );
   mask-image: radial-gradient(
     ellipse 130% 90% at 50% 0%,
-    #000 55%,
-    rgba(0, 0, 0, 0.55) 75%,
+    var(--mask-solid) 55%,
+    color-mix(in srgb, var(--mask-solid) 55%, transparent) 75%,
     transparent 100%
   );
 }
@@ -283,12 +283,12 @@
     height: 84px;
     -webkit-mask-image: linear-gradient(
       to bottom,
-      rgba(0, 0, 0, 0.9),
+      color-mix(in srgb, var(--mask-solid) 90%, transparent),
       transparent 95%
     );
     mask-image: linear-gradient(
       to bottom,
-      rgba(0, 0, 0, 0.9),
+      color-mix(in srgb, var(--mask-solid) 90%, transparent),
       transparent 95%
     );
   }
