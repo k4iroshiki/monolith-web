@@ -457,23 +457,23 @@ export const ORACLE_DICTIONARY: Record<OracleLocale, OracleDictionary> = {
       manifesto: {
         sectionNumber: "01",
         label: "MANIFESTO",
-        lines: [
-          {
-            prefix: "Saya menulis bukan untuk mengejar ",
-            keyword: "kecepatan berita",
-            suffix: ", melainkan untuk merawat konteks teknis yang sering hilang setelah rilis.",
-          },
-          {
-            prefix: "Setiap keputusan arsitektur dan ",
-            keyword: "kompromi desain",
-            suffix: " saya catat saat alasannya masih jernih dan bisa diuji ulang.",
-          },
-          {
-            prefix: "Di antara kode yang berjalan dan ",
-            keyword: "pikiran yang terstruktur",
-            suffix: ", dokumentasi adalah bentuk penghormatan saya pada pembaca berikutnya.",
-          },
-        ],
+lines: [
+  {
+    prefix: "Saya menulis bukan sekadar untuk membagikan ",
+    keyword: "solusi",
+    suffix: ", tetapi juga mengabadikan pemikiran di baliknya.",
+  },
+  {
+    prefix: "Setiap tantangan adalah kesempatan untuk ",
+    keyword: "memahami lebih dalam",
+    suffix: " dan menemukan cara yang lebih baik.",
+  },
+  {
+    prefix: "Di antara rasa ingin tahu dan ",
+    keyword: "pemahaman",
+    suffix: ", saya mencatat apa yang dipelajari dan membagikan hal yang bermakna.",
+  },
+],
       },
       pillars: {
         sectionNumber: "02",
