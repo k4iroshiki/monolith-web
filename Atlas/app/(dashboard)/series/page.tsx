@@ -1,5 +1,6 @@
 import { SeriesTable } from '@/components/series-table/SeriesTable';
 import { getSeriesAdmin } from '@/lib/api/series';
+import type { PostStatus, PostCategory } from '@/lib/api/posts';
 
 interface SeriesPageProps {
   searchParams: Promise<{
@@ -8,6 +9,16 @@ interface SeriesPageProps {
     status?: string;
     category?: string;
   }>;
+}
+
+const POST_STATUSES: PostStatus[] = ['DRAFT', 'ACTIVE', 'ONGOING', 'RESOLVED', 'ARCHIVED', 'CRITICAL'];
+const POST_CATEGORIES: PostCategory[] = ['DEVELOPMENT', 'CREATIVITY'];
+
+function toPostStatus(v?: string): PostStatus | undefined {
+  return POST_STATUSES.includes(v as PostStatus) ? (v as PostStatus) : undefined;
+}
+function toPostCategory(v?: string): PostCategory | undefined {
+  return POST_CATEGORIES.includes(v as PostCategory) ? (v as PostCategory) : undefined;
 }
 
 export default async function SeriesPage({ searchParams }: SeriesPageProps) {
@@ -19,8 +30,8 @@ export default async function SeriesPage({ searchParams }: SeriesPageProps) {
       page: params.page ? Number(params.page) : 1,
       limit: 20,
       search: params.search,
-      status: params.status as any,
-      category: params.category as any,
+      status: toPostStatus(params.status),
+      category: toPostCategory(params.category),
     });
   } catch {
     data = null;
