@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, useAnimate, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Code2, Palette } from "lucide-react";
 import { GridLine } from "@/components/layout/grid/GridLine";
+import { ContributorGrid } from "@/components/effects/contributor-grid/ContributorGrid";
 import { useOracleTranslation } from "@/components/providers/LanguageProvider";
 import styles from "./Pillars.module.css";
 
@@ -18,122 +19,6 @@ export interface PillarStats {
 
 interface PillarsProps {
   stats: PillarStats;
-}
-
-const CELL_SIZE = 10;
-const CELL_GAP = 4;
-const GRID_STEP = CELL_SIZE + CELL_GAP;
-const GRID_INTERVAL_MS = 110; // ~9 fps when active, 0 cost when idle
-
-function DevelopmentCanvasGrid({ active }: { active: boolean }) {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const prefersReduced = useReducedMotion();
-
-  useEffect(() => {
-    if (!active) return;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const computed = getComputedStyle(canvas);
-    const levels = [
-      computed.getPropertyValue("--color-bg-surface").trim() || "#1A1A1A",
-      computed.getPropertyValue("--color-bg-elevated").trim() || "#222222",
-      computed.getPropertyValue("--color-accent-hover").trim() || "#0B2CB1",
-      computed.getPropertyValue("--color-accent").trim() || "#1951FC",
-      computed.getPropertyValue("--color-accent-soft").trim() || "#73B8FC",
-    ];
-
-    let cols = 0;
-    let rows = 0;
-    let cells = new Uint8Array(0);
-    let rafId = 0;
-    let lastFrameAt = 0;
-
-    const draw = () => {
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-
-      ctx.clearRect(0, 0, rect.width, rect.height);
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const level = cells[r * cols + c] ?? 0;
-          ctx.globalAlpha = level === 0 ? 0.1 : 0.12 + level * 0.1;
-          ctx.fillStyle = levels[level] ?? levels[0];
-          ctx.fillRect(c * GRID_STEP, r * GRID_STEP, CELL_SIZE, CELL_SIZE);
-        }
-      }
-      ctx.globalAlpha = 1;
-    };
-
-    const initSize = () => {
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(rect.width * dpr);
-      canvas.height = Math.floor(rect.height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      cols = Math.ceil(rect.width / GRID_STEP);
-      rows = Math.ceil(rect.height / GRID_STEP);
-      cells = new Uint8Array(cols * rows);
-      for (let i = 0; i < cells.length; i++) {
-        cells[i] = Math.random() < 0.25 ? Math.floor(Math.random() * 5) : 0;
-      }
-      draw();
-    };
-
-    const loop = (now: number) => {
-      if (document.visibilityState === "hidden" || prefersReduced) {
-        rafId = 0;
-        return;
-      }
-      if (now - lastFrameAt >= GRID_INTERVAL_MS) {
-        lastFrameAt = now;
-        for (let i = 0; i < cells.length; i++) {
-          if (Math.random() < 0.08) {
-            cells[i] = Math.random() < 0.35 ? Math.floor(Math.random() * 5) : 0;
-          }
-        }
-        draw();
-      }
-      rafId = requestAnimationFrame(loop);
-    };
-
-    const handleVisibility = () => {
-      if (document.visibilityState === "visible" && !prefersReduced && !rafId) {
-        lastFrameAt = performance.now();
-        rafId = requestAnimationFrame(loop);
-      } else if (document.visibilityState === "hidden" && rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-    };
-
-    initSize();
-    window.addEventListener("resize", initSize, { passive: true });
-    document.addEventListener("visibilitychange", handleVisibility);
-    if (!prefersReduced) {
-      lastFrameAt = performance.now();
-      rafId = requestAnimationFrame(loop);
-    }
-
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", initSize);
-      document.removeEventListener("visibilitychange", handleVisibility);
-    };
-  }, [active, prefersReduced]);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className={`${styles.devCanvas} ${active ? styles.devCanvasActive : ""}`}
-    />
-  );
 }
 
 function CreativityDesignOverlay({ active }: { active: boolean }) {
@@ -323,7 +208,7 @@ export function Pillars({ stats }: PillarsProps) {
               }}
               viewport={{ once: true, amount: 0.45 }}
             >
-              <DevelopmentCanvasGrid active={devActive} />
+              <ContributorGrid active={devActive} />
 
               <div className={styles.cardTop}>
                 <span className={styles.iconBox} aria-hidden="true">

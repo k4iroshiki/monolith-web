@@ -163,23 +163,7 @@
   flex-shrink: 0;
 }
 
-/* ── Development: full-card decorative canvas grid ─────────────────────────── */
-.devCanvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 240ms ease-out;
-  z-index: 0;
-}
-
-.devCanvasActive {
-  opacity: 1;
-}
-
-/* Scrim keeps pillar text readable over the animated grid */
+/* ── Development: scrim keeps pillar text readable over the animated grid ── */
 .devCard::before {
   content: "";
   position: absolute;
@@ -303,10 +287,6 @@
 @media (prefers-reduced-motion: reduce) {
   .selectionRect {
     animation: none !important;
-  }
-
-  .devCanvas {
-    transition: none;
   }
 
   .devCard::before {
