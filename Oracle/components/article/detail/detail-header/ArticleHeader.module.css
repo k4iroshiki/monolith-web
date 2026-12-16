@@ -126,13 +126,56 @@
 }
 
 .rightCell {
+  position: relative;
   display: flex;
   align-items: flex-end;
   padding: clamp(1.5rem, 3vw, 2.5rem);
   background-color: color-mix(in srgb, var(--color-bg-subtle) 55%, transparent);
 }
 
+.categoryDecoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: radial-gradient(
+    ellipse 130% 90% at 50% 0%,
+    #000 55%,
+    rgba(0, 0, 0, 0.55) 75%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 130% 90% at 50% 0%,
+    #000 55%,
+    rgba(0, 0, 0, 0.55) 75%,
+    transparent 100%
+  );
+}
+
+.fallbackLattice {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-text-primary) 9%, transparent) 0,
+      color-mix(in srgb, var(--color-text-primary) 9%, transparent) 1px,
+      transparent 1px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-text-primary) 9%, transparent) 0,
+      color-mix(in srgb, var(--color-text-primary) 9%, transparent) 1px,
+      transparent 1px,
+      transparent 16px
+    );
+}
+
 .metaGrid {
+  position: relative;
+  z-index: 1;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -233,6 +276,21 @@
   .rightCell {
     border-top: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
     padding-block: 1rem;
+  }
+
+  .categoryDecoration {
+    inset: 0 0 auto 0;
+    height: 84px;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.9),
+      transparent 95%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.9),
+      transparent 95%
+    );
   }
 
   .metaGrid {

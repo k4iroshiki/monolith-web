@@ -4,6 +4,10 @@ import Link from "next/link";
 import { Calendar, ChevronRight, Clock, Layers } from "lucide-react";
 import { GridLine } from "@/components/layout/grid/GridLine";
 import { SplitText } from "@/components/motion/SplitText";
+import {
+  CategoryDecoration,
+  resolveDecorationVariant,
+} from "./CategoryDecoration";
 import { useOracleTranslation } from "@/components/providers/LanguageProvider";
 import type { PostSeriesContext, PostTag } from "@/types/post";
 import styles from "./ArticleHeader.module.css";
@@ -113,8 +117,9 @@ export function ArticleHeader({
             className={styles.verticalDivider}
           />
 
-          {/* Sel kanan: tanggal, waktu baca, posisi series */}
+          {/* Sel kanan: dekorasi kategori + tanggal, waktu baca, posisi series */}
           <div className={styles.rightCell}>
+            <CategoryDecoration variant={resolveDecorationVariant(category)} />
             <dl className={styles.metaGrid}>
               <div className={styles.metaRow}>
                 <dt className={`${styles.metaLabel} font-mono`}>
