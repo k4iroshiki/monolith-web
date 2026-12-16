@@ -1,13 +1,15 @@
 // =============================================================================
 // KairoshiPortfolio — Posts Service
 // =============================================================================
+// Listing dikembalikan per translationGroupId (satu item per artikel,
+// berisi ringkasan semua versi bahasa yang masuk scope query).
 
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '@/config/database';
 import { ResponseHelper } from '@/common/response';
 import { ResourceNotFoundException, ResourceAlreadyExistsException } from '@/common/exceptions';
-import { PostStatus } from '@prisma/client';
+import { ContentLanguage, PostStatus, Prisma } from '@prisma/client';
 import { CreatePostDto } from './dto/create-posts.dto';
 import { UpdatePostDto } from './dto/update-posts.dto';
 import { PostQueryDto } from './dto/post-query.dto';
@@ -20,6 +22,16 @@ function calculateReadTime(content: string): string {
   const minutes = Math.ceil(wordCount / WORDS_PER_MINUTE);
   return `${minutes} min read`;
 }
+
+const PUBLIC_STATUSES: PostStatus[] = [
+  PostStatus.ACTIVE,
+  PostStatus.ONGOING,
+  PostStatus.RESOLVED,
+];
+
+const LANGUAGE_RANK: Record<string, number> = { ID: 0, EN: 1 };
+
+type PostWithRelations = Prisma.PostGetPayload<{ include: { tags: true } }>;
 
 // ── Service ───────────────────────────────────────────────────────────────────
 @Injectable()
@@ -67,12 +79,202 @@ export class PostsService {
     }
   }
 
+  // ── Helpers: summary & grouping ─────────────────────────────────────────────
+
+  private attachReadTime<T extends { content: string }>(post: T): T & { readTime: string } {
+    return { ...post, readTime: calculateReadTime(post.content) };
+  }
+
+  private toSummary(post: PostWithRelations) {
+    return {
+      id: post.id,
+      title: post.title,
+      slug: post.slug,
+      excerpt: post.excerpt,
+      coverImage: post.coverImage,
+      category: post.category,
+      status: post.status,
+      featured: post.featured,
+      language: post.language,
+      translationGroupId: post.translationGroupId,
+      expectedDate: post.expectedDate,
+      tags: post.tags,
+      readTime: calculateReadTime(post.content),
+      publishedAt: post.publishedAt,
+      createdAt: post.createdAt,
+      updatedAt: post.updatedAt,
+    };
+  }
+
+  private pickPrimary(records: PostWithRelations[]): PostWithRelations {
+    const sorted = [...records].sort((a, b) => {
+      const publishedRank = (p: PostWithRelations) =>
+        PUBLIC_STATUSES.includes(p.status) ? 0 : 1;
+      const diff = publishedRank(a) - publishedRank(b);
+      if (diff !== 0) return diff;
+      return (LANGUAGE_RANK[a.language] ?? 9) - (LANGUAGE_RANK[b.language] ?? 9);
+    });
+    return sorted[0];
+  }
+
+  private sortTranslations(records: PostWithRelations[]) {
+    return [...records].sort(
+      (a, b) => (LANGUAGE_RANK[a.language] ?? 9) - (LANGUAGE_RANK[b.language] ?? 9),
+    );
+  }
+
+  private buildGroupItem(records: PostWithRelations[]) {
+    const primary = this.pickPrimary(records);
+    const translations = this.sortTranslations(records).map((r) => this.toSummary(r));
+    return {
+      ...this.toSummary(primary),
+      translations,
+    };
+  }
+
+  /**
+   * Pagination level translationGroupId. Urutan grup dihitung dari agregat
+   * record di dalamnya (publishedAt/createdAt/updatedAt/title) sehingga filter
+   * dan pencarian bekerja "versi mana pun cocok".
+   */
+  private async findGroups(
+    query: PostQueryDto & Required<{ page: number; limit: number; search: string; sortBy: string; sortOrder: 'asc' | 'desc' }>,
+    statuses: PostStatus[] | null,
+  ) {
+    const { page, limit, sortBy, sortOrder, category, status, tags, featured, search } = query;
+    const skip = (page - 1) * limit;
+
+    const recordWhere: Prisma.PostWhereInput = {
+      ...(statuses ? { status: { in: statuses } } : {}),
+      ...(status ? { status } : {}),
+      ...(category ? { category } : {}),
+      ...(featured !== undefined ? { featured } : {}),
+      ...(search
+        ? {
+            OR: [
+              { title: { contains: search, mode: 'insensitive' } },
+              { excerpt: { contains: search, mode: 'insensitive' } },
+            ],
+          }
+        : {}),
+    };
+
+    let tagGroupIds: string[] | null = null;
+    if (tags?.length) {
+      const rows = await this.prisma.post.findMany({
+        where: { ...recordWhere, tags: { some: { slug: { in: tags } } } },
+        select: { translationGroupId: true },
+        distinct: ['translationGroupId'],
+      });
+      tagGroupIds = rows.map((r) => r.translationGroupId);
+      if (tagGroupIds.length === 0) {
+        return { items: [], total: 0 };
+      }
+    }
+
+    const conds = [Prisma.sql`TRUE`];
+    if (statuses) {
+      conds.push(
+        Prisma.sql`p.status::text IN (${Prisma.join(statuses.map((s) => Prisma.sql`${s}`))})`,
+      );
+    }
+    if (status) conds.push(Prisma.sql`p.status::text = ${status}`);
+    if (category) conds.push(Prisma.sql`p.category::text = ${category}`);
+    if (featured !== undefined) {
+      conds.push(featured ? Prisma.sql`p.featured = TRUE` : Prisma.sql`p.featured = FALSE`);
+    }
+    if (search) {
+      const pattern = `%${search}%`;
+      conds.push(
+        Prisma.sql`(p.title ILIKE ${pattern} OR p.excerpt ILIKE ${pattern})`,
+      );
+    }
+    if (tagGroupIds) {
+      conds.push(
+        Prisma.sql`p.translation_group_id IN (${Prisma.join(tagGroupIds)})`,
+      );
+    }
+    const whereSql = Prisma.sql`WHERE ${Prisma.join(conds, ' AND ')}`;
+
+    const orderExprMap: Record<string, Prisma.Sql> = {
+      publishedAt: Prisma.sql`MAX(COALESCE(p.published_at, p.created_at))`,
+      createdAt: Prisma.sql`MAX(p.created_at)`,
+      updatedAt: Prisma.sql`MAX(p.updated_at)`,
+      title: Prisma.sql`MIN(p.title)`,
+    };
+    const orderExpr = orderExprMap[sortBy] ?? orderExprMap.publishedAt;
+    const direction = sortOrder === 'asc' ? Prisma.sql`ASC` : Prisma.sql`DESC`;
+
+    const gidRows = await this.prisma.$queryRaw<{ gid: string }[]>(Prisma.sql`
+      SELECT p.translation_group_id AS gid
+      FROM posts p
+      ${whereSql}
+      GROUP BY p.translation_group_id
+      ORDER BY ${orderExpr} ${direction}
+      LIMIT ${limit} OFFSET ${skip}
+    `);
+    const countRows = await this.prisma.$queryRaw<{ total: bigint }[]>(Prisma.sql`
+      SELECT COUNT(DISTINCT p.translation_group_id) AS total
+      FROM posts p
+      ${whereSql}
+    `);
+
+    const gids = gidRows.map((r) => r.gid);
+    const total = Number(countRows[0]?.total ?? 0);
+    if (gids.length === 0) {
+      return { items: [], total };
+    }
+
+    const records = await this.prisma.post.findMany({
+      where: {
+        translationGroupId: { in: gids },
+        ...(statuses ? { status: { in: statuses } } : {}),
+      },
+      include: { tags: true },
+    });
+
+    const byGroup = new Map<string, PostWithRelations[]>();
+    for (const record of records) {
+      const list = byGroup.get(record.translationGroupId) ?? [];
+      list.push(record);
+      byGroup.set(record.translationGroupId, list);
+    }
+
+    const items = gids
+      .map((gid) => byGroup.get(gid))
+      .filter((list): list is PostWithRelations[] => Boolean(list && list.length))
+      .map((list) => this.buildGroupItem(list));
+
+    return { items, total };
+  }
+
   // ── Create post (admin) ────────────────────────────────────────────────────
   async create(dto: CreatePostDto) {
     const existing = await this.prisma.post.findUnique({
       where: { slug: dto.slug },
     });
     if (existing) throw new ResourceAlreadyExistsException('Post', 'slug');
+
+    const language = dto.language ?? ContentLanguage.ID;
+
+    if (dto.translationGroupId) {
+      const groupExists = await this.prisma.post.findFirst({
+        where: { translationGroupId: dto.translationGroupId },
+        select: { id: true },
+      });
+      if (!groupExists) {
+        throw new ResourceNotFoundException('Post translation group', dto.translationGroupId);
+      }
+      const pairTaken = await this.prisma.post.findFirst({
+        where: { translationGroupId: dto.translationGroupId, language },
+        select: { id: true },
+      });
+      if (pairTaken) {
+        throw new ResourceAlreadyExistsException('Post translation', language);
+      }
+    }
+
+    const translationGroupId = dto.translationGroupId ?? crypto.randomUUID();
 
     const post = await this.prisma.post.create({
       data: {
@@ -84,6 +286,8 @@ export class PostsService {
         category: dto.category,
         status: dto.status ?? PostStatus.DRAFT,
         featured: dto.featured ?? false,
+        language,
+        translationGroupId,
         expectedDate: dto.expectedDate ? new Date(dto.expectedDate) : null,
         resources: (dto.resources as any[]) ?? [],
         publishedAt:
@@ -103,7 +307,7 @@ export class PostsService {
       include: { tags: true },
     });
 
-    this.logger.log(`Post created: ${post.slug}`);
+    this.logger.log(`Post created: ${post.slug} [${post.language}]`);
     void this.triggerBlogRevalidation('post.created', post.slug);
     return ResponseHelper.created(
       this.attachReadTime(post),
@@ -113,80 +317,24 @@ export class PostsService {
 
   // ── Get all posts — public (hanya ACTIVE/ONGOING/RESOLVED) ────────────────
   async findAllPublic(query: PostQueryDto & Required<{ page: number; limit: number; search: string; sortBy: string; sortOrder: 'asc' | 'desc' }>) {
-    const { page, limit, sortBy, sortOrder, category, tags, featured, search } = query;
-    const skip = (page - 1) * limit;
-
-    const where: any = {
-      status: {
-        in: [PostStatus.ACTIVE, PostStatus.ONGOING, PostStatus.RESOLVED],
-      },
-    };
-
-    if (category) where.category = category;
-    if (featured !== undefined) where.featured = featured;
-    if (search) {
-      where.OR = [
-        { title: { contains: search, mode: 'insensitive' } },
-        { excerpt: { contains: search, mode: 'insensitive' } },
-      ];
-    }
-    if (tags?.length) {
-      where.tags = { some: { slug: { in: tags } } };
-    }
-
-    const [data, total] = await Promise.all([
-      this.prisma.post.findMany({
-        where,
-        skip,
-        take: limit,
-        orderBy: { [sortBy]: sortOrder },
-        include: { tags: true },
-      }),
-      this.prisma.post.count({ where }),
-    ]);
-
+    const { page, limit } = query;
+    const { items, total } = await this.findGroups(query, PUBLIC_STATUSES);
     const meta = ResponseHelper.buildPaginationMeta(total, page, limit);
-    return ResponseHelper.paginated(data.map(this.attachReadTime), meta);
+    return ResponseHelper.paginated(items, meta);
   }
 
   // ── Get all posts — admin (semua status) ──────────────────────────────────
   async findAllAdmin(query: PostQueryDto & Required<{ page: number; limit: number; search: string; sortBy: string; sortOrder: 'asc' | 'desc' }>) {
-    const { page, limit, sortBy, sortOrder, category, status, tags, featured, search } = query;
-    const skip = (page - 1) * limit;
-
-    const where: any = {};
-    if (category) where.category = category;
-    if (status) where.status = status;
-    if (featured !== undefined) where.featured = featured;
-    if (search) {
-      where.OR = [
-        { title: { contains: search, mode: 'insensitive' } },
-        { excerpt: { contains: search, mode: 'insensitive' } },
-      ];
-    }
-    if (tags?.length) {
-      where.tags = { some: { slug: { in: tags } } };
-    }
-
-    const [data, total] = await Promise.all([
-      this.prisma.post.findMany({
-        where,
-        skip,
-        take: limit,
-        orderBy: { [sortBy]: sortOrder },
-        include: { tags: true },
-      }),
-      this.prisma.post.count({ where }),
-    ]);
-
+    const { page, limit } = query;
+    const { items, total } = await this.findGroups(query, null);
     const meta = ResponseHelper.buildPaginationMeta(total, page, limit);
-    return ResponseHelper.paginated(data.map(this.attachReadTime), meta);
+    return ResponseHelper.paginated(items, meta);
   }
 
   // ── Resolve Series Navigation Context ───────────────────────────────────────
-  private async resolveSeriesContext(postId: string) {
+  private async resolveSeriesContext(post: { id: string; translationGroupId: string }) {
     const seriesItem = await this.prisma.seriesPost.findFirst({
-      where: { postId },
+      where: { translationGroupId: post.translationGroupId },
       include: {
         series: {
           include: {
@@ -198,6 +346,9 @@ export class PostsService {
                     id: true,
                     title: true,
                     slug: true,
+                    language: true,
+                    translationGroupId: true,
+                    status: true,
                   },
                 },
               },
@@ -212,27 +363,83 @@ export class PostsService {
     }
 
     const { series, order } = seriesItem;
-    const allParts = series.posts.map((sp) => ({
-      order: sp.order,
-      id: sp.post.id,
-      title: sp.post.title,
-      slug: sp.post.slug,
-    }));
 
-    const currentIndex = allParts.findIndex((p) => p.order === order);
-    const prevPart = currentIndex > 0 ? allParts[currentIndex - 1] : null;
-    const nextPart = currentIndex < allParts.length - 1 ? allParts[currentIndex + 1] : null;
+    const groupMap = new Map<string, { order: number; posts: typeof series.posts[number]['post'][] }>();
+    for (const sp of series.posts) {
+      const entry = groupMap.get(sp.translationGroupId) ?? {
+        order: sp.order,
+        posts: [],
+      };
+      entry.posts.push(sp.post);
+      groupMap.set(sp.translationGroupId, entry);
+    }
+
+    const groups = [...groupMap.entries()].sort((a, b) => a[1].order - b[1].order);
+    const pickPart = (posts: typeof series.posts[number]['post'][]) => {
+      const sorted = [...posts].sort(
+        (a, b) => (LANGUAGE_RANK[a.language] ?? 9) - (LANGUAGE_RANK[b.language] ?? 9),
+      );
+      return sorted[0];
+    };
+
+    const parts = groups.map(([groupId, entry]) => {
+      const primary = pickPart(entry.posts);
+      return {
+        order: entry.order,
+        groupId,
+        id: primary.id,
+        title: primary.title,
+        slug: primary.slug,
+        translations: entry.posts.map((p) => ({
+          language: p.language,
+          title: p.title,
+          slug: p.slug,
+        })),
+      };
+    });
+
+    const currentIndex = parts.findIndex((p) => p.order === order);
+    const prevPart = currentIndex > 0 ? parts[currentIndex - 1] : null;
+    const nextPart = currentIndex < parts.length - 1 ? parts[currentIndex + 1] : null;
 
     return {
       id: series.id,
       title: series.title,
       slug: series.slug,
       currentOrder: order,
-      totalParts: allParts.length,
-      previousPost: prevPart ? { title: prevPart.title, slug: prevPart.slug } : null,
-      nextPost: nextPart ? { title: nextPart.title, slug: nextPart.slug } : null,
-      parts: allParts,
+      totalParts: parts.length,
+      previousPost: prevPart
+        ? {
+            title: prevPart.title,
+            slug: prevPart.slug,
+            translations: prevPart.translations,
+          }
+        : null,
+      nextPost: nextPart
+        ? {
+            title: nextPart.title,
+            slug: nextPart.slug,
+            translations: nextPart.translations,
+          }
+        : null,
+      parts,
     };
+  }
+
+  private async findTranslationLinks(
+    post: { id: string; translationGroupId: string },
+    statuses: PostStatus[] | null,
+  ) {
+    const siblings = await this.prisma.post.findMany({
+      where: {
+        translationGroupId: post.translationGroupId,
+        id: { not: post.id },
+        ...(statuses ? { status: { in: statuses } } : {}),
+      },
+      select: { language: true, slug: true, status: true },
+      orderBy: [{ language: 'desc' }],
+    });
+    return siblings;
   }
 
   // ── Get one post by slug — public ──────────────────────────────────────────
@@ -244,16 +451,20 @@ export class PostsService {
 
     if (
       !post ||
-      ![PostStatus.ACTIVE, PostStatus.ONGOING, PostStatus.RESOLVED].includes(post.status as any)
+      !PUBLIC_STATUSES.includes(post.status as PostStatus)
     ) {
       throw new ResourceNotFoundException('Post', slug);
     }
 
-    const seriesContext = await this.resolveSeriesContext(post.id);
+    const [seriesContext, translations] = await Promise.all([
+      this.resolveSeriesContext(post),
+      this.findTranslationLinks(post, PUBLIC_STATUSES),
+    ]);
 
     return ResponseHelper.success({
       ...this.attachReadTime(post),
       series: seriesContext,
+      translations,
     });
   }
 
@@ -266,11 +477,15 @@ export class PostsService {
 
     if (!post) throw new ResourceNotFoundException('Post', slug);
 
-    const seriesContext = await this.resolveSeriesContext(post.id);
+    const [seriesContext, translations] = await Promise.all([
+      this.resolveSeriesContext(post),
+      this.findTranslationLinks(post, null),
+    ]);
 
     return ResponseHelper.success({
       ...this.attachReadTime(post),
       series: seriesContext,
+      translations,
     });
   }
 
@@ -290,9 +505,11 @@ export class PostsService {
     // Set publishedAt saat pertama kali artikel dipublikasikan
     const isBeingPublished =
       dto.status &&
-      [PostStatus.ACTIVE, PostStatus.ONGOING].includes(dto.status as any) &&
-      ![PostStatus.ACTIVE, PostStatus.ONGOING].includes(existing.status as any);
+      [PostStatus.ACTIVE, PostStatus.ONGOING].includes(dto.status as PostStatus) &&
+      ![PostStatus.ACTIVE, PostStatus.ONGOING].includes(existing.status as PostStatus);
 
+    // language & translationGroupId tidak bisa diubah lewat PATCH —
+    // versi bahasa dibuat lewat POST dengan translationGroupId.
     const updated = await this.prisma.post.update({
       where: { slug },
       data: {
@@ -344,8 +561,12 @@ export class PostsService {
 
   // ── Get stats (admin) ──────────────────────────────────────────────────────
   async getStats() {
-    const [total, byStatus, byCategory] = await Promise.all([
+    const [totalRecords, groupRows, byStatus, byCategory, byLanguage] = await Promise.all([
       this.prisma.post.count(),
+      this.prisma.post.findMany({
+        select: { translationGroupId: true },
+        distinct: ['translationGroupId'],
+      }),
       this.prisma.post.groupBy({
         by: ['status'],
         _count: { status: true },
@@ -354,21 +575,24 @@ export class PostsService {
         by: ['category'],
         _count: { category: true },
       }),
+      this.prisma.post.groupBy({
+        by: ['language'],
+        _count: { language: true },
+      }),
     ]);
 
     return ResponseHelper.success({
-      total,
+      total: groupRows.length,
+      totalRecords,
       byStatus: Object.fromEntries(
         byStatus.map((s) => [s.status.toLowerCase(), s._count.status]),
       ),
       byCategory: Object.fromEntries(
         byCategory.map((c) => [c.category.toLowerCase(), c._count.category]),
       ),
+      byLanguage: Object.fromEntries(
+        byLanguage.map((l) => [l.language.toLowerCase(), l._count.language]),
+      ),
     });
-  }
-
-  // ── Helper: inject readTime ke response ───────────────────────────────────
-  private attachReadTime<T extends { content: string }>(post: T): T & { readTime: string } {
-    return { ...post, readTime: calculateReadTime(post.content) };
   }
 }
