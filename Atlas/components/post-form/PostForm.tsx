@@ -100,7 +100,7 @@ export function PostForm({ initialData }: PostFormProps) {
     control,
     formState: { errors, isSubmitting },
   } = useForm<PostFormValues>({
-    resolver: zodResolver(postSchema) as any,
+    resolver: zodResolver(postSchema) as ReturnType<typeof zodResolver>,
     defaultValues: {
       title:               initialData?.title ?? '',
       slug:                initialData?.slug ?? '',
