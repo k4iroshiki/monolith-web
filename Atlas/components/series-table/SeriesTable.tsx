@@ -11,7 +11,6 @@ import {
   Layers,
   ChevronLeft,
   ChevronRight,
-  Sparkles,
 } from 'lucide-react';
 import type { SeriesSummary } from '../../lib/api/series';
 import type { PaginationMeta } from '../../lib/api/posts';
@@ -51,7 +50,7 @@ export function SeriesTable({ series, meta }: SeriesTableProps) {
     try {
       await apiFetchBrowser(`/series/admin/${id}`, { method: 'DELETE' });
       router.refresh();
-    } catch (err) {
+    } catch {
       alert('Failed to delete series');
     } finally {
       setIsDeleting(null);
@@ -104,7 +103,7 @@ export function SeriesTable({ series, meta }: SeriesTableProps) {
               <tr>
                 <td colSpan={5} className={styles.emptyState}>
                   <Layers size={32} className="mx-auto mb-2 opacity-30" />
-                  No series found. Click "New Series" to create your first article playlist.
+                  No series found. Click &quot;New Series&quot; to create your first article playlist.
                 </td>
               </tr>
             ) : (
