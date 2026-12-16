@@ -10,9 +10,15 @@
   justify-content: center;
   border-radius: 9999px;
   border: 1px solid var(--color-prima-border);
-  background: linear-gradient(135deg, #FD8A34 0%, #E8741A 100%);
-  color: #ffffff;
-  box-shadow: 0 8px 24px rgba(253, 138, 52, 0.35), 0 4px 12px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(
+    135deg,
+    var(--color-prima) 0%,
+    var(--color-prima-deep) 100%
+  );
+  color: var(--color-text-inverse);
+  box-shadow:
+    0 8px 24px color-mix(in srgb, var(--color-prima) 35%, transparent),
+    0 4px 12px color-mix(in srgb, var(--color-shadow) 25%, transparent);
   cursor: pointer;
   transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 200ms ease, opacity 200ms ease;
@@ -35,8 +41,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #ffffff;
-  border: 2px solid #E8741A;
+  background-color: var(--color-text-inverse);
+  border: 2px solid var(--color-prima-deep);
 }
 
 @media (max-width: 1024px) {
@@ -44,7 +50,7 @@
 }
 
 .mobileTrigger:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--color-text-inverse);
   outline-offset: 3px;
 }
 
