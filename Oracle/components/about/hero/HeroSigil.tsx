@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
+import { UI_COLOR_FALLBACKS } from "@/lib/design/tokens";
 import { SIGIL_GRID } from "./sigil-grid";
 import styles from "./HeroSigil.module.css";
 
@@ -41,9 +42,11 @@ export function HeroSigil() {
     const computed = getComputedStyle(canvas);
     const fontFamily = computed.fontFamily || "monospace";
     const accentColor =
-      computed.getPropertyValue("--color-accent-soft").trim() || "#73B8FC";
+      computed.getPropertyValue("--color-accent-soft").trim() ||
+      UI_COLOR_FALLBACKS.accentSoft;
     const mutedColor =
-      computed.getPropertyValue("--color-text-muted").trim() || "#888888";
+      computed.getPropertyValue("--color-text-muted").trim() ||
+      UI_COLOR_FALLBACKS.textMuted;
 
     const cellDelay = (col: number, row: number) =>
       hash(col * 31 + row * 17) * (ENTRANCE_MS - CELL_RISE_MS);
