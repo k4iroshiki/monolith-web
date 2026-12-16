@@ -1,9 +1,15 @@
 import Link from 'next/link';
 import { Plus, Edit2, Trash2, Star } from 'lucide-react';
-import { getProjectsAdmin } from '../../../lib/api/projects';
+import { getProjectsAdmin, type ProjectStatus } from '../../../lib/api/projects';
 
 interface ProjectsPageProps {
   searchParams: Promise<{ page?: string; status?: string; search?: string }>;
+}
+
+const PROJECT_STATUSES: ProjectStatus[] = ['DRAFT', 'PUBLISHED', 'ARCHIVED'];
+
+function toProjectStatus(v?: string): ProjectStatus | undefined {
+  return PROJECT_STATUSES.includes(v as ProjectStatus) ? (v as ProjectStatus) : undefined;
 }
 
 export default async function ProjectsPage({ searchParams }: ProjectsPageProps) {
@@ -13,7 +19,7 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
   try {
     const res = await getProjectsAdmin({
       page: params.page ? Number(params.page) : 1,
-      status: params.status as any,
+      status: toProjectStatus(params.status),
     });
     data = res;
   } catch {
