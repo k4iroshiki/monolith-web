@@ -37,8 +37,8 @@ IBM Plex Mono (aset global di `Packages/`). Nilai token **hanya** dari file toke
    posisi, animasi, breakpoint custom memakai **CSS Modules**. Ragu? Default CSS Modules.
 4. Jangan rename folder workspace tanpa update `workspaces`, `docker-compose.yml`, dan Dockerfile.
 5. Versi Next.js/React/Tailwind harus sama di semua workspace.
-6. Jangan menyelesaikan item di `Docs/design-system/TODO-KONFIRMASI.md` sendiri.
-   Kontradiksi dicatat, bukan dipilih sepihak.
+6. Item konfirmasi terbuka milik user: kerjakan hanya setelah jawaban eksplisit.
+   Selisih dokumen vs kode dicatat, bukan dipilih sepihak.
 7. Jangan menambah efek/kepadatan visual di ORACLE di luar yang diminta.
    Efek kaya hanya untuk AETHER.
 
@@ -61,17 +61,17 @@ IBM Plex Mono (aset global di `Packages/`). Nilai token **hanya** dari file toke
 | Mengubah visual apa pun | `Docs/design-system/README.md` (lalu ikuti urutan bacanya) |
 | Redesign satu halaman | `Docs/agents/templates/page-redesign.md` |
 | Revisi hasil sebelumnya | `Docs/agents/templates/revision.md` |
-| Komponen UI atau animasi | `Docs/agents/templates/ui-component.md` |
-| Fitur baru (FE/BE) | `Docs/agents/templates/feature-spec.md` |
+| Komponen UI atau animasi | `Docs/agents/templates/component-ui.md` |
+| Fitur baru (FE/BE) | `Docs/agents/templates/featured-spec.md` |
 | Memilih skill | `Docs/agents/skills-routing.md` |
 | Sebelum menyatakan selesai | `Docs/agents/done-checklist.md` |
 | Butuh tahu posisi pekerjaan terkini | `Docs/agents/state/CURRENT.md` |
-| Butuh contoh format prompt | `Docs/agents/examples/` |
 
 ## 5. Sumber Kebenaran
 
-Bila konflik: (1) kode yang berjalan dan file token, (2) `DECISIONS.md` dan file ini,
-(3) dokumen di `Docs/`. Selisih dicatat ke `TODO-KONFIRMASI.md`.
+Bila konflik: (1) kode yang berjalan dan file token, (2) file ini,
+(3) dokumen di `Docs/`. Selisih dilaporkan di laporan sesi dan dicatat ke
+`Docs/agents/state/CURRENT.md`.
 
 # Code Writing & Clean Code Guidelines
 
