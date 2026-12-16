@@ -28,4 +28,4 @@ Manrope, Cormorant Garamond, dan IBM Plex Mono dimuat lewat `next/font/google`. 
 - **ORACLE:** Cormorant untuk judul; Manrope untuk isi; lebar baca maksimal `70ch`.
 - **AETHER:** ZZZ untuk headline identitas; Cormorant untuk pernyataan naratif.
 
-Lisensi ZZZ belum dikonfirmasi, lihat `TODO-KONFIRMASI.md`.
+Lisensi ZZZ belum dikonfirmasi — konfirmasi terbuka, tercatat di `Docs/agents/state/CURRENT.md`.
