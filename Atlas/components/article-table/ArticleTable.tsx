@@ -2,7 +2,8 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Search, Plus, Edit2, Trash2, ChevronLeft, ChevronRight } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { Search, Edit2, Trash2, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { PostSummary, PaginationMeta, AvailableLanguage } from '../../lib/api/posts';
 import { apiFetchBrowser } from '../../lib/api/client-browser';
 import styles from './ArticleTable.module.css';
@@ -12,6 +13,8 @@ import styles from './ArticleTable.module.css';
 interface ArticleTableProps {
   articles: PostSummary[];
   meta: PaginationMeta | null;
+  /** Header halaman dirender server-side dan disuntik dari page. */
+  header?: ReactNode;
 }
 
 // ── Status badge tones ─────────────────────────────────────────────────────────
@@ -132,7 +135,7 @@ function DeleteDialog({ slug, title, onCancel, onDeleted }: DeleteDialogProps) {
 
 // ── Main component ─────────────────────────────────────────────────────────────
 
-export function ArticleTable({ articles, meta }: ArticleTableProps) {
+export function ArticleTable({ articles, meta, header }: ArticleTableProps) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<{ slug: string; title: string } | null>(null);
@@ -175,23 +178,7 @@ export function ArticleTable({ articles, meta }: ArticleTableProps) {
       )}
 
       <div className={styles.container}>
-        {/* Header */}
-        <div className={styles.headerArea}>
-          <div>
-            <h1 className={styles.pageTitle}>Articles</h1>
-            <p className={styles.pageSubtitle}>
-              {meta ? `${meta.total} article${meta.total !== 1 ? 's' : ''}` : 'Blog article management'}
-            </p>
-          </div>
-          <button
-            className={styles.newBtn}
-            onClick={() => router.push('/articles/new')}
-            aria-label="Create new article"
-          >
-            <Plus size={14} aria-hidden="true" />
-            New Article
-          </button>
-        </div>
+        {header}
 
         {/* Filter bar */}
         <form onSubmit={handleSearch} className={styles.filterBar} role="search">

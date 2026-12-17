@@ -14,58 +14,6 @@
 @media (max-width: 1100px) { .container { padding: 1.5rem 1.5rem 3rem; } }
 @media (max-width: 768px)  { .container { padding: 1rem 1rem 3rem; } }
 
-/* ─── Header ─────────────────────────────────────────────────────────────── */
-
-.headerArea {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1.5rem;
-}
-
-.pageTitle {
-  font-family: var(--font-body);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--color-text-primary);
-  line-height: 1.2;
-}
-
-.pageSubtitle {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-  margin-top: 0.25rem;
-}
-
-@media (max-width: 768px) { .pageTitle { font-size: 1.25rem; } }
-
-/* ─── New article button ─────────────────────────────────────────────────── */
-
-.newBtn {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.5rem 1rem;
-  background-color: var(--color-accent);
-  color: var(--color-text-primary);
-  border: none;
-  font-family: var(--font-body);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 120ms ease;
-  flex-shrink: 0;
-}
-
-.newBtn:hover { background-color: var(--color-accent-hover); }
-
-.newBtn:focus-visible {
-  outline: 2px solid var(--color-focus-ring);
-  outline-offset: 2px;
-}
-
 /* ─── Filter bar ─────────────────────────────────────────────────────────── */
 
 .filterBar {
@@ -237,9 +185,9 @@
   white-space: nowrap;
 }
 
-.toneGreen   { color: var(--color-success);  background: rgba(74,222,128,.1);  border-color: rgba(74,222,128,.3);  }
-.toneAmber   { color: var(--color-warning);  background: rgba(245,185,66,.1);  border-color: rgba(245,185,66,.3);  }
-.toneRed     { color: var(--color-danger);   background: rgba(248,113,113,.1); border-color: rgba(248,113,113,.3); }
+.toneGreen   { color: var(--color-success);  background: color-mix(in srgb, var(--color-success) 10%, transparent); border-color: color-mix(in srgb, var(--color-success) 30%, transparent); }
+.toneAmber   { color: var(--color-warning);  background: color-mix(in srgb, var(--color-warning) 10%, transparent); border-color: color-mix(in srgb, var(--color-warning) 30%, transparent); }
+.toneRed     { color: var(--color-danger);   background: color-mix(in srgb, var(--color-danger) 10%, transparent); border-color: color-mix(in srgb, var(--color-danger) 30%, transparent); }
 .toneNeutral { color: var(--color-text-muted); background: var(--color-bg-elevated); border-color: var(--color-border-control); }
 
 /* ─── Action buttons ─────────────────────────────────────────────────────── */
@@ -272,8 +220,8 @@
 
 .iconBtnDelete:hover {
   color: var(--color-danger);
-  border-color: rgba(248, 113, 113, 0.3);
-  background-color: rgba(248, 113, 113, 0.08);
+  border-color: color-mix(in srgb, var(--color-danger) 30%, transparent);
+  background-color: color-mix(in srgb, var(--color-danger) 8%, transparent);
 }
 
 .iconBtn:focus-visible {
@@ -292,30 +240,8 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--color-text-muted);
-  margin-bottom: 1rem;
-}
-
-.retryBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.4375rem 0.875rem;
-  background: transparent;
-  border: 1px solid var(--color-border-control);
-  color: var(--color-text-secondary);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition: border-color 120ms ease, color 120ms ease;
-}
-
-.retryBtn:hover {
-  border-color: var(--color-accent);
-  color: var(--color-text-primary);
-}
-
-/* ─── Skeleton ───────────────────────────────────────────────────────────── */
+  margin: 0;
+}/* ─── Skeleton ───────────────────────────────────────────────────────────── */
 
 @keyframes shimmer {
   from { background-position: 200% 0; }
@@ -363,7 +289,7 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: color-mix(in srgb, var(--color-shadow) 60%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -424,8 +350,8 @@
 
 .dialogDelete {
   padding: 0.4375rem 0.875rem;
-  background-color: rgba(248, 113, 113, 0.12);
-  border: 1px solid rgba(248, 113, 113, 0.4);
+  background-color: color-mix(in srgb, var(--color-danger) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-danger) 40%, transparent);
   color: var(--color-danger);
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -434,7 +360,7 @@
   transition: background-color 120ms ease;
 }
 
-.dialogDelete:hover { background-color: rgba(248, 113, 113, 0.2); }
+.dialogDelete:hover { background-color: color-mix(in srgb, var(--color-danger) 20%, transparent); }
 
 .dialogDelete:disabled {
   opacity: 0.5;
@@ -449,12 +375,11 @@
 /* ─── Responsive ─────────────────────────────────────────────────────────── */
 
 @media (max-width: 640px) {
-  .headerArea { flex-direction: column; align-items: flex-start; }
   .filterBar  { flex-wrap: wrap; }
   .searchWrap { max-width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .skel { animation: none; }
-  .tr, .iconBtn, .filterBtn, .newBtn { transition: none; }
+  .tr, .iconBtn, .filterBtn { transition: none; }
 }
