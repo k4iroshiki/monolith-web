@@ -210,6 +210,26 @@ enum PostStatus {
   CRITICAL
 }
 
+// ── DailyVisitorStat (Analytics) ──────────────────────────────────────────────
+// Agregat pengunjung unik per hari per situs (estimasi berbasis hash IP).
+// IP mentah / hash IP tidak pernah disimpan di tabel ini — hanya angka agregat.
+model DailyVisitorStat {
+  id             String         @id @default(cuid())
+  site           AnalyticsSite
+  date           DateTime       @db.Date
+  uniqueVisitors Int            @default(0) @map("unique_visitors")
+  createdAt      DateTime       @default(now()) @map("created_at")
+  updatedAt      DateTime       @updatedAt @map("updated_at")
+
+  @@unique([site, date])
+  @@map("daily_visitor_stats")
+}
+
+enum AnalyticsSite {
+  ORACLE
+  AETHER
+}
+
 // ── Tag ───────────────────────────────────────────────────────────────────────
 model Tag {
   id    String @id @default(cuid())
