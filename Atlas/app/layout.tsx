@@ -27,8 +27,8 @@ const fontMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Kairoshi Admin',
-  description: 'Admin dashboard for Kairoshi Portfolio',
+  title: 'Atlas',
+  description: 'Admin dashboard Portfolio',
   robots: { index: false, follow: false },
 };
 
