@@ -25,6 +25,8 @@
   --color-accent-hover:       #0B2CB1;
   --color-accent-text:        #3781FC;
   --color-accent-soft:        #73B8FC;
+  --color-accent-muted:       rgba(25, 81, 252, 0.12);
+  --color-accent-border:      rgba(25, 81, 252, 0.25);
   --color-atmosphere:         #CBE9FD;
   --color-focus-ring:         #73B8FC;
 
