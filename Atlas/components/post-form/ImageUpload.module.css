@@ -11,7 +11,7 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 2rem 1rem;
-  border: 1px dashed rgba(228, 224, 220, 0.15);
+  border: 1px dashed color-mix(in srgb, var(--color-text-primary) 15%, transparent);
   border-radius: 8px;
   background: #111216;
   cursor: pointer;
@@ -23,18 +23,18 @@
 
 .dropzone:hover,
 .dropzoneDragging {
-  border-color: rgba(253, 138, 52, 0.4);
-  background: rgba(253, 138, 52, 0.03);
+  border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 3%, transparent);
 }
 
 .dropzoneIcon {
-  color: rgba(228, 224, 220, 0.2);
+  color: color-mix(in srgb, var(--color-text-primary) 20%, transparent);
   margin-bottom: 0.25rem;
 }
 
 .dropzoneText {
   font-size: 0.875rem;
-  color: rgba(228, 224, 220, 0.5);
+  color: color-mix(in srgb, var(--color-text-primary) 50%, transparent);
   margin: 0;
 }
 
