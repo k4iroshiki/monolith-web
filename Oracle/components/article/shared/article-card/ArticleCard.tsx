@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Clock, Layers } from "lucide-react";
 import { useOracleTranslation } from "@/components/providers/LanguageProvider";
-import type { ArticleSeriesBadge } from "@/types/post";
+import type { ArticleSeriesBadge, PostTranslationVariant } from "@/types/post";
 import styles from "./ArticleCard.module.css";
 
 export type ArticleCategory = "development" | "creativity";
@@ -26,6 +26,7 @@ export interface ArticleCardProps {
   featured?: boolean;
   imageUrl?: string | null;
   series?: ArticleSeriesBadge | null;
+  translations?: PostTranslationVariant[];
 }
 
 export function ArticleCard({
@@ -37,6 +38,7 @@ export function ArticleCard({
   readTime,
   imageUrl,
   series,
+  translations,
 }: ArticleCardProps) {
   const { t } = useOracleTranslation();
 
@@ -102,6 +104,16 @@ export function ArticleCard({
               <span className={styles.seriesPart}>
                 {t.articles.seriesPartPrefix} {series.order}/{series.totalParts}
               </span>
+            </span>
+          )}
+
+          {translations && translations.length > 1 && (
+            <span className={styles.langBadges} aria-label="Tersedia dalam beberapa bahasa">
+              {translations.map((v) => (
+                <span key={v.language} className={`${styles.langBadge} font-mono`}>
+                  {v.language}
+                </span>
+              ))}
             </span>
           )}
         </div>

@@ -194,6 +194,26 @@
   white-space: nowrap;
 }
 
+.langBadges {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.langBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  background-color: color-mix(in srgb, var(--color-bg-deep) 60%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
 .title {
   font-size: clamp(1.1875rem, 1.8vw, 1.4375rem);
   font-weight: 700;
