@@ -1,10 +1,10 @@
-import Link from 'next/link';
-import { Plus, Edit2, Trash2, Star } from 'lucide-react';
-import { getProjectsAdmin, type ProjectStatus } from '../../../lib/api/projects';
+import { Star } from 'lucide-react';
+import { PageHeader } from '@/components/page-header/PageHeader';
+import { getProjectsAdmin, type ProjectStatus } from '@/lib/api/projects';
 import styles from './page.module.css';
 
 interface ProjectsPageProps {
-  searchParams: Promise<{ page?: string; status?: string; search?: string }>;
+  searchParams: Promise<{ page?: string; status?: string }>;
 }
 
 const PROJECT_STATUSES: ProjectStatus[] = ['DRAFT', 'PUBLISHED', 'ARCHIVED'];
@@ -38,18 +38,13 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
 
   return (
     <div className={styles.container}>
-      <div className={styles.headerArea}>
-        <div>
-          <h1 className={styles.pageTitle}>Projects</h1>
-          <p className={styles.pageSubtitle}>
-            {meta ? `${meta.total} project${meta.total !== 1 ? 's' : ''}` : 'Portfolio project management'}
-          </p>
-        </div>
-        <Link href="/projects/new" className={styles.newBtn} aria-label="Create new project">
-          <Plus size={14} aria-hidden="true" />
-          New Project
-        </Link>
-      </div>
+      <PageHeader
+        title="Projects"
+        subtitle={
+          meta ? `${meta.total} project${meta.total !== 1 ? 's' : ''}` : 'Portfolio project management'
+        }
+        breadcrumb={[{ label: 'Dashboard', href: '/dashboard' }, { label: 'Projects' }]}
+      />
 
       {projects.length === 0 ? (
         <div className={styles.empty}>
@@ -64,7 +59,9 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
                   {project.status}
                 </span>
                 {project.featured && (
-                  <Star size={13} className={styles.featuredStar} aria-label="Featured" />
+                  <span className={styles.featuredMark} role="img" aria-label="Featured project">
+                    <Star size={13} aria-hidden="true" className={styles.featuredStar} />
+                  </span>
                 )}
               </div>
 
@@ -81,25 +78,6 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
                   ))}
                 </div>
               )}
-
-              <div className={styles.cardFooter}>
-                <Link
-                  href={`/projects/${project.id}/edit`}
-                  className={`${styles.iconBtn} ${styles.iconBtnEdit}`}
-                  title="Edit project"
-                  aria-label={`Edit ${project.title}`}
-                >
-                  <Edit2 size={14} aria-hidden="true" />
-                </Link>
-                <button
-                  type="button"
-                  className={`${styles.iconBtn} ${styles.iconBtnDelete}`}
-                  title="Delete project"
-                  aria-label={`Delete ${project.title}`}
-                >
-                  <Trash2 size={14} aria-hidden="true" />
-                </button>
-              </div>
             </div>
           ))}
         </div>
