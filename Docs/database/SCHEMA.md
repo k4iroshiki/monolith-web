@@ -87,6 +87,15 @@ erDiagram
     }
 
     Post }|--|{ Tag : "PostTags (Many-to-Many)"
+
+    DailyVisitorStat {
+        string id PK "cuid()"
+        AnalyticsSite site "ORACLE | AETHER"
+        date date "unique (site, date)"
+        int unique_visitors "agregat harian"
+        DateTime created_at
+        DateTime updated_at
+    }
 ```
 
 ---
@@ -187,6 +196,15 @@ Menyimpan laporan bug atau masalah konten yang dilaporkan oleh publik.
 
 ---
 
+### 2.7 Model `DailyVisitorStat` (Tabel: `daily_visitor_stats`)
+Agregat pengunjung unik per hari per situs untuk kebutuhan analytics (dikonsumsi Atlas).
+- `id` (String, PK, CUID).
+- `site` (`AnalyticsSite` Enum): `ORACLE` | `AETHER`. Menambah situs memerlukan perubahan enum via migrasi.
+- `date` (DateTime, DB Type Date): bucket hari `YYYY-MM-DD` menurut `ANALYTICS_TIMEZONE`.
+- `uniqueVisitors` (Int, default `0`): estimasi pengunjung unik hari tersebut (bertambah lewat `increment` saat dedup Redis lolos).
+- Unique constraint `(site, date)` — satu baris agregat per situs per hari.
+- Privasi: model ini **hanya** menyimpan agregat. IP mentah maupun hash IP tidak pernah dipersist di tabel mana pun; hash IP hanya hidup di Redis dengan TTL 24 jam untuk dedup.
+
 ## 3. Pola Penyimpanan Redis
 
 Redis 7 digunakan oleh `Server` untuk tiga kebutuhan utama:
@@ -197,6 +215,7 @@ Redis 7 digunakan oleh `Server` untuk tiga kebutuhan utama:
 | `reset:code:<email>` | String | 15 Menit (`900s`) | Menyimpan 6-digit kode verifikasi reset kata sandi sebelum ditukar menjadi token. |
 | `reset:token:<token>` | String | 15 Menit (`900s`) | Menyimpan email pemilik token setelah kode berhasil diverifikasi, digunakan saat `/auth/password/reset`. |
 | `cache:*` | Object/String | Konfigurasi (default 1 hari) | HTTP response caching via NestJS `@nestjs/cache-manager` (`CacheModule`). |
+| `visit:uniq:{scope}:{scopeId}:{yyyy-mm-dd}:{ipHash}` | String (`"1"`) | 24 jam (`86400s`) | Dedup pengunjung unik harian, ditulis via ioredis `SET NX EX` — hanya hit pertama kombinasi scope+tanggal+hash IP yang dihitung. `scope` saat ini `site` dengan `scopeId` `oracle`/`aether`; pola yang sama disiapkan untuk view count proyek (`scope=project`, `scopeId` = id proyek). `ipHash` = HMAC-SHA256(salt harian, IP) — bukan IP mentah. |
 
 ---
 

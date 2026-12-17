@@ -81,6 +81,9 @@ graph LR
 | `CLOUDINARY_API_SECRET` | Opsional | - | Secret key Cloudinary. |
 | `BLOG_REVALIDATE_URL` | Opsional | `http://localhost:3001/api/revalidate` | URL endpoint On-Demand Revalidation Oracle. |
 | `BLOG_REVALIDATE_SECRET` | Opsional | *(random secure string)* | Shared token otorisasi webhook revalidasi Oracle. |
+| `ANALYTICS_SALT_SECRET` | Ya | *(string min 16 char)* | Secret pembentuk salt harian untuk hash IP pengunjung (dedup unik harian). Tidak menyimpan IP mentah. |
+| `ANALYTICS_TIMEZONE` | Opsional | `UTC` (dev) / `Asia/Jakarta` (produksi) | Timezone batas hari agregat pengunjung unik. |
+| `ANALYTICS_EXCLUDED_IPS` | Opsional | *(daftar IP dipisah koma)* | IP (mis. milik admin) yang hitnya tidak dihitung analytics; hanya hidup di `.env`, tidak pernah dipersist/log. |
 
 ### 2.2 Aether (`Aether/.env.local`)
 

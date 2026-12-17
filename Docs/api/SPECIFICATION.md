@@ -170,3 +170,47 @@ Ditangani seragam oleh `AllExceptionsFilter`:
 | `GET` | `/health` | Public | Status umum server (`uptime`, `timestamp`, `environment`). |
 | `GET` | `/health/db` | Public | Pemeriksaan konektivitas database PostgreSQL via Prisma `$queryRaw`. |
 | `GET` | `/health/redis` | Public | Pemeriksaan konektivitas instance Redis via ping command. |
+
+
+### 3.9 Analytics Module (`/api/v1/analytics`) — Unique Daily Visitors
+
+Metrik: **estimasi** pengunjung unik per hari per situs (ORACLE, AETHER). IP mentah tidak pernah disimpan — Server hanya menyimpan hash IP bersalt harian di Redis (TTL 24 jam untuk dedup) dan agregat harian di PostgreSQL. Angka harus ditampilkan sebagai estimasi di UI admin (IP bukan identitas orang: NAT, CGNAT, VPN).
+
+| Metode | Path | Hak Akses | Deskripsi |
+|---|---|---|---|
+| `POST` | `/analytics/visit` | Public (Throttled 30 req/menit/IP) | Beacon dari web publik (Oracle/Aether). Body `{ site, path }`; `site` divalidasi enum (`ORACLE` \| `AETHER`), `path` divalidasi tapi tidak disimpan. Bot (denylist UA) dan sesi admin (Bearer JWT valid / IP dikecualikan) tidak dihitung. Respons `204 No Content` — penulisan agregat dilakukan fire-and-forget. |
+| `GET` | `/analytics/summary` | Bearer JWT (`ADMIN`/`SUPER_ADMIN`) | Ringkasan per situs: `today`, `yesterday`, `todayChangePct`, `last7Days`, `prev7Days`, `changePct` (null bila periode pembanding 0). |
+| `GET` | `/analytics/visitors?range=7d\|30d\|90d` | Bearer JWT (`ADMIN`/`SUPER_ADMIN`) | Deret harian per situs `{ date: YYYY-MM-DD, visitors }`; hari tanpa data diisi 0. Default `range=7d`. |
+
+Contoh request beacon (dari browser Oracle):
+
+```json
+POST /api/v1/analytics/visit
+{ "site": "ORACLE", "path": "/articles/building-monorepo-npm-workspaces" }
+```
+
+Contoh response `GET /analytics/visitors?range=7d` (data dibungkus envelope standar):
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Success",
+  "data": {
+    "sites": {
+      "ORACLE": [
+        { "date": "2026-12-11", "visitors": 0 },
+        { "date": "2026-12-12", "visitors": 3 }
+      ],
+      "AETHER": []
+    }
+  },
+  "timestamp": "2026-12-17T00:00:00.000Z"
+}
+```
+
+Catatan implementasi:
+
+- Batas hari (bucket `YYYY-MM-DD`) dihitung dari `ANALYTICS_TIMEZONE` (default `UTC`; produksi diset `Asia/Jakarta`), bukan timezone server.
+- Salt harian = HMAC-SHA256(`ANALYTICS_SALT_SECRET`, tanggal); hash IP = HMAC-SHA256(salt harian, IP). Rotasi otomatis tiap hari tanpa menyimpan salt.
+- IP asli diselesaikan dari `X-Real-IP` (diset Nginx dari `$remote_addr`) → token pertama `X-Forwarded-For` → `req.ip`; Express berjalan dengan `trust proxy`.
