@@ -1,14 +1,12 @@
 /**
- * Login Route Layout
- * ─────────────────────────────────────────────────────────────────
- * Overrides the root layout for /login only.
- * No TopNav — just a bare full-screen container.
+ * Login route layout. Menimpa root layout hanya untuk /login.
+ * Kontainer full-screen polos, tanpa shell dashboard.
  */
 import type { Metadata } from "next";
 import "../../app/globals.css";
 
 export const metadata: Metadata = {
-  title: "Sign In — Kairoshi Admin",
+  title: "Sign In · Kairoshi Admin",
 };
 
 export default function LoginLayout({

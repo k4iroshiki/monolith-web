@@ -3,7 +3,7 @@ import { LoginForm } from "@/components/login-form/LoginForm";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Sign In — Kairoshi Admin",
+  title: "Sign In · Kairoshi Admin",
   description: "Administrator login for Kairoshi Portfolio dashboard.",
   robots: { index: false, follow: false },
 };
