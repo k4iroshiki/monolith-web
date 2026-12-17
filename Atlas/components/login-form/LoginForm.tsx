@@ -175,7 +175,7 @@ export function LoginForm() {
       {/* Footer note */}
       <p className={styles.footerNote}>
         <Lock size={12} />
-        Private access — unauthorized entry is prohibited
+        Private access. Unauthorized entry is prohibited
       </p>
     </div>
   );
