@@ -43,12 +43,10 @@ export default async function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen">
-      <DashboardGrid
-        stats={stats}
-        content={{ data: content, error: contentError }}
-        health={{ data: health, error: healthError }}
-      />
-    </div>
+    <DashboardGrid
+      stats={stats}
+      content={{ data: content, error: contentError }}
+      health={{ data: health, error: healthError }}
+    />
   );
 }
