@@ -108,7 +108,7 @@ function Card({
   return (
     <section id={id} className={cx(styles.card, className)} aria-labelledby={headingId}>
       <header className={styles.cardHeader}>
-        <h2 id={headingId} className={`${styles.cardTitle} font-zzz text-white`}>{title}</h2>
+        <h2 id={headingId} className={`${styles.cardTitle} font-body`}>{title}</h2>
         {tag && <span className={`${styles.cardTag} font-mono`}>{tag}</span>}
       </header>
       {children}
@@ -231,7 +231,7 @@ function DetailPanel({
       aria-hidden={!open}
     >
       <header className={styles.panelHeader}>
-        <h2 className={`${styles.panelTitle} font-zzz text-white`}>{title}</h2>
+        <h2 className={`${styles.panelTitle} font-body`}>{title}</h2>
         <button ref={closeRef} type="button" className={styles.panelClose} onClick={onClose} aria-label="Close panel">
           <X size={18} />
         </button>
@@ -334,7 +334,7 @@ export function DashboardGrid({
       <div className={styles.container}>
         {/* Header */}
         <header className={styles.headerArea}>
-          <h1 className={`${styles.pageTitle} font-zzz text-white`}>Welcome back, Kairoshi</h1>
+          <h1 className={`${styles.pageTitle} font-body`}>Welcome back, Kairoshi</h1>
           <p className={`${styles.pageSubtitle} text-warm-silver/60 font-body`}>
             Overview of your articles, agent activity, and system health.
           </p>
@@ -352,7 +352,7 @@ export function DashboardGrid({
                 skeleton={<SkeletonMetric />}
                 onRetry={() => retry('stats')}
               >
-                <p className={`${styles.metricValue} font-zzz`}>{totalProjects}</p>
+                <p className={`${styles.metricValue} font-mono`}>{totalProjects}</p>
                 <div className={styles.segmentBar} role="img" aria-label={`${devCount} development, ${designCount} design`}>
                   {intentTotal > 0 && (
                     <>
@@ -376,7 +376,7 @@ export function DashboardGrid({
                 skeleton={<SkeletonMetric />}
                 onRetry={() => retry('stats')}
               >
-                <p className={`${styles.metricValue} font-zzz`}>{totalPosts}</p>
+                <p className={`${styles.metricValue} font-mono`}>{totalPosts}</p>
                 <div className={styles.badgeRow}>
                   <Badge tone="indigo">RESOLVED {resolvedCount}</Badge>
                   <Badge tone="amber">ONGOING {ongoingCount}</Badge>
@@ -499,12 +499,12 @@ export function DashboardGrid({
             <Card id="quick-actions" title="Quick actions" tag="Shortcuts" className={styles.span12}>
               <div className={styles.body}>
                 <div className={styles.actionGrid}>
-                  <Link href={ROUTE_NEW_PROJECT} className={cx(styles.actionBtn, styles.actionPrimary, 'font-zzz')}>
+                  <Link href={ROUTE_NEW_PROJECT} className={cx(styles.actionBtn, styles.actionPrimary, 'font-body')}>
                     <Plus size={18} strokeWidth={2.5} /> New Project
                   </Link>
                   <button
                     type="button"
-                    className={cx(styles.actionBtn, styles.actionMuted, 'font-zzz')}
+                    className={cx(styles.actionBtn, styles.actionMuted, 'font-body')}
                     onClick={runHealthCheck}
                     disabled={checking}
                   >
@@ -530,7 +530,7 @@ export function DashboardGrid({
       <DetailPanel open={panelOpen} title={panelTitle} onClose={closePanel}>
         {selectedContent && (
           <>
-            <h3 className={`${styles.detailTitle} font-body text-white`}>{selectedContent.title}</h3>
+            <h3 className={`${styles.detailTitle} font-body`}>{selectedContent.title}</h3>
             <dl className={`${styles.detailList} font-mono`}>
               <div><dt>type</dt><dd>{selectedContent.kind}</dd></div>
               <div><dt>status</dt><dd><Badge tone={statusTone(selectedContent.status)}>{selectedContent.status.toUpperCase()}</Badge></dd></div>
@@ -545,7 +545,7 @@ export function DashboardGrid({
             )}
             <Link
               href={`/${selectedContent.kind === 'project' ? 'projects' : 'articles'}/${selectedContent.id}`}
-              className={cx(styles.actionBtn, styles.actionPrimary, 'font-zzz')}
+              className={cx(styles.actionBtn, styles.actionPrimary, 'font-body')}
             >
               Open in editor
             </Link>
