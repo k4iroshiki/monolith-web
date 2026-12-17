@@ -13,6 +13,8 @@ import { ContentLanguage, PostStatus, Prisma } from '@prisma/client';
 import { CreatePostDto } from './dto/create-posts.dto';
 import { UpdatePostDto } from './dto/update-posts.dto';
 import { PostQueryDto } from './dto/post-query.dto';
+import { ForkPostDto } from './dto/fork-post.dto';
+import { generateSlug, deduplicateSlug } from '@/utils/slug';
 
 // ── Read-time calculator ───────────────────────────────────────────────────────
 const WORDS_PER_MINUTE = 200;
@@ -125,10 +127,17 @@ export class PostsService {
 
   private buildGroupItem(records: PostWithRelations[]) {
     const primary = this.pickPrimary(records);
-    const translations = this.sortTranslations(records).map((r) => this.toSummary(r));
+    const sorted = this.sortTranslations(records);
+    const translations = sorted.map((r) => this.toSummary(r));
+    const availableLanguages = sorted.map((r) => ({
+      language: r.language,
+      slug: r.slug,
+      status: r.status,
+    }));
     return {
       ...this.toSummary(primary),
       translations,
+      availableLanguages,
     };
   }
 
@@ -557,6 +566,62 @@ export class PostsService {
     this.logger.log(`Post deleted: ${slug}`);
     void this.triggerBlogRevalidation('post.deleted', slug);
     return ResponseHelper.success(null, 'Post deleted successfully');
+  }
+
+  // ── Fork post — buat versi bahasa baru dari artikel yang ada (admin) ─────────
+  async forkPost(slug: string, dto: ForkPostDto) {
+    const source = await this.prisma.post.findUnique({
+      where: { slug },
+      include: { tags: true },
+    });
+    if (!source) throw new ResourceNotFoundException('Post', slug);
+
+    const existing = await this.prisma.post.findFirst({
+      where: {
+        translationGroupId: source.translationGroupId,
+        language: dto.targetLanguage,
+      },
+      select: { id: true },
+    });
+    if (existing) {
+      throw new ResourceAlreadyExistsException('Post translation', dto.targetLanguage);
+    }
+
+    const baseSlug = generateSlug(source.title, dto.targetLanguage);
+    const newSlug = await deduplicateSlug(baseSlug, (candidate) =>
+      this.prisma.post.findUnique({ where: { slug: candidate }, select: { id: true } }).then(Boolean),
+    );
+
+    const forked = await this.prisma.$transaction(async (tx) => {
+      return tx.post.create({
+        data: {
+          title: source.title,
+          slug: newSlug,
+          excerpt: source.excerpt,
+          content: source.content,
+          coverImage: source.coverImage,
+          category: source.category,
+          status: PostStatus.DRAFT,
+          featured: source.featured,
+          language: dto.targetLanguage,
+          translationGroupId: source.translationGroupId,
+          resources: source.resources as any[],
+          tags: source.tags.length
+            ? {
+                connect: source.tags.map((t) => ({ id: t.id })),
+              }
+            : undefined,
+        },
+        include: { tags: true },
+      });
+    });
+
+    this.logger.log(`Post forked: ${source.slug} → ${forked.slug} [${forked.language}]`);
+    void this.triggerBlogRevalidation('post.created', forked.slug);
+    return ResponseHelper.created(
+      this.attachReadTime(forked),
+      'Post forked successfully',
+    );
   }
 
   // ── Get stats (admin) ──────────────────────────────────────────────────────
