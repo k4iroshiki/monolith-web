@@ -14,6 +14,33 @@ export interface PostTag {
   label: string;
 }
 
+/** Ringkasan tiap versi bahasa dalam satu translationGroupId. */
+export interface PostTranslationVariant {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string;
+  coverImage: string | null;
+  language: ContentLanguage;
+  translationGroupId: string;
+  status: PostStatus;
+  readTime: string;
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  expectedDate: string | null;
+  tags: PostTag[];
+  featured: boolean;
+  category: PostCategory;
+}
+
+/** Daftar bahasa yang tersedia per grup (agar UI bisa render badge ID/EN/ID+EN). */
+export interface AvailableLanguage {
+  language: ContentLanguage;
+  slug: string;
+  status: PostStatus;
+}
+
 export interface PostSummary {
   id: string;
   title: string;
@@ -30,6 +57,8 @@ export interface PostSummary {
   publishedAt: string | null;
   createdAt: string;
   updatedAt: string;
+  translations: PostTranslationVariant[];
+  availableLanguages: AvailableLanguage[];
 }
 
 export type ResourceType = 'LIVE_DEMO' | 'SOURCE_CODE' | 'ASSETS' | 'DOCUMENTATION' | 'DESIGN' | 'OTHER';
@@ -93,6 +122,10 @@ export interface CreatePostDto {
 
 export type UpdatePostDto = Partial<CreatePostDto>;
 
+export interface ForkPostDto {
+  targetLanguage: ContentLanguage;
+}
+
 // ── Queries ────────────────────────────────────────────────────────────────────
 
 export async function getPostsAdmin(query: PostQuery = {}): Promise<PaginatedResponse<PostSummary>> {
@@ -139,4 +172,11 @@ export async function updatePost(slug: string, dto: UpdatePostDto): Promise<ApiR
 
 export async function deletePost(slug: string): Promise<ApiResponse<null>> {
   return apiFetch(`/posts/admin/${slug}`, { method: 'DELETE' });
+}
+
+export async function forkPost(slug: string, dto: ForkPostDto): Promise<ApiResponse<PostDetail>> {
+  return apiFetch(`/posts/admin/${slug}/fork`, {
+    method: 'POST',
+    body: JSON.stringify(dto),
+  });
 }
