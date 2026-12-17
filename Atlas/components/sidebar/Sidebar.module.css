@@ -1,0 +1,270 @@
+/* ─── Sidebar — Atlas Navigation ─────────────────────────────────────────── */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 240px;
+  flex-shrink: 0;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  background-color: var(--color-bg-subtle);
+  border-right: 1px solid var(--color-border-strong);
+  z-index: 100;
+}
+
+/* ─── Logo ───────────────────────────────────────────────────────────────── */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  text-decoration: none;
+}
+
+.logo:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.logoMark {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-accent-border);
+  background-color: var(--color-accent-muted);
+  color: var(--color-accent-text);
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.logoLabel {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: 0.03em;
+}
+
+/* ─── Nav ────────────────────────────────────────────────────────────────── */
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem 0.75rem 0;
+  scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
+}
+
+.navList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5625rem 0.75rem;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  transition: background-color 120ms ease, color 120ms ease;
+  border-left: 2px solid transparent;
+}
+
+.navItem:hover {
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+}
+
+.navItem:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.navItemActive {
+  background-color: var(--color-bg-elevated);
+  border-left-color: var(--color-accent);
+  color: var(--color-text-primary);
+}
+
+.navItemActive:hover {
+  background-color: var(--color-bg-elevated);
+}
+
+.navIcon {
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.navLabel {
+  flex: 1;
+}
+
+/* ─── Footer ─────────────────────────────────────────────────────────────── */
+
+.footer {
+  padding: 0.75rem;
+  border-top: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.25rem;
+}
+
+.avatar {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-control);
+  color: var(--color-accent-soft);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.userInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.userEmail {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userRole {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.logoutBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
+  text-align: left;
+}
+
+.logoutBtn:hover {
+  color: var(--color-danger);
+  border-color: rgba(248, 113, 113, 0.2);
+  background-color: rgba(248, 113, 113, 0.06);
+}
+
+.logoutBtn:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.logoutLabel {
+  flex: 1;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 1023px) {
+  .sidebar {
+    width: 56px;
+  }
+
+  .logoLabel,
+  .navLabel,
+  .userInfo,
+  .logoutLabel {
+    display: none;
+  }
+
+  .logo {
+    justify-content: center;
+    padding: 1.25rem 0 1rem;
+  }
+
+  .nav {
+    padding: 0.75rem 0.5rem 0;
+  }
+
+  .navItem {
+    justify-content: center;
+    padding: 0.625rem;
+    border-left: none;
+    border-bottom: 2px solid transparent;
+  }
+
+  .navItemActive {
+    border-bottom-color: var(--color-accent);
+    border-left-color: transparent;
+  }
+
+  .footer {
+    padding: 0.5rem;
+    align-items: center;
+  }
+
+  .user {
+    justify-content: center;
+    padding: 0.5rem 0;
+  }
+
+  .logoutBtn {
+    justify-content: center;
+    padding: 0.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .sidebar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navItem,
+  .logoutBtn {
+    transition: none;
+  }
+}
