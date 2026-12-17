@@ -53,6 +53,11 @@ export const envValidationSchema = Joi.object({
   ADMIN_EMAIL: Joi.string().email().optional(),
   ADMIN_PASSWORD: Joi.string().allow('').optional(),
 
+  // ── Analytics (unique daily visitors) ──────────────────────────────────────
+  ANALYTICS_SALT_SECRET: Joi.string().min(16).required(),
+  ANALYTICS_TIMEZONE: Joi.string().default('UTC'),
+  ANALYTICS_EXCLUDED_IPS: Joi.string().allow('').optional(),
+
   // ── Blog On-Demand Revalidation ───────────────────────────────────────────
   BLOG_REVALIDATE_URL: Joi.string().uri().optional().allow(''),
   BLOG_REVALIDATE_SECRET: Joi.string().optional().allow(''),

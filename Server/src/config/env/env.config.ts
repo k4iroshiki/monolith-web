@@ -62,3 +62,12 @@ export const blogConfig = registerAs('blog', () => ({
   revalidateUrl: process.env.BLOG_REVALIDATE_URL || '',
   revalidateSecret: process.env.BLOG_REVALIDATE_SECRET || '',
 }));
+
+export const analyticsConfig = registerAs('analytics', () => ({
+  saltSecret: process.env.ANALYTICS_SALT_SECRET,
+  timezone: process.env.ANALYTICS_TIMEZONE || 'UTC',
+  excludedIps: (process.env.ANALYTICS_EXCLUDED_IPS || '')
+    .split(',')
+    .map((ip) => ip.trim())
+    .filter(Boolean),
+}));

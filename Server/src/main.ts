@@ -29,6 +29,11 @@ async function bootstrap() {
   const apiVersion = configService.get<string>('app.apiVersion', 'v1');
   const corsOrigin = configService.get<string[]>('cors.origin', ['http://localhost:3000']);
 
+  // ── Proxy trust ────────────────────────────────────────────────────────────
+  // Server selalu di belakang Nginx (produksi) atau proxy dev; tanpa ini
+  // req.ip dan throttler memakai IP proxy, bukan IP pengunjung.
+  app.getHttpAdapter().getInstance().set('trust proxy', 1);
+
   // ── Logger ────────────────────────────────────────────────────────────────
   app.useLogger(createWinstonLogger(nodeEnv));
 
