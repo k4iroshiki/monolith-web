@@ -1,5 +1,6 @@
 import { Bug, FileText, AlertTriangle, HelpCircle, CheckCircle2 } from 'lucide-react';
-import { getReports, resolveReport, type ReportStatus, type ReportType } from '../../../lib/api/reports';
+import { PageHeader } from '@/components/page-header/PageHeader';
+import { getReports, resolveReport, type ReportStatus, type ReportType } from '@/lib/api/reports';
 import styles from './page.module.css';
 
 interface ReportsPageProps {
@@ -56,12 +57,13 @@ export default async function ReportsPage({ searchParams }: ReportsPageProps) {
 
   return (
     <div className={styles.container}>
-      <div>
-        <h1 className={styles.pageTitle}>Reports</h1>
-        <p className={styles.pageSubtitle}>
-          {meta ? `${meta.total} report${meta.total !== 1 ? 's' : ''}` : 'Bug reports and content flags from visitors'}
-        </p>
-      </div>
+      <PageHeader
+        title="Reports"
+        subtitle={
+          meta ? `${meta.total} report${meta.total !== 1 ? 's' : ''}` : 'Bug reports and content flags from visitors'
+        }
+        breadcrumb={[{ label: 'Dashboard', href: '/dashboard' }, { label: 'Reports' }]}
+      />
 
       {reports.length === 0 ? (
         <div className={styles.empty}>

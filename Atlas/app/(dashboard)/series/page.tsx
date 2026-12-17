@@ -1,4 +1,7 @@
+import { PageHeader } from '@/components/page-header/PageHeader';
+import { HeaderLink } from '@/components/page-header/HeaderLink';
 import { SeriesTable } from '@/components/series-table/SeriesTable';
+import { Plus } from 'lucide-react';
 import { getSeriesAdmin } from '@/lib/api/series';
 import type { PostStatus, PostCategory } from '@/lib/api/posts';
 
@@ -41,6 +44,23 @@ export default async function SeriesPage({ searchParams }: SeriesPageProps) {
     <SeriesTable
       series={data?.data ?? []}
       meta={data?.meta ?? null}
+      header={
+        <PageHeader
+          title="Series"
+          subtitle={
+            data?.meta
+              ? `${data.meta.total} series`
+              : 'Organize articles into sequential playlists'
+          }
+          breadcrumb={[{ label: 'Dashboard', href: '/dashboard' }, { label: 'Series' }]}
+          actions={
+            <HeaderLink href="/series/new" aria-label="Create new series">
+              <Plus size={14} aria-hidden="true" />
+              New series
+            </HeaderLink>
+          }
+        />
+      }
     />
   );
 }
