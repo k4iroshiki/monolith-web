@@ -59,8 +59,8 @@
 
 .serverError {
   padding: 0.875rem 1rem;
-  background: rgba(248, 113, 113, 0.08);
-  border: 1px solid rgba(248, 113, 113, 0.3);
+  background: color-mix(in srgb, var(--color-danger) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-danger) 30%, transparent);
   color: var(--color-danger);
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -362,8 +362,8 @@
 
 .removeBtn:hover:not(:disabled) {
   color: var(--color-danger);
-  border-color: rgba(248, 113, 113, 0.3);
-  background-color: rgba(248, 113, 113, 0.08);
+  border-color: color-mix(in srgb, var(--color-danger) 30%, transparent);
+  background-color: color-mix(in srgb, var(--color-danger) 8%, transparent);
 }
 
 .controlBtn:focus-visible {

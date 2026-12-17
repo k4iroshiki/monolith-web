@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Search, Plus, Edit2, Trash2, Layers, ChevronLeft, ChevronRight } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { Search, Edit2, Trash2, Layers, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { SeriesSummary } from '../../lib/api/series';
 import type { PaginationMeta } from '../../lib/api/posts';
 import { apiFetchBrowser } from '../../lib/api/client-browser';
@@ -12,6 +13,7 @@ import styles from './SeriesTable.module.css';
 interface SeriesTableProps {
   series: SeriesSummary[];
   meta: PaginationMeta | null;
+  header?: ReactNode;
 }
 
 const STATUS_TONE: Record<string, string> = {
@@ -23,7 +25,7 @@ const STATUS_TONE: Record<string, string> = {
   CRITICAL: styles.toneNeutral,
 };
 
-export function SeriesTable({ series, meta }: SeriesTableProps) {
+export function SeriesTable({ series, meta, header }: SeriesTableProps) {
   const router = useRouter();
   const [isDeleting, setIsDeleting] = useState<string | null>(null);
 
@@ -58,19 +60,7 @@ export function SeriesTable({ series, meta }: SeriesTableProps) {
 
   return (
     <div className={styles.container}>
-      {/* Header */}
-      <div className={styles.headerArea}>
-        <div>
-          <h1 className={styles.pageTitle}>Series</h1>
-          <p className={styles.pageSubtitle}>
-            {meta ? `${meta.total} series` : 'Organize articles into sequential playlists'}
-          </p>
-        </div>
-        <Link href="/series/new" className={styles.newBtn} aria-label="Create new series">
-          <Plus size={14} aria-hidden="true" />
-          New Series
-        </Link>
-      </div>
+      {header}
 
       {/* Search */}
       <form onSubmit={handleSearch} className={styles.searchForm} role="search">
