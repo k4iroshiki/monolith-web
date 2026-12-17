@@ -1,5 +1,7 @@
+import { Sidebar } from '@/components/sidebar/Sidebar';
 import { TopNav } from '@/components/top-nav/TopNav';
 import { getSessionUser } from '@/lib/auth';
+import styles from './layout.module.css';
 
 export default async function DashboardGroupLayout({
   children,
@@ -7,11 +9,16 @@ export default async function DashboardGroupLayout({
   children: React.ReactNode;
 }) {
   const user = await getSessionUser();
+  const email = user?.email ?? '';
+  const role = user?.role ?? '';
 
   return (
-    <>
-      <TopNav email={user?.email ?? ''} role={user?.role ?? ''} />
-      <main>{children}</main>
-    </>
+    <div className={styles.shell}>
+      <Sidebar email={email} role={role} />
+      <div className={styles.body}>
+        <TopNav />
+        <main className={styles.main}>{children}</main>
+      </div>
+    </div>
   );
 }
