@@ -19,6 +19,7 @@ import {
   cloudinaryConfig,
   throttleConfig,
   blogConfig,
+  analyticsConfig,
   envValidationSchema,
 } from '@/config/env';
 import { redisCacheConfig } from '@/config/redis';
@@ -37,6 +38,7 @@ import { HealthModule } from './modules/health/health.module';
 import { PostsModule } from './modules/posts/posts.module';
 import { TagsModule } from './modules/tags/tags.module';
 import { SeriesModule } from './modules/series/series.module';
+import { AnalyticsModule } from './modules/analytics/analytics.module';
 
 @Module({
   imports: [
@@ -54,6 +56,7 @@ import { SeriesModule } from './modules/series/series.module';
         cloudinaryConfig,
         throttleConfig,
         blogConfig,
+        analyticsConfig,
       ],
       validationSchema: envValidationSchema,
       validationOptions: {
@@ -90,6 +93,7 @@ import { SeriesModule } from './modules/series/series.module';
     PostsModule,
     TagsModule,
     SeriesModule,
+    AnalyticsModule,
   ],
   providers: [
     PrismaService,

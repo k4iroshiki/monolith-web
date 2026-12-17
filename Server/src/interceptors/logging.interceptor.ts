@@ -20,7 +20,7 @@ export class LoggingInterceptor implements NestInterceptor {
     const ctx = context.switchToHttp();
     const request = ctx.getRequest<Request>();
     const response = ctx.getResponse<Response>();
-    const { method, url, ip } = request;
+    const { method, url } = request;
     const start = Date.now();
 
     return next.handle().pipe(
@@ -28,14 +28,12 @@ export class LoggingInterceptor implements NestInterceptor {
         next: () => {
           const duration = Date.now() - start;
           const statusCode = response.statusCode;
-          this.logger.log(
-            `${method} ${url} ${statusCode} — ${duration}ms [${ip}]`,
-          );
+          this.logger.log(`${method} ${url} ${statusCode} — ${duration}ms`);
         },
         error: (error) => {
           const duration = Date.now() - start;
           this.logger.error(
-            `${method} ${url} ERROR — ${duration}ms [${ip}]: ${error.message}`,
+            `${method} ${url} ERROR — ${duration}ms: ${error.message}`,
           );
         },
       }),
