@@ -1,5 +1,6 @@
 import { Mail, MailOpen, MessageSquare, Archive } from 'lucide-react';
-import { getContacts, type ContactStatus } from '../../../lib/api/contacts';
+import { PageHeader } from '@/components/page-header/PageHeader';
+import { getContacts, type ContactStatus } from '@/lib/api/contacts';
 import styles from './page.module.css';
 
 interface ContactsPageProps {
@@ -45,12 +46,13 @@ export default async function ContactsPage({ searchParams }: ContactsPageProps) 
 
   return (
     <div className={styles.container}>
-      <div>
-        <h1 className={styles.pageTitle}>Contacts</h1>
-        <p className={styles.pageSubtitle}>
-          {meta ? `${meta.total} message${meta.total !== 1 ? 's' : ''}` : 'Incoming messages from your contact form'}
-        </p>
-      </div>
+      <PageHeader
+        title="Contacts"
+        subtitle={
+          meta ? `${meta.total} message${meta.total !== 1 ? 's' : ''}` : 'Incoming messages from your contact form'
+        }
+        breadcrumb={[{ label: 'Dashboard', href: '/dashboard' }, { label: 'Contacts' }]}
+      />
 
       {contacts.length === 0 ? (
         <div className={styles.empty}>
