@@ -24,6 +24,7 @@ import {
 import { PostsService } from './posts.service';
 import { CreatePostDto } from './dto/create-posts.dto';
 import { UpdatePostDto } from './dto/update-posts.dto';
+import { ForkPostDto } from './dto/fork-post.dto';
 import { PostQueryDto } from './dto/post-query.dto';
 import { JwtAuthGuard } from '@/guards';
 import { ApiPaginationQuery, Public } from '@/decorators';
@@ -93,6 +94,17 @@ export class PostsController {
   @ApiOperation({ summary: '[Admin] Post statistics by status and category' })
   getStats() {
     return this.postsService.getStats();
+  }
+
+  // POST /posts/admin/:slug/fork — buat versi bahasa baru dari artikel yang ada
+  @Post('admin/:slug/fork')
+  @UseGuards(JwtAuthGuard)
+  @HttpCode(HttpStatus.CREATED)
+  @ApiBearerAuth('access-token')
+  @ApiOperation({ summary: '[Admin] Fork article into a new language version' })
+  @ApiParam({ name: 'slug' })
+  forkPost(@Param('slug') slug: string, @Body() dto: ForkPostDto) {
+    return this.postsService.forkPost(slug, dto);
   }
 
   // PATCH /posts/admin/:slug — update artikel
