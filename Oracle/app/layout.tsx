@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { IBM_Plex_Mono } from "next/font/google";
 import { BlogNavbar } from "@/components/layout/Navbar";
 import { BlogFooter } from "@/components/layout/Footer";
+import { VisitTracker } from "@/components/analytics/VisitTracker";
 import { AnimationProvider } from "@/components/layout/AnimationProvider";
 import { LanguageProvider } from "@/components/providers/LanguageProvider";
 import { UI_COLOR_FALLBACKS } from "@/lib/design/tokens";
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body>
         <LanguageProvider defaultLocale="id">
+          <VisitTracker site="ORACLE" />
           <BlogNavbar />
           <main>
             <AnimationProvider>{children}</AnimationProvider>
