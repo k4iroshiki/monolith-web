@@ -41,15 +41,34 @@ IBM Plex Mono (aset global di `Packages/`). Nilai token **hanya** dari file toke
    Selisih dokumen vs kode dicatat, bukan dipilih sepihak.
 7. Jangan menambah efek/kepadatan visual di ORACLE di luar yang diminta.
    Efek kaya hanya untuk AETHER.
+8. **Aksi git sensitif dilarang.** Agent tidak boleh menjalankan perintah git yang mengubah
+   riwayat, working tree, branch, atau remote. Semua itu dilakukan user sendiri.
+   - **Boleh (read-only):** `git status`, `git diff`, `git log`, `git show`, `git blame`,
+     `git branch` (hanya melihat daftar).
+   - **Dilarang tanpa instruksi eksplisit user di pesan saat itu:** `git add`, `commit`,
+     `push`, `pull`, `fetch`, `merge`, `rebase`, `reset`, `revert`, `cherry-pick`,
+     `checkout`/`switch` (pindah atau buat branch), `restore`, `stash`, `clean`, `tag`,
+     `branch -d/-D`, `remote`, `config`, serta aksi setara lewat CLI atau API lain
+     (misalnya `gh pr create`, `gh release`).
+   - **Tidak pernah dilakukan sekalipun diminta tersirat:** `push --force`, `reset --hard`,
+     `clean -fd`, `--no-verify`, atau perintah lain yang menghapus pekerjaan atau melewati hook.
+     Bila user memintanya, ingatkan risikonya dan minta konfirmasi ulang.
+   - Izin yang diberikan sekali hanya berlaku untuk perintah yang disebut, bukan untuk sesi.
+   - Bila tugas butuh aksi git, berhenti, jelaskan alasannya, dan berikan perintah yang
+     perlu dijalankan user. Jangan menjalankannya sendiri.
+   - Bila ada perubahan uncommitted yang bukan dari tugas ini, jangan disentuh, di-stash,
+     atau di-revert. Laporkan saja.
 
 ---
 
 ## 3. Alur Wajib
 
 1. Baca dokumen yang relevan (lihat router).
-2. **Kirim TODO dan tunggu konfirmasi** sebelum eksekusi. Detail: `docs/agents/workflow.md`.
+2. **Kirim TODO dan tunggu konfirmasi** sebelum eksekusi. Detail: `Docs/agents/workflow.md`.
 3. Eksekusi sesuai ruang lingkup yang disetujui.
 4. Verifikasi dengan `Docs/agents/done-checklist.md` sebelum menyatakan selesai.
+   Tutup dengan daftar file yang berubah dan saran pesan commit (format Conventional Commits).
+   Commit dilakukan user, bukan agent.
 
 ---
 
