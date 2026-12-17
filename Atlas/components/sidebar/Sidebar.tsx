@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -10,7 +11,10 @@ import {
   Mail,
   Bug,
   LogOut,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from 'lucide-react';
+import { AtlasLogoFull, AtlasLogoIcon, SidebarTooltip } from '@kairoshi/ui';
 import { logoutAction } from '@/lib/actions';
 import styles from './Sidebar.module.css';
 
@@ -31,13 +35,24 @@ interface SidebarProps {
 export function Sidebar({ email, role }: SidebarProps) {
   const pathname = usePathname() ?? '';
   const initial = email ? email[0].toUpperCase() : 'A';
+  const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <aside className={styles.sidebar} aria-label="Main navigation">
+    <aside
+      className={`${styles.sidebar} ${collapsed ? styles.sidebarCollapsed : ''}`}
+      aria-label="Main navigation"
+    >
       {/* Logo */}
-      <Link href="/dashboard" className={styles.logo} aria-label="Kairoshi Admin home">
-        <span className={styles.logoMark} aria-hidden="true">K</span>
-        <span className={styles.logoLabel}>Kairoshi</span>
+      <Link
+        href="/dashboard"
+        className={styles.logo}
+        aria-label="Atlas home"
+      >
+        {collapsed ? (
+          <AtlasLogoIcon className={styles.logoIcon} aria-label="Atlas" />
+        ) : (
+          <AtlasLogoFull className={styles.logoFull} aria-label="Atlas" />
+        )}
       </Link>
 
       {/* Nav */}
@@ -47,44 +62,73 @@ export function Sidebar({ email, role }: SidebarProps) {
             const isActive = pathname === href || pathname.startsWith(`${href}/`);
             return (
               <li key={href}>
-                <Link
-                  href={href}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`${styles.navItem} ${isActive ? styles.navItemActive : ''}`}
-                >
-                  <Icon size={16} aria-hidden="true" className={styles.navIcon} />
-                  <span className={styles.navLabel}>{label}</span>
-                </Link>
+                <SidebarTooltip label={label} disabled={!collapsed}>
+                  <Link
+                    href={href}
+                    aria-current={isActive ? 'page' : undefined}
+                    aria-label={collapsed ? label : undefined}
+                    className={`${styles.navItem} ${isActive ? styles.navItemActive : ''}`}
+                  >
+                    <Icon size={16} aria-hidden="true" className={styles.navIcon} />
+                    {!collapsed && <span className={styles.navLabel}>{label}</span>}
+                  </Link>
+                </SidebarTooltip>
               </li>
             );
           })}
         </ul>
       </nav>
 
+      {/* Toggle collapse */}
+      <div className={styles.collapseRow}>
+        <SidebarTooltip label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} disabled={!collapsed}>
+          <button
+            type="button"
+            onClick={() => setCollapsed((v) => !v)}
+            className={styles.collapseBtn}
+            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          >
+            {collapsed ? (
+              <PanelLeftOpen size={14} aria-hidden="true" />
+            ) : (
+              <>
+                <PanelLeftClose size={14} aria-hidden="true" />
+                <span className={styles.collapseBtnLabel}>Collapse</span>
+              </>
+            )}
+          </button>
+        </SidebarTooltip>
+      </div>
+
       {/* User + logout */}
       <div className={styles.footer}>
         <div className={styles.user}>
-          <div className={styles.avatar} aria-hidden="true">
-            {initial}
-          </div>
-          <div className={styles.userInfo}>
-            <span className={styles.userEmail} title={email}>
-              {email || 'Admin'}
-            </span>
-            <span className={styles.userRole}>{role}</span>
-          </div>
+          <SidebarTooltip label={email || 'Admin'} disabled={!collapsed}>
+            <div className={styles.avatar} aria-hidden="true">
+              {initial}
+            </div>
+          </SidebarTooltip>
+          {!collapsed && (
+            <div className={styles.userInfo}>
+              <span className={styles.userEmail} title={email}>
+                {email || 'Admin'}
+              </span>
+              <span className={styles.userRole}>{role}</span>
+            </div>
+          )}
         </div>
 
         <form action={logoutAction}>
-          <button
-            type="submit"
-            className={styles.logoutBtn}
-            aria-label="Sign out"
-            title="Sign out"
-          >
-            <LogOut size={14} aria-hidden="true" />
-            <span className={styles.logoutLabel}>Sign out</span>
-          </button>
+          <SidebarTooltip label="Sign out" disabled={!collapsed}>
+            <button
+              type="submit"
+              className={styles.logoutBtn}
+              aria-label="Sign out"
+            >
+              <LogOut size={14} aria-hidden="true" />
+              {!collapsed && <span className={styles.logoutLabel}>Sign out</span>}
+            </button>
+          </SidebarTooltip>
         </form>
       </div>
     </aside>
