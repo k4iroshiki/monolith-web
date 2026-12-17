@@ -16,7 +16,7 @@ dan satu shared package.
 |---|---|---|
 | **ATLAS** | Dashboard admin | Technical grid |
 | **ORACLE** | Web publik: artikel blog dan kabar pribadi | Editorial, industrial Swiss modern. Efek secukupnya, tidak padat elemen |
-| **AETHER** | Portfolio pribadi | Cinematic technical. Efek lebih kaya diizinkan di sini saja |
+| **AETHER** | Portfolio pribadi | Cinematic technical. Efek lebih kaya hanya diizinkan di sini |
 | `Server` | NestJS, API terpusat | - |
 | `Packages/*` | Shared UI, token, font | - |
 | `Database` | Prisma + PostgreSQL (bukan workspace npm) | - |
@@ -25,7 +25,8 @@ dan satu shared package.
 > root (`workspaces`) sebelum membuat path. Folder bersifat case-sensitive di Docker/Linux.
 
 Palet global: charcoal + electric blue/cyan. Font: ZZZ, Manrope, Cormorant Garamond,
-IBM Plex Mono (aset global di `Packages/`). Nilai token **hanya** dari file token, bukan dari dokumen ini.
+IBM Plex Mono (aset global di `Packages/`). Nilai token **hanya** diambil dari file token,
+bukan dari dokumen ini.
 
 ---
 
@@ -34,30 +35,30 @@ IBM Plex Mono (aset global di `Packages/`). Nilai token **hanya** dari file toke
 1. Web publik (ORACLE, AETHER) **tidak pernah** connect langsung ke database. Semua lewat `Server`.
 2. **Warna selalu dari token.** Dilarang hardcode hex/rgb di komponen.
 3. Tailwind v4 hanya untuk token warna dan tipografi dasar. Layout, spacing custom,
-   posisi, animasi, breakpoint custom memakai **CSS Modules**. Ragu? Default CSS Modules.
-4. Jangan rename folder workspace tanpa update `workspaces`, `docker-compose.yml`, dan Dockerfile.
+   posisi, animasi, dan breakpoint custom memakai **CSS Modules**. Ragu? Default ke CSS Modules.
+4. Jangan rename folder workspace tanpa memperbarui `workspaces`, `docker-compose.yml`, dan Dockerfile.
 5. Versi Next.js/React/Tailwind harus sama di semua workspace.
-6. Item konfirmasi terbuka milik user: kerjakan hanya setelah jawaban eksplisit.
-   Selisih dokumen vs kode dicatat, bukan dipilih sepihak.
-7. Jangan menambah efek/kepadatan visual di ORACLE di luar yang diminta.
-   Efek kaya hanya untuk AETHER.
+6. Item konfirmasi terbuka milik user: kerjakan hanya setelah ada jawaban eksplisit.
+   Selisih antara dokumen dan kode dicatat, bukan dipilih sepihak.
+7. Jangan menambah efek atau kepadatan visual di ORACLE di luar yang diminta.
+   Efek yang lebih kaya hanya untuk AETHER.
 8. **Aksi git sensitif dilarang.** Agent tidak boleh menjalankan perintah git yang mengubah
    riwayat, working tree, branch, atau remote. Semua itu dilakukan user sendiri.
    - **Boleh (read-only):** `git status`, `git diff`, `git log`, `git show`, `git blame`,
-     `git branch` (hanya melihat daftar).
+     `git branch` (hanya untuk melihat daftar).
    - **Dilarang tanpa instruksi eksplisit user di pesan saat itu:** `git add`, `commit`,
      `push`, `pull`, `fetch`, `merge`, `rebase`, `reset`, `revert`, `cherry-pick`,
-     `checkout`/`switch` (pindah atau buat branch), `restore`, `stash`, `clean`, `tag`,
+     `checkout`/`switch` (pindah atau membuat branch), `restore`, `stash`, `clean`, `tag`,
      `branch -d/-D`, `remote`, `config`, serta aksi setara lewat CLI atau API lain
      (misalnya `gh pr create`, `gh release`).
-   - **Tidak pernah dilakukan sekalipun diminta tersirat:** `push --force`, `reset --hard`,
-     `clean -fd`, `--no-verify`, atau perintah lain yang menghapus pekerjaan atau melewati hook.
-     Bila user memintanya, ingatkan risikonya dan minta konfirmasi ulang.
-   - Izin yang diberikan sekali hanya berlaku untuk perintah yang disebut, bukan untuk sesi.
-   - Bila tugas butuh aksi git, berhenti, jelaskan alasannya, dan berikan perintah yang
+   - **Tidak pernah dilakukan, sekalipun diminta secara tersirat:** `push --force`,
+     `reset --hard`, `clean -fd`, `--no-verify`, atau perintah lain yang menghapus pekerjaan
+     atau melewati hook. Bila user memintanya, ingatkan risikonya dan minta konfirmasi ulang.
+   - Izin yang diberikan sekali hanya berlaku untuk perintah yang disebut, bukan untuk seluruh sesi.
+   - Bila tugas membutuhkan aksi git, berhenti, jelaskan alasannya, dan berikan perintah yang
      perlu dijalankan user. Jangan menjalankannya sendiri.
-   - Bila ada perubahan uncommitted yang bukan dari tugas ini, jangan disentuh, di-stash,
-     atau di-revert. Laporkan saja.
+   - Bila ada perubahan uncommitted yang bukan berasal dari tugas ini, jangan disentuh,
+     di-stash, atau di-revert. Cukup laporkan.
 
 ---
 
@@ -68,7 +69,7 @@ IBM Plex Mono (aset global di `Packages/`). Nilai token **hanya** dari file toke
 3. Eksekusi sesuai ruang lingkup yang disetujui.
 4. Verifikasi dengan `Docs/agents/done-checklist.md` sebelum menyatakan selesai.
    Tutup dengan daftar file yang berubah dan saran pesan commit (format Conventional Commits).
-   Commit dilakukan user, bukan agent.
+   Commit dilakukan oleh user, bukan agent.
 
 ---
 
@@ -84,61 +85,66 @@ IBM Plex Mono (aset global di `Packages/`). Nilai token **hanya** dari file toke
 | Fitur baru (FE/BE) | `Docs/agents/templates/featured-spec.md` |
 | Memilih skill | `Docs/agents/skills-routing.md` |
 | Sebelum menyatakan selesai | `Docs/agents/done-checklist.md` |
-| Butuh tahu posisi pekerjaan terkini | `Docs/agents/state/CURRENT.md` |
+| Perlu tahu posisi pekerjaan terkini | `Docs/agents/state/CURRENT.md` |
 
 ## 5. Sumber Kebenaran
 
-Bila konflik: (1) kode yang berjalan dan file token, (2) file ini,
+Bila terjadi konflik: (1) kode yang berjalan dan file token, (2) file ini,
 (3) dokumen di `Docs/`. Selisih dilaporkan di laporan sesi dan dicatat ke
 `Docs/agents/state/CURRENT.md`.
 
-# Code Writing & Clean Code Guidelines
+---
 
-## Core Principles
+# Panduan Penulisan Kode & Clean Code
 
-Write clean, readable, and maintainable code. Prioritize clarity, consistency, and proper structure over unnecessary complexity or excessive explanations.
+## Prinsip Utama
 
-## 1. Comments & Documentation
+Tulis kode yang bersih, mudah dibaca, dan mudah dirawat. Utamakan kejelasan, konsistensi,
+dan struktur yang tepat dibanding kompleksitas atau penjelasan yang berlebihan.
 
-- Avoid excessive or unnecessary comments in source code.
-- Do not add comments that simply describe what the code already makes obvious.
-- Do not explain every function, variable, condition, or statement through comments.
-- Only add comments when the logic is genuinely complex, non-obvious, or requires important context.
-- Use comments to explain **why something is done**, not merely **what the code does**.
-- Preserve existing meaningful comments and documentation.
-- Do not add redundant TODOs, decorative comments, or unnecessary section dividers.
+## 1. Komentar & Dokumentasi
 
-## 2. Code Structure & Readability
+- Hindari komentar yang berlebihan atau tidak perlu di source code.
+- Jangan menambah komentar yang hanya mengulang apa yang sudah jelas dari kodenya.
+- Jangan menjelaskan setiap fungsi, variabel, kondisi, atau statement lewat komentar.
+- Tambahkan komentar hanya bila logikanya benar-benar kompleks, tidak kentara, atau butuh konteks penting.
+- Gunakan komentar untuk menjelaskan **mengapa sesuatu dilakukan**, bukan **apa yang dilakukan kode**.
+- Pertahankan komentar dan dokumentasi yang sudah bermakna.
+- Jangan menambah TODO yang redundan, komentar dekoratif, atau pembatas section yang tidak perlu.
 
-- Maintain a clean, consistent, and logical code structure.
-- Follow the existing project architecture, naming conventions, and formatting standards.
-- Keep functions and components focused on a single responsibility.
-- Avoid unnecessarily long functions, deeply nested conditions, and excessive abstractions.
-- Separate concerns appropriately without overengineering.
-- Use meaningful and descriptive names for variables, functions, components, and files.
-- Maintain consistent indentation, spacing, and line breaks.
-- Group related logic together and separate unrelated responsibilities.
-- Avoid unnecessary one-liners when they reduce readability.
+## 2. Struktur Kode & Keterbacaan
 
-## 3. Implementation Discipline
+- Jaga struktur kode tetap bersih, konsisten, dan logis.
+- Ikuti arsitektur, konvensi penamaan, dan standar format yang sudah ada di proyek.
+- Buat fungsi dan komponen fokus pada satu tanggung jawab.
+- Hindari fungsi yang terlalu panjang, kondisi bersarang yang dalam, dan abstraksi berlebihan.
+- Pisahkan concern secara wajar tanpa overengineering.
+- Gunakan nama yang bermakna dan deskriptif untuk variabel, fungsi, komponen, dan file.
+- Jaga indentasi, spasi, dan baris kosong tetap konsisten.
+- Kelompokkan logika yang berkaitan dan pisahkan tanggung jawab yang tidak berhubungan.
+- Hindari one-liner yang tidak perlu bila mengurangi keterbacaan.
 
-- Prefer simple, efficient, and maintainable solutions.
-- Avoid duplicate code and unnecessary dependencies.
-- Do not introduce abstractions unless they provide practical value.
-- Avoid modifying unrelated code or changing existing behavior without a clear reason.
-- Reuse existing utilities, components, types, and project conventions whenever possible.
-- Keep the implementation proportional to the actual requirements.
+## 3. Disiplin Implementasi
 
-## 4. Final Quality Standard
+- Pilih solusi yang sederhana, efisien, dan mudah dirawat.
+- Hindari kode duplikat dan dependency yang tidak perlu.
+- Jangan membuat abstraksi kecuali memberi manfaat praktis.
+- Hindari mengubah kode yang tidak terkait atau mengubah perilaku yang sudah ada tanpa alasan jelas.
+- Gunakan ulang utility, komponen, tipe, dan konvensi proyek yang sudah ada bila memungkinkan.
+- Jaga implementasi tetap proporsional dengan kebutuhan yang sebenarnya.
 
-Before considering an implementation complete:
+## 4. Standar Kualitas Akhir
 
-- Ensure the code is properly formatted and easy to navigate.
-- Remove unnecessary comments, unused imports, variables, and dead code.
-- Check for duplicated logic and avoid unnecessary complexity.
-- Ensure naming and structure remain consistent with the project.
-- Verify that the implementation works as intended.
+Sebelum menganggap implementasi selesai:
 
-## Final Rule
+- Pastikan kode terformat dengan benar dan mudah dinavigasi.
+- Hapus komentar yang tidak perlu, import, variabel, dan dead code yang tidak terpakai.
+- Periksa logika yang terduplikasi dan hindari kompleksitas yang tidak perlu.
+- Pastikan penamaan dan struktur tetap konsisten dengan proyek.
+- Verifikasi bahwa implementasi berjalan sesuai tujuan.
 
-**Write code that explains itself through its structure and naming. Keep comments minimal, meaningful, and intentional. Prioritize clean architecture, readability, and maintainability without overengineering.**
+## Aturan Akhir
+
+**Tulis kode yang menjelaskan dirinya sendiri lewat struktur dan penamaannya. Jaga komentar
+tetap minimal, bermakna, dan disengaja. Utamakan arsitektur yang bersih, keterbacaan, dan
+kemudahan perawatan tanpa overengineering.**
