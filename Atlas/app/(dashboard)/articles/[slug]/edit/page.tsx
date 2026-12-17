@@ -17,5 +17,10 @@ export default async function EditArticlePage({ params }: EditArticlePageProps) 
     notFound();
   }
 
-  return <PostForm initialData={post} />;
+  return (
+    <PostForm
+      initialData={post}
+      availableLanguages={post.availableLanguages ?? []}
+    />
+  );
 }

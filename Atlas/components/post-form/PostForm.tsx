@@ -5,11 +5,20 @@ import { useForm, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useState } from 'react';
-import { Save, Loader2, ArrowLeft, Eye, EyeOff, Plus, Trash2 } from 'lucide-react';
+import { Save, Loader2, ArrowLeft, Eye, EyeOff, Plus, Trash2, GitBranch } from 'lucide-react';
 import { apiFetchBrowser } from '../../lib/api/client-browser';
-import type { PostDetail, PostCategory, PostStatus, ResourceType, ContentLanguage } from '../../lib/api/posts';
+import type {
+  PostDetail,
+  PostCategory,
+  PostStatus,
+  ResourceType,
+  ContentLanguage,
+  AvailableLanguage,
+} from '../../lib/api/posts';
 import { ImageUpload } from './ImageUpload';
 import styles from './PostForm.module.css';
+
+// ── Helpers ────────────────────────────────────────────────────────────────────
 
 async function createPost(dto: object) {
   return apiFetchBrowser('/posts', { method: 'POST', body: JSON.stringify(dto) });
@@ -17,6 +26,13 @@ async function createPost(dto: object) {
 
 async function updatePost(slug: string, dto: object) {
   return apiFetchBrowser(`/posts/admin/${slug}`, { method: 'PATCH', body: JSON.stringify(dto) });
+}
+
+async function forkPost(slug: string, targetLanguage: ContentLanguage) {
+  return apiFetchBrowser<{ data: { slug: string } }>(`/posts/admin/${slug}/fork`, {
+    method: 'POST',
+    body: JSON.stringify({ targetLanguage }),
+  });
 }
 
 // ── Constants ──────────────────────────────────────────────────────────────────
@@ -32,6 +48,15 @@ const RESOURCE_TYPE_LABELS: Record<ResourceType, string> = {
 
 const RESOURCE_TYPES = Object.keys(RESOURCE_TYPE_LABELS) as ResourceType[];
 const MAX_RESOURCES = 5;
+
+const STATUS_DOT: Record<PostStatus, string> = {
+  ACTIVE:   styles.versionDotPublished,
+  ONGOING:  styles.versionDotPublished,
+  RESOLVED: styles.versionDotDraft,
+  DRAFT:    styles.versionDotDraft,
+  ARCHIVED: styles.versionDotDraft,
+  CRITICAL: styles.versionDotDraft,
+};
 
 // ── Schema ─────────────────────────────────────────────────────────────────────
 
@@ -58,6 +83,8 @@ const postSchema = z.object({
   resources: z.array(resourceSchema).max(MAX_RESOURCES).optional(),
 });
 
+// ── Types ──────────────────────────────────────────────────────────────────────
+
 interface PostFormValues {
   title: string;
   slug: string;
@@ -77,20 +104,62 @@ interface PostFormValues {
   }[];
 }
 
-// ── Props ──────────────────────────────────────────────────────────────────────
-
 interface PostFormProps {
   initialData?: PostDetail;
+  availableLanguages?: AvailableLanguage[];
+}
+
+// ── Version tabs ───────────────────────────────────────────────────────────────
+
+function VersionTabs({
+  currentLanguage,
+  availableLanguages,
+}: {
+  currentLanguage: ContentLanguage;
+  availableLanguages: AvailableLanguage[];
+}) {
+  if (availableLanguages.length <= 1) return null;
+
+  return (
+    <div className={styles.versionTabs} role="tablist" aria-label="Language versions">
+      {availableLanguages.map((v) => {
+        const isActive = v.language === currentLanguage;
+        return isActive ? (
+          <span
+            key={v.language}
+            role="tab"
+            aria-selected="true"
+            className={`${styles.versionTab} ${styles.versionTabActive}`}
+          >
+            <span className={`${styles.versionDot} ${STATUS_DOT[v.status] ?? styles.versionDotDraft}`} aria-hidden="true" />
+            {v.language}
+          </span>
+        ) : (
+          <a
+            key={v.language}
+            href={`/articles/${v.slug}/edit`}
+            role="tab"
+            aria-selected="false"
+            className={styles.versionTab}
+          >
+            <span className={`${styles.versionDot} ${STATUS_DOT[v.status] ?? styles.versionDotDraft}`} aria-hidden="true" />
+            {v.language}
+          </a>
+        );
+      })}
+    </div>
+  );
 }
 
 // ── Component ──────────────────────────────────────────────────────────────────
 
-export function PostForm({ initialData }: PostFormProps) {
+export function PostForm({ initialData, availableLanguages = [] }: PostFormProps) {
   const router = useRouter();
   const isEdit = Boolean(initialData);
   const [serverError, setServerError] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState<string>('');
   const [showPreview, setShowPreview] = useState(false);
+  const [forking, setForking] = useState(false);
 
   const {
     register,
@@ -102,18 +171,18 @@ export function PostForm({ initialData }: PostFormProps) {
   } = useForm<PostFormValues>({
     resolver: zodResolver(postSchema) as ReturnType<typeof zodResolver>,
     defaultValues: {
-      title:               initialData?.title ?? '',
-      slug:                initialData?.slug ?? '',
-      excerpt:             initialData?.excerpt ?? '',
-      content:             initialData?.content ?? '',
-      coverImage:          initialData?.coverImage ?? '',
-      category:            initialData?.category ?? 'DEVELOPMENT',
-      status:              initialData?.status ?? 'DRAFT',
-      featured:            initialData?.featured ?? false,
-      language:            initialData?.language ?? 'ID',
-      translationGroupId:  initialData?.translationGroupId ?? '',
-      tagSlugs:            initialData?.tags.map((t) => t.slug).join(', ') ?? '',
-      resources:           initialData?.resources?.map((r) => ({
+      title:              initialData?.title ?? '',
+      slug:               initialData?.slug ?? '',
+      excerpt:            initialData?.excerpt ?? '',
+      content:            initialData?.content ?? '',
+      coverImage:         initialData?.coverImage ?? '',
+      category:           initialData?.category ?? 'DEVELOPMENT',
+      status:             initialData?.status ?? 'DRAFT',
+      featured:           initialData?.featured ?? false,
+      language:           initialData?.language ?? 'ID',
+      translationGroupId: initialData?.translationGroupId ?? '',
+      tagSlugs:           initialData?.tags.map((t) => t.slug).join(', ') ?? '',
+      resources:          initialData?.resources?.map((r) => ({
         type:        r.type,
         url:         r.url,
         description: r.description ?? '',
@@ -121,11 +190,7 @@ export function PostForm({ initialData }: PostFormProps) {
     },
   });
 
-  // Resources dynamic array
-  const { fields, append, remove } = useFieldArray({
-    control,
-    name: 'resources',
-  });
+  const { fields, append, remove } = useFieldArray({ control, name: 'resources' });
 
   // Auto-generate slug dari title (hanya saat create)
   function handleTitleChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -149,14 +214,11 @@ export function PostForm({ initialData }: PostFormProps) {
     const tagSlugs = values.tagSlugs
       ? values.tagSlugs.split(',').map((s) => s.trim()).filter(Boolean)
       : [];
-
-    // Bersihkan description kosong
     const resources = (values.resources ?? []).map((r) => ({
       type: r.type,
       url: r.url,
       ...(r.description ? { description: r.description } : {}),
     }));
-
     const translationGroupId = values.translationGroupId?.trim() || undefined;
 
     try {
@@ -172,268 +234,335 @@ export function PostForm({ initialData }: PostFormProps) {
     }
   }
 
+  async function handleFork() {
+    if (!initialData) return;
+    setForking(true);
+    setServerError(null);
+
+    const currentLang = initialData.language;
+    const targetLang: ContentLanguage = currentLang === 'ID' ? 'EN' : 'ID';
+
+    try {
+      const res = await forkPost(initialData.slug, targetLang);
+      router.push(`/articles/${res.data.slug}/edit`);
+      router.refresh();
+    } catch (err) {
+      setServerError(err instanceof Error ? err.message : 'Fork failed');
+      setForking(false);
+    }
+  }
+
   const contentValue = watch('content');
   const resourcesValue = watch('resources') ?? [];
+  const currentLanguage = watch('language');
+
+  // Bahasa yang belum ada (untuk label tombol fork)
+  const missingLanguage: ContentLanguage | null = isEdit
+    ? (['ID', 'EN'] as ContentLanguage[]).find(
+        (lang) => !availableLanguages.some((a) => a.language === lang)
+      ) ?? null
+    : null;
 
   return (
     <div className={styles.container}>
       {/* Header */}
       <div className={styles.header}>
         <button type="button" onClick={() => router.back()} className={styles.backBtn}>
-          <ArrowLeft size={16} /> Back
+          <ArrowLeft size={14} aria-hidden="true" /> Back
         </button>
-        <h1 className={`${styles.title} font-zzz text-white`}>
+        <h1 className={styles.title}>
           {isEdit ? 'Edit Article' : 'New Article'}
         </h1>
       </div>
 
-      {serverError && <div className={styles.serverError}>{serverError}</div>}
+      {/* Version tabs — hanya di mode edit, hanya jika >1 versi */}
+      {isEdit && availableLanguages.length > 1 && (
+        <VersionTabs
+          currentLanguage={currentLanguage}
+          availableLanguages={availableLanguages}
+        />
+      )}
+
+      {serverError && (
+        <div className={styles.serverError} role="alert">
+          {serverError}
+        </div>
+      )}
 
       <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
         <div className={styles.grid}>
 
-          {/* ── Left col: main content ───────────────────────────────────── */}
+          {/* ── Main column ──────────────────────────────────────────────── */}
           <div className={styles.mainCol}>
 
-            {/* Title */}
-            <div className={styles.field}>
-              <label className={`${styles.label} font-mono`}>Title</label>
-              <input
-                {...register('title', { onChange: handleTitleChange })}
-                className={styles.input}
-                placeholder="Article title..."
-              />
-              {errors.title && <p className={styles.fieldError}>{errors.title.message}</p>}
-            </div>
-
-            {/* Slug */}
-            <div className={styles.field}>
-              <label className={`${styles.label} font-mono`}>Slug</label>
-              <input {...register('slug')} className={styles.input} placeholder="article-slug" />
-              {errors.slug && <p className={styles.fieldError}>{errors.slug.message}</p>}
+            {/* Title + Slug */}
+            <div className={styles.section}>
+              <div className={styles.field}>
+                <label htmlFor="pf-title" className={styles.label}>Title</label>
+                <input
+                  id="pf-title"
+                  {...register('title', { onChange: handleTitleChange })}
+                  className={styles.input}
+                  placeholder="Article title…"
+                />
+                {errors.title && <p className={styles.fieldError}>{errors.title.message}</p>}
+              </div>
+              <div className={styles.field}>
+                <label htmlFor="pf-slug" className={styles.label}>Slug</label>
+                <input
+                  id="pf-slug"
+                  {...register('slug')}
+                  className={styles.input}
+                  placeholder="article-slug"
+                />
+                {errors.slug && <p className={styles.fieldError}>{errors.slug.message}</p>}
+              </div>
             </div>
 
             {/* Excerpt */}
-            <div className={styles.field}>
-              <label className={`${styles.label} font-mono`}>Excerpt</label>
-              <textarea
-                {...register('excerpt')}
-                className={`${styles.input} ${styles.textarea}`}
-                rows={3}
-                placeholder="Short description shown on article cards..."
-              />
-              {errors.excerpt && <p className={styles.fieldError}>{errors.excerpt.message}</p>}
+            <div className={styles.section}>
+              <div className={styles.field}>
+                <label htmlFor="pf-excerpt" className={styles.label}>Excerpt</label>
+                <textarea
+                  id="pf-excerpt"
+                  {...register('excerpt')}
+                  className={`${styles.input} ${styles.textarea}`}
+                  rows={3}
+                  placeholder="Short description shown on article cards…"
+                />
+                {errors.excerpt && <p className={styles.fieldError}>{errors.excerpt.message}</p>}
+              </div>
             </div>
 
             {/* Content */}
-            <div className={styles.field}>
-              <div className={styles.labelRow}>
-                <label className={`${styles.label} font-mono`}>Content (Markdown)</label>
-                <button
-                  type="button"
-                  className={styles.previewToggle}
-                  onClick={() => setShowPreview((v) => !v)}
-                >
-                  {showPreview ? <EyeOff size={14} /> : <Eye size={14} />}
-                  <span className="font-mono text-xs">{showPreview ? 'Hide Preview' : 'Preview'}</span>
-                </button>
-              </div>
-              {showPreview ? (
-                <div className={`${styles.preview} font-body`}>
-                  <pre className={styles.previewContent}>{contentValue}</pre>
-                </div>
-              ) : (
-                <textarea
-                  {...register('content')}
-                  className={`${styles.input} ${styles.contentArea}`}
-                  rows={20}
-                  placeholder="Write your article in Markdown..."
-                />
-              )}
-              {errors.content && <p className={styles.fieldError}>{errors.content.message}</p>}
-            </div>
-
-            {/* ── Resources ──────────────────────────────────────────────── */}
-            <div className={styles.field}>
-              <div className={styles.labelRow}>
-                <label className={`${styles.label} font-mono`}>
-                  Resources
-                  <span className={styles.labelMeta}>
-                    {resourcesValue.length}/{MAX_RESOURCES}
-                  </span>
-                </label>
-                {fields.length < MAX_RESOURCES && (
+            <div className={styles.section}>
+              <div className={styles.field}>
+                <div className={styles.labelRow}>
+                  <label htmlFor="pf-content" className={styles.label}>Content (Markdown)</label>
                   <button
                     type="button"
-                    onClick={addResource}
-                    className={styles.addResourceBtn}
+                    className={styles.previewToggle}
+                    onClick={() => setShowPreview((v) => !v)}
+                    aria-pressed={showPreview}
                   >
-                    <Plus size={13} />
-                    <span className="font-mono">Add Resource</span>
+                    {showPreview ? <EyeOff size={12} aria-hidden="true" /> : <Eye size={12} aria-hidden="true" />}
+                    {showPreview ? 'Hide preview' : 'Preview'}
                   </button>
+                </div>
+                {showPreview ? (
+                  <div className={styles.preview} aria-label="Markdown preview">
+                    <pre className={styles.previewContent}>{contentValue}</pre>
+                  </div>
+                ) : (
+                  <textarea
+                    id="pf-content"
+                    {...register('content')}
+                    className={`${styles.input} ${styles.contentArea}`}
+                    rows={20}
+                    placeholder="Write your article in Markdown…"
+                  />
+                )}
+                {errors.content && <p className={styles.fieldError}>{errors.content.message}</p>}
+              </div>
+            </div>
+
+            {/* Resources */}
+            <div className={styles.section}>
+              <div className={styles.field}>
+                <div className={styles.labelRow}>
+                  <label className={styles.label}>
+                    Resources
+                    <span className={styles.labelMeta}> {resourcesValue.length}/{MAX_RESOURCES}</span>
+                  </label>
+                  {fields.length < MAX_RESOURCES && (
+                    <button type="button" onClick={addResource} className={styles.addResourceBtn}>
+                      <Plus size={12} aria-hidden="true" /> Add Resource
+                    </button>
+                  )}
+                </div>
+
+                {fields.length === 0 ? (
+                  <div className={styles.resourcesEmpty}>
+                    <p>No resources yet. Add links like live demo, source code, or docs.</p>
+                  </div>
+                ) : (
+                  <div className={styles.resourcesList}>
+                    {fields.map((field, index) => (
+                      <div key={field.id} className={styles.resourceItem}>
+                        <div className={styles.resourceTopRow}>
+                          <select
+                            {...register(`resources.${index}.type`)}
+                            className={`${styles.select} ${styles.resourceTypeSelect}`}
+                            aria-label="Resource type"
+                          >
+                            {RESOURCE_TYPES.map((type) => (
+                              <option key={type} value={type}>{RESOURCE_TYPE_LABELS[type]}</option>
+                            ))}
+                          </select>
+                          <input
+                            {...register(`resources.${index}.url`)}
+                            className={`${styles.input} ${styles.resourceUrlInput}`}
+                            placeholder="https://…"
+                            type="url"
+                            aria-label="Resource URL"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => remove(index)}
+                            className={styles.removeResourceBtn}
+                            aria-label="Remove resource"
+                          >
+                            <Trash2 size={13} aria-hidden="true" />
+                          </button>
+                        </div>
+                        <input
+                          {...register(`resources.${index}.description`)}
+                          className={`${styles.input} ${styles.resourceDescInput}`}
+                          placeholder="Short description (optional)"
+                          aria-label="Resource description"
+                        />
+                        {errors.resources?.[index]?.url && (
+                          <p className={styles.fieldError}>{errors.resources[index].url?.message}</p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
                 )}
               </div>
-
-              {fields.length === 0 ? (
-                <div className={styles.resourcesEmpty}>
-                  <p className="font-mono">No resources yet. Add links like live demo, source code, or docs.</p>
-                </div>
-              ) : (
-                <div className={styles.resourcesList}>
-                  {fields.map((field, index) => (
-                    <div key={field.id} className={styles.resourceItem}>
-                      {/* Row 1: type + url */}
-                      <div className={styles.resourceTopRow}>
-                        {/* Type dropdown */}
-                        <select
-                          {...register(`resources.${index}.type`)}
-                          className={`${styles.select} ${styles.resourceTypeSelect}`}
-                        >
-                          {RESOURCE_TYPES.map((type) => (
-                            <option key={type} value={type}>
-                              {RESOURCE_TYPE_LABELS[type]}
-                            </option>
-                          ))}
-                        </select>
-
-                        {/* URL */}
-                        <input
-                          {...register(`resources.${index}.url`)}
-                          className={`${styles.input} ${styles.resourceUrlInput}`}
-                          placeholder="https://..."
-                          type="url"
-                        />
-
-                        {/* Remove */}
-                        <button
-                          type="button"
-                          onClick={() => remove(index)}
-                          className={styles.removeResourceBtn}
-                          aria-label="Remove resource"
-                        >
-                          <Trash2 size={14} />
-                        </button>
-                      </div>
-
-                      {/* Row 2: description */}
-                      <input
-                        {...register(`resources.${index}.description`)}
-                        className={`${styles.input} ${styles.resourceDescInput}`}
-                        placeholder="Short description (optional)"
-                      />
-
-                      {/* Errors */}
-                      {errors.resources?.[index]?.url && (
-                        <p className={styles.fieldError}>{errors.resources[index].url?.message}</p>
-                      )}
-                      {errors.resources?.[index]?.description && (
-                        <p className={styles.fieldError}>{errors.resources[index].description?.message}</p>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
             </div>
 
           </div>
 
-          {/* ── Right col: metadata ──────────────────────────────────────── */}
+          {/* ── Side column (metadata) ────────────────────────────────────── */}
           <div className={styles.sideCol}>
 
-            {/* Status */}
-            <div className={styles.field}>
-              <label className={`${styles.label} font-mono`}>Status</label>
-              <select {...register('status')} className={styles.select}>
-                {(['DRAFT', 'ACTIVE', 'ONGOING', 'RESOLVED', 'ARCHIVED', 'CRITICAL'] as PostStatus[]).map((s) => (
-                  <option key={s} value={s}>{s}</option>
-                ))}
-              </select>
-            </div>
+            {/* Status + Category + Language */}
+            <div className={styles.section}>
+              <div className={styles.field}>
+                <label htmlFor="pf-status" className={styles.label}>Status</label>
+                <select id="pf-status" {...register('status')} className={styles.select}>
+                  {(['DRAFT', 'ACTIVE', 'ONGOING', 'RESOLVED', 'ARCHIVED', 'CRITICAL'] as PostStatus[]).map((s) => (
+                    <option key={s} value={s}>{s}</option>
+                  ))}
+                </select>
+              </div>
 
-            {/* Category */}
-            <div className={styles.field}>
-              <label className={`${styles.label} font-mono`}>Category</label>
-              <select {...register('category')} className={styles.select}>
-                {(['DEVELOPMENT', 'CREATIVITY'] as PostCategory[]).map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
-            </div>
+              <div className={styles.field}>
+                <label htmlFor="pf-category" className={styles.label}>Category</label>
+                <select id="pf-category" {...register('category')} className={styles.select}>
+                  {(['DEVELOPMENT', 'CREATIVITY'] as PostCategory[]).map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                </select>
+              </div>
 
-            {/* Language */}
-            <div className={styles.field}>
-              <label className={`${styles.label} font-mono`}>Language</label>
-              <select {...register('language')} className={styles.select}>
-                <option value="ID">Indonesia</option>
-                <option value="EN">English</option>
-              </select>
-              <p className={styles.fieldHint}>Article content language. Cannot be changed after publish.</p>
+              <div className={styles.field}>
+                <label htmlFor="pf-language" className={styles.label}>Language</label>
+                <select id="pf-language" {...register('language')} className={styles.select}>
+                  <option value="ID">Indonesia</option>
+                  <option value="EN">English</option>
+                </select>
+                <p className={styles.fieldHint}>Content language. Cannot be changed after publish.</p>
+              </div>
             </div>
 
             {/* Translation Group ID */}
-            <div className={styles.field}>
-              <label className={`${styles.label} font-mono`}>Translation Group ID</label>
-              <input
-                {...register('translationGroupId')}
-                className={styles.input}
-                placeholder="Leave blank to start a new group"
-                readOnly={isEdit}
-                style={isEdit ? { opacity: 0.5, cursor: 'not-allowed' } : undefined}
-              />
-              <p className={styles.fieldHint}>
-                {isEdit
-                  ? 'Read-only after creation — edit via the other language version.'
-                  : 'Paste an existing group ID to link this as a translation of another article.'}
-              </p>
-              {errors.translationGroupId && (
-                <p className={styles.fieldError}>{errors.translationGroupId.message}</p>
-              )}
+            <div className={styles.section}>
+              <div className={styles.field}>
+                <label htmlFor="pf-tgid" className={styles.label}>Translation Group ID</label>
+                <input
+                  id="pf-tgid"
+                  {...register('translationGroupId')}
+                  className={styles.input}
+                  placeholder="Leave blank to start a new group"
+                  readOnly={isEdit}
+                  disabled={isEdit}
+                />
+                <p className={styles.fieldHint}>
+                  {isEdit
+                    ? 'Read-only. Create a new version via the fork button below.'
+                    : 'Paste an existing group ID to link this as a translation.'}
+                </p>
+                {errors.translationGroupId && (
+                  <p className={styles.fieldError}>{errors.translationGroupId.message}</p>
+                )}
+              </div>
             </div>
 
             {/* Cover Image */}
-            <div className={styles.field}>
-              <label className={`${styles.label} font-mono`}>Cover Image</label>
-              <ImageUpload
-                value={watch('coverImage') ?? ''}
-                onChange={(url) => setValue('coverImage', url, { shouldValidate: true })}
-                onError={(msg) => setUploadError(msg)}
-              />
-              {uploadError && <p className={styles.fieldError}>{uploadError}</p>}
-              {errors.coverImage && <p className={styles.fieldError}>{errors.coverImage.message}</p>}
+            <div className={styles.section}>
+              <div className={styles.field}>
+                <label className={styles.label}>Cover Image</label>
+                <ImageUpload
+                  value={watch('coverImage') ?? ''}
+                  onChange={(url) => setValue('coverImage', url, { shouldValidate: true })}
+                  onError={(msg) => setUploadError(msg)}
+                />
+                {uploadError && <p className={styles.fieldError}>{uploadError}</p>}
+                {errors.coverImage && <p className={styles.fieldError}>{errors.coverImage.message}</p>}
+              </div>
             </div>
 
             {/* Tags */}
-            <div className={styles.field}>
-              <label className={`${styles.label} font-mono`}>Tags</label>
-              <input
-                {...register('tagSlugs')}
-                className={styles.input}
-                placeholder="nextjs, monorepo, typescript"
-              />
-              <p className={styles.fieldHint}>Comma-separated tag slugs</p>
+            <div className={styles.section}>
+              <div className={styles.field}>
+                <label htmlFor="pf-tags" className={styles.label}>Tags</label>
+                <input
+                  id="pf-tags"
+                  {...register('tagSlugs')}
+                  className={styles.input}
+                  placeholder="nextjs, monorepo, typescript"
+                />
+                <p className={styles.fieldHint}>Comma-separated tag slugs</p>
+              </div>
             </div>
 
-            {/* Featured */}
-            <div className={styles.checkboxField}>
-              <input
-                {...register('featured')}
-                type="checkbox"
-                id="featured"
-                className={styles.checkbox}
-              />
-              <label htmlFor="featured" className={`${styles.checkboxLabel} font-mono`}>
-                Featured article
-              </label>
+            {/* Featured checkbox */}
+            <div className={styles.section}>
+              <div className={styles.checkboxField}>
+                <input
+                  {...register('featured')}
+                  type="checkbox"
+                  id="pf-featured"
+                  className={styles.checkbox}
+                />
+                <label htmlFor="pf-featured" className={styles.checkboxLabel}>
+                  Featured article
+                </label>
+              </div>
             </div>
 
-            {/* Submit */}
-            <button type="submit" disabled={isSubmitting} className={styles.submitBtn}>
-              {isSubmitting ? (
-                <><Loader2 size={16} className={styles.spinner} /> Saving…</>
-              ) : (
-                <><Save size={16} /> {isEdit ? 'Save Changes' : 'Publish Article'}</>
+            {/* Actions */}
+            <div className={styles.section}>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className={styles.submitBtn}
+              >
+                {isSubmitting ? (
+                  <><Loader2 size={14} className={styles.spinner} aria-hidden="true" /> Saving…</>
+                ) : (
+                  <><Save size={14} aria-hidden="true" /> {isEdit ? 'Save Changes' : 'Create Article'}</>
+                )}
+              </button>
+
+              {/* Fork button — hanya di mode edit, hanya jika ada bahasa yang belum ada */}
+              {isEdit && missingLanguage && (
+                <button
+                  type="button"
+                  disabled={forking}
+                  onClick={handleFork}
+                  className={styles.forkBtn}
+                  title={`Create ${missingLanguage} version`}
+                >
+                  {forking ? (
+                    <><Loader2 size={13} className={styles.spinner} aria-hidden="true" /> Creating…</>
+                  ) : (
+                    <><GitBranch size={13} aria-hidden="true" /> Create {missingLanguage} version</>
+                  )}
+                </button>
               )}
-            </button>
+            </div>
 
           </div>
         </div>
