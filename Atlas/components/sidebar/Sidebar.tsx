@@ -1,76 +1,85 @@
-"use client";
+'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import {
-  LayoutDashboard,
-  FileText,
-  BookOpen,
-  FolderOpen,
-  Mail,
-  Bug,
-  LogOut,
-  PanelLeftClose,
-  PanelLeftOpen,
-} from 'lucide-react';
+import { LogOut, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { AtlasLogoFull, AtlasLogoIcon, SidebarTooltip } from '@kairoshi/ui';
 import { logoutAction } from '@/lib/actions';
+import { NAV_ITEMS, sidebarBadgeCount } from './nav-items';
 import styles from './Sidebar.module.css';
 
-const NAV_ITEMS = [
-  { href: '/dashboard', label: 'Dashboard',  icon: LayoutDashboard },
-  { href: '/articles',  label: 'Articles',   icon: FileText },
-  { href: '/series',    label: 'Series',     icon: BookOpen },
-  { href: '/projects',  label: 'Projects',   icon: FolderOpen },
-  { href: '/contacts',  label: 'Contacts',   icon: Mail },
-  { href: '/reports',   label: 'Reports',    icon: Bug },
-];
+const COLLAPSE_STORAGE_KEY = 'atlas.sidebar.collapsed';
 
 interface SidebarProps {
   email: string;
   role: string;
+  contactsUnread?: number | null;
+  reportsPending?: number | null;
 }
 
-export function Sidebar({ email, role }: SidebarProps) {
+export function Sidebar({ email, role, contactsUnread, reportsPending }: SidebarProps) {
   const pathname = usePathname() ?? '';
   const initial = email ? email[0].toUpperCase() : 'A';
   const [collapsed, setCollapsed] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(COLLAPSE_STORAGE_KEY) === '1') setCollapsed(true);
+    } catch {
+      // localStorage bisa diblokir (private mode); biarkan default expanded.
+    }
+  }, []);
+
+  function toggleCollapsed() {
+    setCollapsed((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(COLLAPSE_STORAGE_KEY, next ? '1' : '0');
+      } catch {
+        // preferensi tidak tersimpan, UI tetap berfungsi
+      }
+      return next;
+    });
+  }
+
+  const badges: Record<'contacts' | 'reports', number | null> = {
+    contacts: sidebarBadgeCount(contactsUnread),
+    reports: sidebarBadgeCount(reportsPending),
+  };
 
   return (
     <aside
       className={`${styles.sidebar} ${collapsed ? styles.sidebarCollapsed : ''}`}
       aria-label="Main navigation"
     >
-      {/* Logo */}
-      <Link
-        href="/dashboard"
-        className={styles.logo}
-        aria-label="Atlas home"
-      >
+      <Link href="/dashboard" className={styles.logo} aria-label="Atlas home">
         {collapsed ? (
-          <AtlasLogoIcon className={styles.logoIcon} aria-label="Atlas" />
+          <AtlasLogoIcon className={styles.logoIcon} aria-hidden="true" />
         ) : (
-          <AtlasLogoFull className={styles.logoFull} aria-label="Atlas" />
+          <AtlasLogoFull className={styles.logoFull} aria-hidden="true" />
         )}
       </Link>
 
-      {/* Nav */}
       <nav className={styles.nav} aria-label="Sections">
         <ul className={styles.navList} role="list">
-          {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+          {NAV_ITEMS.map(({ href, label, icon: Icon, badgeKey }) => {
             const isActive = pathname === href || pathname.startsWith(`${href}/`);
+            const badge = badgeKey ? badges[badgeKey] : null;
             return (
               <li key={href}>
-                <SidebarTooltip label={label} disabled={!collapsed}>
+                <SidebarTooltip label={badge ? `${label} (${badge})` : label} disabled={!collapsed}>
                   <Link
                     href={href}
                     aria-current={isActive ? 'page' : undefined}
-                    aria-label={collapsed ? label : undefined}
+                    aria-label={collapsed ? (badge ? `${label} (${badge})` : label) : undefined}
                     className={`${styles.navItem} ${isActive ? styles.navItemActive : ''}`}
                   >
                     <Icon size={16} aria-hidden="true" className={styles.navIcon} />
                     {!collapsed && <span className={styles.navLabel}>{label}</span>}
+                    {badge !== null && (
+                      <span className={styles.navBadge}>{badge}</span>
+                    )}
                   </Link>
                 </SidebarTooltip>
               </li>
@@ -79,12 +88,11 @@ export function Sidebar({ email, role }: SidebarProps) {
         </ul>
       </nav>
 
-      {/* Toggle collapse */}
       <div className={styles.collapseRow}>
         <SidebarTooltip label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} disabled={!collapsed}>
           <button
             type="button"
-            onClick={() => setCollapsed((v) => !v)}
+            onClick={toggleCollapsed}
             className={styles.collapseBtn}
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
@@ -100,7 +108,6 @@ export function Sidebar({ email, role }: SidebarProps) {
         </SidebarTooltip>
       </div>
 
-      {/* User + logout */}
       <div className={styles.footer}>
         <div className={styles.user}>
           <SidebarTooltip label={email || 'Admin'} disabled={!collapsed}>
@@ -120,11 +127,7 @@ export function Sidebar({ email, role }: SidebarProps) {
 
         <form action={logoutAction}>
           <SidebarTooltip label="Sign out" disabled={!collapsed}>
-            <button
-              type="submit"
-              className={styles.logoutBtn}
-              aria-label="Sign out"
-            >
+            <button type="submit" className={styles.logoutBtn} aria-label="Sign out">
               <LogOut size={14} aria-hidden="true" />
               {!collapsed && <span className={styles.logoutLabel}>Sign out</span>}
             </button>

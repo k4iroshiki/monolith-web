@@ -1,24 +1,22 @@
-/* ─── Sidebar — Atlas Navigation ─────────────────────────────────────────── */
+/* Sidebar — panel navigasi floating Atlas */
 
 .sidebar {
   display: flex;
   flex-direction: column;
   width: 240px;
   flex-shrink: 0;
-  height: 100vh;
   position: sticky;
-  top: 0;
+  top: 12px;
+  max-height: calc(100dvh - 24px);
   background-color: var(--color-bg-subtle);
-  border-right: 1px solid var(--color-border-strong);
+  border: 1px solid var(--color-border-strong);
   z-index: 100;
   transition: width 200ms ease;
 }
 
 .sidebarCollapsed {
-  width: 56px;
+  width: 60px;
 }
-
-/* ─── Logo ───────────────────────────────────────────────────────────────── */
 
 .logo {
   display: flex;
@@ -54,8 +52,6 @@
   flex-shrink: 0;
 }
 
-/* ─── Nav ────────────────────────────────────────────────────────────────── */
-
 .nav {
   flex: 1;
   overflow: visible;
@@ -72,10 +68,12 @@
 }
 
 .navItem {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  padding: 0.5625rem 0.75rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
   color: var(--color-text-secondary);
   text-decoration: none;
   font-family: var(--font-body);
@@ -113,7 +111,19 @@
   flex: 1;
 }
 
-/* ─── Collapsed nav ─────────────────────────────────────────────────────── */
+.navBadge {
+  flex-shrink: 0;
+  min-width: 1.25rem;
+  padding: 0 0.25rem;
+  border: 1px solid var(--color-accent-border);
+  background-color: var(--color-accent-muted);
+  color: var(--color-accent-text);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
 
 .sidebarCollapsed .nav {
   padding: 0.75rem 0.5rem 0;
@@ -121,7 +131,7 @@
 
 .sidebarCollapsed .navItem {
   justify-content: center;
-  padding: 0.625rem;
+  padding: 0.5rem;
   border-left: none;
   border-bottom: 2px solid transparent;
 }
@@ -131,7 +141,13 @@
   border-left-color: transparent;
 }
 
-/* ─── Collapse toggle ────────────────────────────────────────────────────── */
+.sidebarCollapsed .navBadge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  margin: 0;
+  padding: 0 0.1875rem;
+}
 
 .collapseRow {
   padding: 0.5rem 0.75rem;
@@ -149,6 +165,7 @@
   align-items: center;
   gap: 0.5rem;
   width: 100%;
+  min-height: 44px;
   padding: 0.4375rem 0.75rem;
   background: transparent;
   border: 1px solid transparent;
@@ -181,8 +198,6 @@
   padding: 0.5rem;
   justify-content: center;
 }
-
-/* ─── Footer ─────────────────────────────────────────────────────────────── */
 
 .footer {
   padding: 0.75rem;
@@ -222,7 +237,6 @@
   font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 700;
-  cursor: default;
 }
 
 .userInfo {
@@ -255,6 +269,7 @@
   align-items: center;
   gap: 0.5rem;
   width: 100%;
+  min-height: 44px;
   padding: 0.5rem 0.75rem;
   background: transparent;
   border: 1px solid transparent;
@@ -287,8 +302,6 @@
   padding: 0.5rem;
   width: auto;
 }
-
-/* ─── Responsive ─────────────────────────────────────────────────────────── */
 
 @media (max-width: 767px) {
   .sidebar {
