@@ -1,5 +1,8 @@
-import { ArticleTable } from '../../../components/article-table/ArticleTable';
-import { getPostsAdmin, type PostStatus, type PostCategory } from '../../../lib/api/posts';
+import { PageHeader } from '@/components/page-header/PageHeader';
+import { HeaderLink } from '@/components/page-header/HeaderLink';
+import { ArticleTable } from '@/components/article-table/ArticleTable';
+import { Plus } from 'lucide-react';
+import { getPostsAdmin, type PostStatus, type PostCategory } from '@/lib/api/posts';
 
 interface ArticlesPageProps {
   searchParams: Promise<{
@@ -41,6 +44,23 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
     <ArticleTable
       articles={data?.data ?? []}
       meta={data?.meta ?? null}
+      header={
+        <PageHeader
+          title="Articles"
+          subtitle={
+            data?.meta
+              ? `${data.meta.total} article${data.meta.total !== 1 ? 's' : ''}`
+              : 'Blog article management'
+          }
+          breadcrumb={[{ label: 'Dashboard', href: '/dashboard' }, { label: 'Articles' }]}
+          actions={
+            <HeaderLink href="/articles/new" aria-label="Create new article">
+              <Plus size={14} aria-hidden="true" />
+              New article
+            </HeaderLink>
+          }
+        />
+      }
     />
   );
 }
