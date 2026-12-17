@@ -1,6 +1,7 @@
 .wrapper {
   position: relative;
-  display: contents;
+  display: inline-flex;
+  align-items: center;
 }
 
 .tooltip {

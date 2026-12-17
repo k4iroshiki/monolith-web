@@ -58,13 +58,8 @@
 
 .nav {
   flex: 1;
-  overflow-y: auto;
+  overflow: visible;
   padding: 0.75rem 0.75rem 0;
-  scrollbar-width: none;
-}
-
-.nav::-webkit-scrollbar {
-  display: none;
 }
 
 .navList {
