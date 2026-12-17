@@ -1,16 +1,8 @@
 /* ─── LoginForm — Admin Auth Card ───────────────────────────────────────── */
 
-/* ─── Animations ─────────────────────────────────────────────────────────── */
-
 @keyframes card-enter {
-  from {
-    opacity: 0;
-    transform: translateY(28px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes shake {
@@ -37,232 +29,160 @@
 .card {
   width: 100%;
   max-width: 420px;
-  background-color: var(--color-surface);
-  border: 1px solid rgba(253, 138, 52, 0.12);
-  border-radius: 1.5rem;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-strong);
   padding: 2.5rem 2.5rem 2rem;
   display: flex;
   flex-direction: column;
   gap: 0;
-
-  /* Glassmorphism effect */
-  backdrop-filter: blur(32px);
-  -webkit-backdrop-filter: blur(32px);
-
-  /* Layered shadows — depth + prima glow */
-  box-shadow:
-    0 0 0 1px rgba(253, 138, 52, 0.06),
-    0 8px 40px rgba(0, 0, 0, 0.45),
-    0 32px 80px rgba(0, 0, 0, 0.25),
-    0 0 80px rgba(253, 138, 52, 0.04);
-
-  animation: card-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-
-  position: relative;
-  overflow: hidden;
+  animation: card-enter 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Subtle top highlight line */
-.card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 10%;
-  right: 10%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(253, 138, 52, 0.30),
-    transparent
-  );
-  border-radius: 999px;
-}
-
-/* Ambient prima glow top-right corner */
-.card::after {
-  content: "";
-  position: absolute;
-  top: -60px;
-  right: -60px;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(253, 138, 52, 0.08) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-/* Shake animation triggered via JS class add */
 .shake {
   animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards !important;
 }
 
-/* ─── Logo ────────────────────────────────────────────────────────────────── */
+/* ─── Logo ───────────────────────────────────────────────────────────────── */
 
 .logoArea {
   display: flex;
   align-items: center;
   gap: 0.875rem;
   margin-bottom: 2.5rem;
-  position: relative;
-  z-index: 1;
 }
 
 .logoIcon {
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 0.875rem;
+  width: 2.5rem;
+  height: 2.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--color-prima-muted);
-  border: 1px solid var(--color-prima-border);
-  box-shadow: 0 0 20px var(--color-prima-glow);
+  background-color: var(--color-accent-muted);
+  border: 1px solid var(--color-accent-border);
   flex-shrink: 0;
 }
 
 .logoLetter {
-  font-family: var(--font-zzz);
-  font-size: 1.25rem;
-  color: var(--color-prima);
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  color: var(--color-accent-text);
   line-height: 1;
-  letter-spacing: 0;
 }
 
 .logoName {
-  font-family: var(--font-zzz);
-  font-size: 1.25rem;
-  color: #ffffff;
-  letter-spacing: 0.04em;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: 0.03em;
 }
 
-/* ─── Heading ─────────────────────────────────────────────────────────────── */
+/* ─── Heading ────────────────────────────────────────────────────────────── */
 
 .headingArea {
   margin-bottom: 2rem;
-  position: relative;
-  z-index: 1;
 }
 
 .title {
-  font-family: var(--font-zzz);
-  font-size: 2rem;
+  font-family: var(--font-body);
+  font-size: 1.5rem;
   font-weight: 700;
-  color: #ffffff;
-  line-height: 1.1;
-  margin-bottom: 0.5rem;
-  letter-spacing: 0.01em;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+  margin-bottom: 0.375rem;
 }
 
 .subtitle {
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  color: var(--color-warm-silver);
-  opacity: 0.5;
-  letter-spacing: 0.01em;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
 }
 
-/* ─── Form ────────────────────────────────────────────────────────────────── */
+/* ─── Form ───────────────────────────────────────────────────────────────── */
 
 .form {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  position: relative;
-  z-index: 1;
 }
-
-/* ─── Field Group ─────────────────────────────────────────────────────────── */
 
 .fieldGroup {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.375rem;
+}
+
+.labelRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .label {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-warm-silver);
-  opacity: 0.5;
-  padding-left: 0.25rem;
-  transition: opacity 150ms ease;
+  color: var(--color-text-secondary);
 }
 
-.fieldGroup:focus-within .label {
-  opacity: 0.9;
-  color: var(--color-prima);
-}
-
-/* ─── Input Wrapper ───────────────────────────────────────────────────────── */
+/* ─── Input wrapper ──────────────────────────────────────────────────────── */
 
 .inputWrapper {
   position: relative;
   display: flex;
   align-items: center;
-  background-color: var(--color-base);
-  border: 1px solid var(--color-muted-hover);
-  border-radius: 0.875rem;
-  transition:
-    border-color 200ms ease,
-    box-shadow 200ms ease,
-    background-color 200ms ease;
+  background-color: var(--color-bg-canvas);
+  border: 1px solid var(--color-border-control);
+  transition: border-color 150ms ease;
 }
 
 .inputWrapper:hover {
-  border-color: rgba(253, 138, 52, 0.20);
+  border-color: var(--color-text-muted);
 }
 
-.inputWrapperFocused {
-  border-color: var(--color-prima-border) !important;
-  box-shadow: 0 0 0 3px var(--color-prima-muted), 0 0 20px rgba(253, 138, 52, 0.08);
-  background-color: rgba(253, 138, 52, 0.02);
+.inputWrapperFocused,
+.inputWrapper:focus-within {
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 0 0 2px var(--color-accent-muted);
 }
 
 .inputWrapperError {
-  border-color: rgba(239, 68, 68, 0.45) !important;
-  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.08);
+  border-color: var(--color-danger) !important;
 }
 
-.inputWrapperError:is(.inputWrapperFocused) {
-  border-color: rgba(239, 68, 68, 0.65) !important;
+.inputWrapperError.inputWrapperFocused,
+.inputWrapperError:focus-within {
+  box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.12);
 }
 
-/* ─── Input ───────────────────────────────────────────────────────────────── */
+/* ─── Input ──────────────────────────────────────────────────────────────── */
 
 .inputIcon {
   position: absolute;
-  left: 1rem;
-  color: var(--color-warm-silver);
-  opacity: 0.35;
+  left: 0.875rem;
+  color: var(--color-text-muted);
   pointer-events: none;
-  transition: opacity 150ms ease, color 150ms ease;
-}
-
-.inputWrapperFocused .inputIcon {
-  opacity: 0.8;
-  color: var(--color-prima);
 }
 
 .input {
   width: 100%;
-  height: 3rem;
-  padding: 0 1rem 0 2.875rem;
+  height: 2.75rem;
+  padding: 0 0.875rem 0 2.625rem;
   background: transparent;
   border: none;
   outline: none;
   font-family: var(--font-mono);
-  font-size: 0.9375rem;
-  color: #ffffff;
+  font-size: 0.875rem;
+  color: var(--color-text-primary);
   letter-spacing: 0.02em;
 }
 
 .input::placeholder {
-  color: var(--color-warm-silver);
-  opacity: 0.2;
-  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+  opacity: 0.6;
 }
 
 .input:disabled {
@@ -270,137 +190,109 @@
   cursor: not-allowed;
 }
 
-/* Password field has extra right padding for the eye button */
 .inputPassword {
-  padding-right: 3rem;
+  padding-right: 2.75rem;
 }
 
-/* ─── Eye (show/hide password) button ────────────────────────────────────── */
+/* ─── Eye button ─────────────────────────────────────────────────────────── */
 
 .eyeButton {
   position: absolute;
-  right: 0.875rem;
+  right: 0.625rem;
   background: transparent;
   border: none;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-warm-silver);
-  opacity: 0.35;
+  color: var(--color-text-muted);
   padding: 0.375rem;
-  border-radius: 0.375rem;
-  transition: opacity 150ms ease, color 150ms ease, background-color 150ms ease;
+  transition: color 150ms ease;
 }
 
 .eyeButton:hover {
-  opacity: 0.8;
-  color: var(--color-prima);
-  background-color: var(--color-prima-muted);
+  color: var(--color-text-primary);
 }
 
-/* ─── Error Message ───────────────────────────────────────────────────────── */
+.eyeButton:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ─── Error message ──────────────────────────────────────────────────────── */
 
 .errorArea {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.375rem;
   min-height: 1.25rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.04em;
-  color: #EF4444;
+  color: var(--color-danger);
   opacity: 0;
   transform: translateY(-4px);
-  transition: opacity 200ms ease, transform 200ms ease;
-  padding: 0 0.25rem;
+  transition: opacity 150ms ease, transform 150ms ease;
 }
 
 .errorAreaVisible {
   opacity: 1;
   transform: translateY(0);
-  animation: error-in 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: error-in 150ms ease forwards;
 }
 
-/* ─── Submit Button ───────────────────────────────────────────────────────── */
+/* ─── Submit button ──────────────────────────────────────────────────────── */
 
 .submitButton {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.625rem;
+  gap: 0.5rem;
   width: 100%;
-  height: 3rem;
+  height: 2.75rem;
   margin-top: 0.25rem;
   border: none;
-  border-radius: 0.875rem;
   cursor: pointer;
-  font-family: var(--font-zzz);
-  font-size: 1rem;
-  letter-spacing: 0.04em;
-  color: #ffffff;
-  overflow: hidden;
-
-  /* Prima orange gradient */
-  background: linear-gradient(135deg, #FD8A34 0%, #E8741A 100%);
-  box-shadow:
-    0 4px 20px rgba(253, 138, 52, 0.35),
-    0 8px 40px rgba(253, 138, 52, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-
-  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Glass shimmer overlay */
-.submitButton::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 50%);
-  border-radius: inherit;
-  pointer-events: none;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--color-text-primary);
+  background-color: var(--color-accent);
+  transition: background-color 150ms ease;
 }
 
 .submitButton:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow:
-    0 8px 32px rgba(253, 138, 52, 0.45),
-    0 16px 48px rgba(253, 138, 52, 0.20),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  background: linear-gradient(135deg, #FE9244 0%, #FD8A34 100%);
+  background-color: var(--color-accent-hover);
 }
 
-.submitButton:active:not(:disabled) {
-  transform: translateY(0);
-  box-shadow: 0 2px 12px rgba(253, 138, 52, 0.30);
+.submitButton:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
 }
 
 .submitButton:disabled {
   cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .submitButtonLoading {
-  background: linear-gradient(135deg, #CC6F28 0%, #B5611A 100%) !important;
-  box-shadow: 0 4px 16px rgba(253, 138, 52, 0.20) !important;
-  transform: none !important;
+  opacity: 0.7;
 }
 
-/* Arrow icon — slides right on hover */
 .arrowIcon {
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 150ms ease;
 }
 
 .submitButton:hover:not(:disabled) .arrowIcon {
   transform: translateX(3px);
 }
 
-/* Spinner */
 .spinner {
   animation: spin 0.8s linear infinite;
 }
 
-/* ─── Footer Note ─────────────────────────────────────────────────────────── */
+/* ─── Footer note ────────────────────────────────────────────────────────── */
 
 .footerNote {
   display: flex;
@@ -409,39 +301,14 @@
   gap: 0.5rem;
   margin-top: 2rem;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-warm-silver);
-  opacity: 0.25;
-  position: relative;
-  z-index: 1;
+  color: var(--color-text-muted);
+  opacity: 0.5;
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   Forgot-password additions
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-/* Field yang tidak melacak fokus lewat JS (alur forgot-password) */
-.inputWrapper:focus-within {
-  border-color: var(--color-prima-border);
-  box-shadow: 0 0 0 3px var(--color-prima-muted), 0 0 20px rgba(253, 138, 52, 0.08);
-  background-color: rgba(253, 138, 52, 0.02);
-}
-
-.inputWrapper:focus-within .inputIcon {
-  opacity: 0.8;
-  color: var(--color-prima);
-}
-
-/* ─── Label row + "Forgot password?" link ────────────────────────────────── */
-
-.labelRow {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-}
+/* ─── Forgot-password / links ────────────────────────────────────────────── */
 
 .forgotLink,
 .linkButton {
@@ -452,32 +319,29 @@
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.04em;
-  color: var(--color-warm-silver);
-  opacity: 0.6;
+  color: var(--color-text-muted);
   text-decoration: underline;
   text-underline-offset: 3px;
-  transition: color 150ms ease, opacity 150ms ease;
+  transition: color 150ms ease;
 }
 
 .forgotLink:hover:not(:disabled),
 .linkButton:hover:not(:disabled) {
-  color: var(--color-prima);
-  opacity: 1;
+  color: var(--color-accent-text);
 }
 
 .forgotLink:disabled,
 .linkButton:disabled {
   cursor: default;
-  opacity: 0.35;
+  opacity: 0.4;
   text-decoration: none;
 }
 
 .forgotLink:focus-visible,
 .linkButton:focus-visible,
 .backButton:focus-visible {
-  outline: 2px solid var(--color-prima);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 3px;
-  border-radius: 0.25rem;
 }
 
 /* ─── Back button ────────────────────────────────────────────────────────── */
@@ -495,22 +359,18 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
-  color: var(--color-warm-silver);
-  opacity: 0.6;
-  transition: color 150ms ease, opacity 150ms ease;
-  position: relative;
-  z-index: 1;
+  color: var(--color-text-muted);
+  transition: color 150ms ease;
 }
 
 .backButton:hover {
-  color: var(--color-prima);
-  opacity: 1;
+  color: var(--color-text-primary);
 }
 
-/* ─── Verification code input ────────────────────────────────────────────── */
+/* ─── Verification code ──────────────────────────────────────────────────── */
 
 .codeInput {
-  padding: 0 1rem 0 2.875rem;
+  padding: 0 1rem 0 2.625rem;
   font-size: 1.375rem;
   letter-spacing: 0.5em;
   font-variant-numeric: tabular-nums;
@@ -520,7 +380,7 @@
   letter-spacing: 0.5em;
 }
 
-/* ─── Helper / notice / resend ───────────────────────────────────────────── */
+/* ─── Helper / notice ────────────────────────────────────────────────────── */
 
 .helperText,
 .helperError {
@@ -530,21 +390,17 @@
   font-size: 0.75rem;
   line-height: 1.5;
   letter-spacing: 0.02em;
-  color: var(--color-warm-silver);
-  opacity: 0.6;
-  position: relative;
-  z-index: 1;
+  color: var(--color-text-muted);
 }
 
 .helperText strong {
-  color: #ffffff;
+  color: var(--color-text-primary);
   font-weight: 600;
   word-break: break-all;
 }
 
 .helperError {
-  color: #EF4444;
-  opacity: 1;
+  color: var(--color-danger);
 }
 
 .resendRow {
@@ -553,8 +409,6 @@
   justify-content: space-between;
   gap: 1rem;
   margin-top: 1.25rem;
-  position: relative;
-  z-index: 1;
 }
 
 .noticeArea {
@@ -563,15 +417,12 @@
   gap: 0.5rem;
   margin-bottom: 1.25rem;
   padding: 0.625rem 0.875rem;
-  border-radius: 0.75rem;
-  border: 1px solid rgba(245, 185, 66, 0.30);
+  border: 1px solid rgba(245, 185, 66, 0.3);
   background: rgba(245, 185, 66, 0.08);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.02em;
-  color: #F5B942;
-  position: relative;
-  z-index: 1;
+  color: var(--color-warning);
 }
 
 /* ─── Success state ──────────────────────────────────────────────────────── */
@@ -581,19 +432,30 @@
   flex-direction: column;
   align-items: center;
   gap: 1.5rem;
-  position: relative;
-  z-index: 1;
 }
 
 .successIcon {
-  color: var(--color-prima);
+  color: var(--color-accent-text);
 }
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
   .card,
   .shake,
-  .errorAreaVisible {
+  .errorAreaVisible,
+  .spinner {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .submitButton,
+  .arrowIcon,
+  .inputWrapper,
+  .eyeButton,
+  .forgotLink,
+  .linkButton,
+  .backButton {
+    transition: none;
   }
 }
