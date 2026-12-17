@@ -1,7 +1,10 @@
 import { Sidebar } from '@/components/sidebar/Sidebar';
-import { TopNav } from '@/components/top-nav/TopNav';
+import { MobileNav } from '@/components/mobile-nav/MobileNav';
 import { getSessionUser } from '@/lib/auth';
+import { getSidebarCounts, type SidebarCounts } from '@/lib/api/stats';
 import styles from './layout.module.css';
+
+const EMPTY_COUNTS: SidebarCounts = { contactsUnread: null, reportsPending: null };
 
 export default async function DashboardGroupLayout({
   children,
@@ -12,12 +15,30 @@ export default async function DashboardGroupLayout({
   const email = user?.email ?? '';
   const role = user?.role ?? '';
 
+  let counts: SidebarCounts = EMPTY_COUNTS;
+  try {
+    counts = await getSidebarCounts();
+  } catch {
+    counts = EMPTY_COUNTS;
+  }
+
   return (
     <div className={styles.shell}>
-      <Sidebar email={email} role={role} />
+      <a href="#main-content" className={styles.skip}>Skip to content</a>
+      <Sidebar
+        email={email}
+        role={role}
+        contactsUnread={counts.contactsUnread}
+        reportsPending={counts.reportsPending}
+      />
       <div className={styles.body}>
-        <TopNav />
-        <main className={styles.main}>{children}</main>
+        <MobileNav
+          email={email}
+          role={role}
+          contactsUnread={counts.contactsUnread}
+          reportsPending={counts.reportsPending}
+        />
+        <main id="main-content" className={styles.main}>{children}</main>
       </div>
     </div>
   );
