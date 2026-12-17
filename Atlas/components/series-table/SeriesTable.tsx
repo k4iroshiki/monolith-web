@@ -3,15 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import {
-  Search,
-  Plus,
-  Edit2,
-  Trash2,
-  Layers,
-  ChevronLeft,
-  ChevronRight,
-} from 'lucide-react';
+import { Search, Plus, Edit2, Trash2, Layers, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { SeriesSummary } from '../../lib/api/series';
 import type { PaginationMeta } from '../../lib/api/posts';
 import { apiFetchBrowser } from '../../lib/api/client-browser';
@@ -21,6 +13,15 @@ interface SeriesTableProps {
   series: SeriesSummary[];
   meta: PaginationMeta | null;
 }
+
+const STATUS_TONE: Record<string, string> = {
+  ACTIVE:   styles.toneGreen,
+  ONGOING:  styles.toneAmber,
+  RESOLVED: styles.toneNeutral,
+  DRAFT:    styles.toneNeutral,
+  ARCHIVED: styles.toneNeutral,
+  CRITICAL: styles.toneNeutral,
+};
 
 export function SeriesTable({ series, meta }: SeriesTableProps) {
   const router = useRouter();
@@ -43,9 +44,7 @@ export function SeriesTable({ series, meta }: SeriesTableProps) {
   }
 
   async function handleDelete(id: string, title: string) {
-    if (!confirm(`Are you sure you want to delete series "${title}"? Associated articles will remain safe.`)) {
-      return;
-    }
+    if (!confirm(`Delete series "${title}"? Articles will remain safe.`)) return;
     setIsDeleting(id);
     try {
       await apiFetchBrowser(`/series/admin/${id}`, { method: 'DELETE' });
@@ -62,48 +61,58 @@ export function SeriesTable({ series, meta }: SeriesTableProps) {
       {/* Header */}
       <div className={styles.headerArea}>
         <div>
-          <h1 className={`${styles.title} font-zzz text-white`}>Case Studies & Series</h1>
-          <p className={`${styles.subtitle} text-warm-silver/60 font-body`}>
-            Organize articles into sequential roadmaps and learning playlists.
-            {meta && <span className="ml-2 font-mono text-warm-silver/40">({meta.total} total)</span>}
+          <h1 className={styles.pageTitle}>Series</h1>
+          <p className={styles.pageSubtitle}>
+            {meta ? `${meta.total} series` : 'Organize articles into sequential playlists'}
           </p>
         </div>
-        <Link href="/series/new" className={`${styles.newSeriesBtn} font-zzz font-bold`}>
-          <Plus size={18} strokeWidth={2.5} /> New Series
+        <Link href="/series/new" className={styles.newBtn} aria-label="Create new series">
+          <Plus size={14} aria-hidden="true" />
+          New Series
         </Link>
       </div>
 
-      {/* Toolbar */}
-      <div className={styles.toolbar}>
-        <form onSubmit={handleSearch} className={styles.searchForm}>
-          <Search size={16} className={styles.searchIcon} />
+      {/* Search */}
+      <form onSubmit={handleSearch} className={styles.searchForm} role="search">
+        <div className={styles.searchWrap}>
+          <Search size={14} className={styles.searchIcon} aria-hidden="true" />
           <input
             name="search"
-            placeholder="Search series by title or description..."
-            defaultValue={typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('search') ?? '' : ''}
-            className={`${styles.searchInput} font-body`}
+            type="search"
+            placeholder="Search series…"
+            className={styles.searchInput}
+            aria-label="Search series"
+            defaultValue={
+              typeof window !== 'undefined'
+                ? new URLSearchParams(window.location.search).get('search') ?? ''
+                : ''
+            }
           />
-        </form>
-      </div>
+        </div>
+        <button type="submit" style={{ display: 'none' }} aria-hidden="true">Search</button>
+      </form>
 
       {/* Table */}
       <div className={styles.tableWrapper}>
         <table className={styles.table}>
           <thead>
             <tr>
-              <th className="font-mono">Series / Case Study</th>
-              <th className="font-mono">Category</th>
-              <th className="font-mono">Playlist Parts</th>
-              <th className="font-mono">Status</th>
-              <th className="font-mono text-right">Actions</th>
+              <th scope="col">Series</th>
+              <th scope="col">Category</th>
+              <th scope="col">Parts</th>
+              <th scope="col">Status</th>
+              <th scope="col" style={{ textAlign: 'right' }}>
+                <span className="sr-only">Actions</span>
+              </th>
             </tr>
           </thead>
           <tbody>
             {series.length === 0 ? (
               <tr>
                 <td colSpan={5} className={styles.emptyState}>
-                  <Layers size={32} className="mx-auto mb-2 opacity-30" />
-                  No series found. Click &quot;New Series&quot; to create your first article playlist.
+                  <p className={styles.emptyText}>
+                    No series found. Create one to organize articles into playlists.
+                  </p>
                 </td>
               </tr>
             ) : (
@@ -112,55 +121,60 @@ export function SeriesTable({ series, meta }: SeriesTableProps) {
                   <td>
                     <div className={styles.seriesCell}>
                       {item.coverImage ? (
-                        <img src={item.coverImage} alt={item.title} className={styles.coverThumb} />
+                        <img
+                          src={item.coverImage}
+                          alt=""
+                          aria-hidden="true"
+                          className={styles.coverThumb}
+                        />
                       ) : (
-                        <div className={styles.coverPlaceholder}>
-                          <Layers size={18} />
+                        <div className={styles.coverPlaceholder} aria-hidden="true">
+                          <Layers size={16} />
                         </div>
                       )}
                       <div className={styles.seriesInfo}>
                         <Link href={`/series/${item.id}`} className={styles.seriesTitle}>
                           {item.title}
                         </Link>
-                        <span className={`${styles.seriesSlug} font-mono`}>
-                          /{item.slug} {item.featured && <span className="text-[#8676D9] ml-1">★ Featured</span>}
-                        </span>
+                        <span className={styles.seriesSlug}>/{item.slug}</span>
                       </div>
                     </div>
                   </td>
                   <td>
-                    <span className="font-mono text-xs uppercase text-warm-silver/70">
+                    <span className={`${styles.badge} ${styles.toneNeutral}`}>
                       {item.category}
                     </span>
                   </td>
                   <td>
-                    <div className={styles.partBadge}>
-                      <Layers size={12} />
-                      <span>{item.totalPosts} {item.totalPosts === 1 ? 'Part' : 'Parts'}</span>
-                    </div>
+                    <span className={`${styles.badge} ${styles.toneNeutral}`}>
+                      <Layers size={10} aria-hidden="true" />
+                      {item.totalPosts}
+                    </span>
                   </td>
                   <td>
-                    <span className={`${styles.statusBadge} ${['ACTIVE', 'ONGOING', 'RESOLVED'].includes(item.status) ? styles.statusActive : styles.statusDraft} font-mono`}>
+                    <span className={`${styles.badge} ${STATUS_TONE[item.status] ?? styles.toneNeutral}`}>
                       {item.status}
                     </span>
                   </td>
                   <td>
-                    <div className={`${styles.actions} justify-end`}>
+                    <div className={styles.actions}>
                       <Link
                         href={`/series/${item.id}`}
                         className={styles.actionBtn}
-                        title="Edit Series & Playlist"
+                        title="Edit series"
+                        aria-label={`Edit ${item.title}`}
                       >
-                        <Edit2 size={16} />
+                        <Edit2 size={14} aria-hidden="true" />
                       </Link>
                       <button
                         type="button"
                         onClick={() => handleDelete(item.id, item.title)}
                         disabled={isDeleting === item.id}
                         className={`${styles.actionBtn} ${styles.deleteBtn}`}
-                        title="Delete Series"
+                        title="Delete series"
+                        aria-label={`Delete ${item.title}`}
                       >
-                        <Trash2 size={16} />
+                        <Trash2 size={14} aria-hidden="true" />
                       </button>
                     </div>
                   </td>
@@ -173,23 +187,27 @@ export function SeriesTable({ series, meta }: SeriesTableProps) {
         {/* Pagination */}
         {meta && meta.totalPages > 1 && (
           <div className={styles.pagination}>
-            <span className="font-mono text-xs text-warm-silver/50">
+            <span className={styles.pageInfo}>
               Page {meta.page} of {meta.totalPages}
             </span>
-            <div className="flex gap-2">
+            <div className={styles.pageButtons}>
               <button
+                type="button"
                 onClick={() => handlePage(meta.page - 1)}
                 disabled={!meta.hasPrev}
                 className={styles.pageBtn}
+                aria-label="Previous page"
               >
-                <ChevronLeft size={16} /> Prev
+                <ChevronLeft size={14} aria-hidden="true" />
               </button>
               <button
+                type="button"
                 onClick={() => handlePage(meta.page + 1)}
                 disabled={!meta.hasNext}
                 className={styles.pageBtn}
+                aria-label="Next page"
               >
-                Next <ChevronRight size={16} />
+                <ChevronRight size={14} aria-hidden="true" />
               </button>
             </div>
           </div>
