@@ -354,4 +354,24 @@ export class ProjectsService {
 
     return ResponseHelper.success(updated);
   }
+
+  // ── Get stats (admin) ──────────────────────────────────────────────────────
+  async getStats() {
+    const [total, byStatus, featured] = await Promise.all([
+      this.prisma.project.count(),
+      this.prisma.project.groupBy({
+        by: ['status'],
+        _count: { status: true },
+      }),
+      this.prisma.project.count({ where: { featured: true } }),
+    ]);
+
+    return ResponseHelper.success({
+      total,
+      byStatus: Object.fromEntries(
+        byStatus.map((s) => [s.status.toLowerCase(), s._count.status]),
+      ),
+      featured,
+    });
+  }
 }

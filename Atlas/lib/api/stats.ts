@@ -43,7 +43,7 @@ export async function getDashboardStatsDetailed(): Promise<DashboardStatsDetaile
   const [postsRes, projectsRes, contactsRes, reportsRes] = await Promise.allSettled([
     apiFetch<{ data: { total: number; byStatus: Record<string, number>; byCategory: Record<string, number> } }>('/posts/admin/stats'),
     apiFetch<{ data: { total: number; byStatus: Record<string, number> } }>('/projects/stats'),
-    apiFetch<{ data: { total: number; byStatus: { unread?: number } } }>('/contacts/stats'),
+    apiFetch<{ data: { total: number; byStatus: { unread?: number } } }>('/contact/stats'),
     apiFetch<{ data: { total: number; byStatus: { pending?: number } } }>('/reports/stats'),
   ]);
 
@@ -80,7 +80,7 @@ export async function getDashboardStats(): Promise<DashboardStats> {
 /** Hitungan badge sidebar; null berarti sembunyikan badge, bukan nol palsu. */
 export async function getSidebarCounts(): Promise<SidebarCounts> {
   const [contactsRes, reportsRes] = await Promise.allSettled([
-    apiFetch<{ data: { byStatus: { unread?: number } } }>('/contacts/stats'),
+    apiFetch<{ data: { byStatus: { unread?: number } } }>('/contact/stats'),
     apiFetch<{ data: { byStatus: { pending?: number } } }>('/reports/stats'),
   ]);
 

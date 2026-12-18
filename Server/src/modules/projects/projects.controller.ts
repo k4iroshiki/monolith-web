@@ -47,6 +47,16 @@ export class ProjectsController {
     return this.projectsService.findAll(query as any);
   }
 
+  // GET /projects/stats — statistik proyek; harus di atas :slug agar path
+  // literal tidak tertelan route param
+  @Get('stats')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth('access-token')
+  @ApiOperation({ summary: '[Admin] Project statistics by status' })
+  getStats() {
+    return this.projectsService.getStats();
+  }
+
   @Get(':slug')
   @Public()
   @ApiOperation({ summary: 'Get a published project by slug' })

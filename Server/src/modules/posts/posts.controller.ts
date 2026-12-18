@@ -77,6 +77,16 @@ export class PostsController {
     return this.postsService.findAllAdmin(query as any);
   }
 
+  // GET /posts/admin/stats — statistik artikel (harus di atas admin/:slug agar
+  // tidak tertelan route param)
+  @Get('admin/stats')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth('access-token')
+  @ApiOperation({ summary: '[Admin] Post statistics by status and category' })
+  getStats() {
+    return this.postsService.getStats();
+  }
+
   // GET /posts/admin/:slug — detail artikel (semua status)
   @Get('admin/:slug')
   @UseGuards(JwtAuthGuard)
@@ -85,15 +95,6 @@ export class PostsController {
   @ApiParam({ name: 'slug' })
   findBySlugAdmin(@Param('slug') slug: string) {
     return this.postsService.findBySlugAdmin(slug);
-  }
-
-  // GET /posts/admin/stats
-  @Get('admin/stats')
-  @UseGuards(JwtAuthGuard)
-  @ApiBearerAuth('access-token')
-  @ApiOperation({ summary: '[Admin] Post statistics by status and category' })
-  getStats() {
-    return this.postsService.getStats();
   }
 
   // POST /posts/admin/:slug/fork — buat versi bahasa baru dari artikel yang ada
