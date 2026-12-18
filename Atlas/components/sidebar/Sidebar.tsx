@@ -5,6 +5,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { LogOut, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { AtlasLogoFull, AtlasLogoIcon, SidebarTooltip } from '@kairoshi/ui';
+import { DrawBorder } from '@/components/motion/DrawBorder';
+import { Reveal } from '@/components/motion/Reveal';
+import { MOTION } from '@/components/motion/tokens';
 import { logoutAction } from '@/lib/actions';
 import { NAV_ITEMS, sidebarBadgeCount } from './nav-items';
 import styles from './Sidebar.module.css';
@@ -53,6 +56,7 @@ export function Sidebar({ email, role, contactsUnread, reportsPending }: Sidebar
       className={`${styles.sidebar} ${collapsed ? styles.sidebarCollapsed : ''}`}
       aria-label="Main navigation"
     >
+      <DrawBorder duration={0.4} delay={0} radius={2} />
       <Link href="/dashboard" className={styles.logo} aria-label="Atlas home">
         {collapsed ? (
           <AtlasLogoIcon className={styles.logoIcon} aria-hidden="true" />
@@ -63,25 +67,27 @@ export function Sidebar({ email, role, contactsUnread, reportsPending }: Sidebar
 
       <nav className={styles.nav} aria-label="Sections">
         <ul className={styles.navList} role="list">
-          {NAV_ITEMS.map(({ href, label, icon: Icon, badgeKey }) => {
+          {NAV_ITEMS.map(({ href, label, icon: Icon, badgeKey }, index) => {
             const isActive = pathname === href || pathname.startsWith(`${href}/`);
             const badge = badgeKey ? badges[badgeKey] : null;
             return (
               <li key={href}>
-                <SidebarTooltip label={badge ? `${label} (${badge})` : label} disabled={!collapsed}>
-                  <Link
-                    href={href}
-                    aria-current={isActive ? 'page' : undefined}
-                    aria-label={collapsed ? (badge ? `${label} (${badge})` : label) : undefined}
-                    className={`${styles.navItem} ${isActive ? styles.navItemActive : ''}`}
-                  >
-                    <Icon size={16} aria-hidden="true" className={styles.navIcon} />
-                    {!collapsed && <span className={styles.navLabel}>{label}</span>}
-                    {badge !== null && (
-                      <span className={styles.navBadge}>{badge}</span>
-                    )}
-                  </Link>
-                </SidebarTooltip>
+                <Reveal delay={0.12 + index * MOTION.stagger.nav} y={6} duration={MOTION.duration.base}>
+                  <SidebarTooltip label={badge ? `${label} (${badge})` : label} disabled={!collapsed}>
+                    <Link
+                      href={href}
+                      aria-current={isActive ? 'page' : undefined}
+                      aria-label={collapsed ? (badge ? `${label} (${badge})` : label) : undefined}
+                      className={`${styles.navItem} ${isActive ? styles.navItemActive : ''}`}
+                    >
+                      <Icon size={16} aria-hidden="true" className={styles.navIcon} />
+                      {!collapsed && <span className={styles.navLabel}>{label}</span>}
+                      {badge !== null && (
+                        <span className={styles.navBadge}>{badge}</span>
+                      )}
+                    </Link>
+                  </SidebarTooltip>
+                </Reveal>
               </li>
             );
           })}
