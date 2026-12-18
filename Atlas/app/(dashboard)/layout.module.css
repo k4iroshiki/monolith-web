@@ -118,15 +118,11 @@
   background-color: var(--color-bg-deep);
 }
 
-/* Semua child langsung selain aurora berada di atas aurora */
-.shell > :not(.aurora) {
-  position: relative;
-  z-index: 1;
-}
-
 /* ── Panel konten ────────────────────────────────────────────────────────── */
 
 .body {
+  position: relative;
+  z-index: 1;
   flex: 1;
   min-width: 0;
   min-height: 0;
@@ -154,7 +150,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 0 2rem 4rem;
+  padding: 2rem 2rem 4rem;
   scrollbar-width: thin;
   scrollbar-color: var(--color-border-control) transparent;
 }
@@ -215,7 +211,7 @@
 
   .main {
     overflow-y: visible;
-    padding: 0 1rem 3rem;
+    padding: 1rem 1rem 3rem;
   }
 }
 

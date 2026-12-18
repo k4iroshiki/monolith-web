@@ -1,5 +1,7 @@
 import { Sidebar } from '@/components/sidebar/Sidebar';
 import { MobileNav } from '@/components/mobile-nav/MobileNav';
+import { DashboardMotionProvider } from '@/components/motion/DashboardMotionProvider';
+import { DrawBorder } from '@/components/motion/DrawBorder';
 import { getSessionUser } from '@/lib/auth';
 import { getSidebarCounts, type SidebarCounts } from '@/lib/api/stats';
 import styles from './layout.module.css';
@@ -23,31 +25,34 @@ export default async function DashboardGroupLayout({
   }
 
   return (
-    <div className={styles.shell}>
-      <a href="#main-content" className={styles.skip}>Skip to content</a>
-      <div aria-hidden="true" className={styles.aurora}>
-        <span className={styles.auroraA} />
-        <span className={styles.auroraB} />
-        <span className={styles.auroraC} />
-        <span className={styles.auroraD} />
-      </div>
-      <Sidebar
-        email={email}
-        role={role}
-        contactsUnread={counts.contactsUnread}
-        reportsPending={counts.reportsPending}
-      />
-      <div className={styles.body}>
-        <MobileNav
+    <DashboardMotionProvider>
+      <div className={styles.shell}>
+        <a href="#main-content" className={styles.skip}>Skip to content</a>
+        <div aria-hidden="true" className={styles.aurora}>
+          <span className={styles.auroraA} />
+          <span className={styles.auroraB} />
+          <span className={styles.auroraC} />
+          <span className={styles.auroraD} />
+        </div>
+        <Sidebar
           email={email}
           role={role}
           contactsUnread={counts.contactsUnread}
           reportsPending={counts.reportsPending}
         />
-        <main id="main-content" className={styles.main}>
-          <div className={styles.mainInner}>{children}</div>
-        </main>
+        <div className={styles.body}>
+          <DrawBorder duration={0.4} delay={0.05} radius={2} />
+          <MobileNav
+            email={email}
+            role={role}
+            contactsUnread={counts.contactsUnread}
+            reportsPending={counts.reportsPending}
+          />
+          <main id="main-content" className={styles.main}>
+            <div className={styles.mainInner}>{children}</div>
+          </main>
+        </div>
       </div>
-    </div>
+    </DashboardMotionProvider>
   );
 }
