@@ -89,7 +89,11 @@ export default async function AdminDashboard({ searchParams }: DashboardPageProp
     ? seriesOracle.map((v, i) => v + (seriesAether[i] ?? 0)).slice(-7)
     : undefined;
 
-  const publishedCount = stats?.posts?.byStatus.ACTIVE ?? null;
+  const publishedCount = stats?.posts
+    ? (stats.posts.byStatus.active ?? 0) +
+      (stats.posts.byStatus.ongoing ?? 0) +
+      (stats.posts.byStatus.resolved ?? 0)
+    : null;
   const unreadCount = stats?.contacts?.unread ?? null;
   const pendingCount = stats?.reports?.pending ?? null;
 
