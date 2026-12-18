@@ -1,8 +1,12 @@
 'use client';
 
 import Link from 'next/link';
+import { motion, useReducedMotion } from 'framer-motion';
 import { DashCard } from './dash-card';
 import { WidgetBody } from './widget-body';
+import { Reveal } from '@/components/motion/Reveal';
+import { useDashboardMotion } from '@/components/motion/DashboardMotionProvider';
+import { MOTION } from '@/components/motion/tokens';
 import styles from './dashboard.module.css';
 
 interface KpiCardProps {
@@ -11,6 +15,7 @@ interface KpiCardProps {
   value: number | null;
   error?: string | null;
   accent?: boolean;
+  index?: number;
   className?: string;
   spark?: number[];
   sparkLabel?: string;
@@ -36,6 +41,7 @@ export function KpiCard({
   value,
   error,
   accent,
+  index = 0,
   className,
   spark,
   sparkLabel,
@@ -43,15 +49,23 @@ export function KpiCard({
   href,
   linkLabel,
 }: KpiCardProps) {
+  const { isInitialLoad } = useDashboardMotion();
+  const prefersReduced = useReducedMotion();
+  const contentDelay = isInitialLoad
+    ? 0.38 + index * MOTION.stagger.card
+    : 0.1 + index * 0.04;
+
   return (
-    <DashCard title={title} tag={tag} accent={accent} className={className}>
+    <DashCard title={title} tag={tag} accent={accent} index={index} className={className}>
       <WidgetBody
         error={error ?? undefined}
         isEmpty={value === null && !error}
         skeleton={<><div className={styles.skelMetric} /><div className={styles.skelLine} /></>}
         emptyText="No data for this metric"
       >
-        <p className={styles.metricValue}>{value}</p>
+        <Reveal delay={contentDelay} duration={MOTION.duration.base} y={4}>
+          <p className={styles.metricValue}>{value}</p>
+        </Reveal>
         {spark && spark.length > 1 && (
           <svg
             className={styles.spark}
@@ -60,10 +74,18 @@ export function KpiCard({
             role="img"
             aria-label={sparkLabel ?? `${title} trend`}
           >
-            <polyline
+            <motion.polyline
               className={styles.sparkLine}
               points={sparkPoints(spark)}
               fill="none"
+              pathLength={1}
+              initial={prefersReduced ? false : { strokeDasharray: 1, strokeDashoffset: 1 }}
+              animate={{ strokeDashoffset: 0 }}
+              transition={{
+                duration: MOTION.duration.slow,
+                delay: contentDelay + 0.06,
+                ease: MOTION.ease.outExpo,
+              }}
             />
           </svg>
         )}

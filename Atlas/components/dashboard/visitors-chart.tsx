@@ -22,6 +22,7 @@ interface RangeLink {
 
 interface VisitorsChartProps {
   className?: string;
+  index?: number;
   dates: string[];
   oracle: number[];
   aether: number[];
@@ -54,6 +55,7 @@ function labelFor(date: string): string {
 
 export function VisitorsChart({
   className,
+  index = 4,
   dates,
   oracle,
   aether,
@@ -111,6 +113,7 @@ export function VisitorsChart({
     <DashCard
       title="Visitors per day"
       tag="estimate"
+      index={index}
       className={className}
     >
       <div className={styles.rangeRow} role="group" aria-label="Chart range">

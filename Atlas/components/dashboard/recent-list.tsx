@@ -18,6 +18,7 @@ export interface RecentRow {
 interface RecentListProps {
   title: string;
   tag?: string;
+  index?: number;
   className?: string;
   rows: RecentRow[] | null;
   error?: string | null;
@@ -36,6 +37,7 @@ const TONE_CLASS: Record<NonNullable<RecentRow['tone']>, string> = {
 export function RecentList({
   title,
   tag,
+  index = 6,
   className,
   rows,
   error,
@@ -43,7 +45,7 @@ export function RecentList({
   emptyHint,
 }: RecentListProps) {
   return (
-    <DashCard title={title} tag={tag} className={className}>
+    <DashCard title={title} tag={tag} index={index} className={className}>
       <WidgetBody
         error={error ?? undefined}
         isEmpty={!rows || rows.length === 0}
