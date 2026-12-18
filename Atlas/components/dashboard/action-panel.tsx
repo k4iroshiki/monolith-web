@@ -14,18 +14,20 @@ export interface ActionItem {
 
 interface ActionPanelProps {
   className?: string;
+  index?: number;
   items: ActionItem[];
   error?: string | null;
   partialError?: boolean;
 }
 
-export function ActionPanel({ className, items, error, partialError }: ActionPanelProps) {
+export function ActionPanel({ className, index = 5, items, error, partialError }: ActionPanelProps) {
   const pendingTotal = items.reduce((acc, item) => acc + (item.count ?? 0), 0);
   return (
     <DashCard
       title="Needs attention"
       tag="queue"
       accent={pendingTotal > 0}
+      index={index}
       className={className}
     >
       <WidgetBody
