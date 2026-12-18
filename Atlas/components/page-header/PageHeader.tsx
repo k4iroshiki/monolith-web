@@ -1,5 +1,12 @@
+'use client';
+
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { DrawBorder } from '@/components/motion/DrawBorder';
+import { SplitText } from '@/components/motion/SplitText';
+import { Reveal } from '@/components/motion/Reveal';
+import { useDashboardMotion } from '@/components/motion/DashboardMotionProvider';
+import { MOTION } from '@/components/motion/tokens';
 import styles from './PageHeader.module.css';
 
 export interface Crumb {
@@ -15,8 +22,15 @@ interface PageHeaderProps {
 }
 
 export function PageHeader({ title, subtitle, breadcrumb, actions }: PageHeaderProps) {
+  const { isInitialLoad } = useDashboardMotion();
+
   return (
     <header className={styles.header}>
+      <DrawBorder
+        duration={isInitialLoad ? 0.35 : MOTION.duration.base}
+        delay={isInitialLoad ? 0.18 : 0}
+        radius={2}
+      />
       {breadcrumb && breadcrumb.length > 0 && (
         <nav className={styles.crumbs} aria-label="Breadcrumb">
           <ol role="list">
@@ -39,10 +53,32 @@ export function PageHeader({ title, subtitle, breadcrumb, actions }: PageHeaderP
       )}
       <div className={styles.row}>
         <div className={styles.heading}>
-          <h1 className={styles.title}>{title}</h1>
-          {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+          <SplitText
+            text={title}
+            as="h1"
+            className={styles.title}
+            delay={isInitialLoad ? 0.2 : 0}
+            disabled={!isInitialLoad}
+          />
+          {subtitle && (
+            <Reveal
+              delay={isInitialLoad ? 0.32 : 0.04}
+              duration={MOTION.duration.base}
+              y={4}
+            >
+              <p className={styles.subtitle}>{subtitle}</p>
+            </Reveal>
+          )}
         </div>
-        {actions && <div className={styles.actions}>{actions}</div>}
+        {actions && (
+          <Reveal
+            delay={isInitialLoad ? 0.28 : 0.04}
+            duration={MOTION.duration.base}
+            y={4}
+          >
+            <div className={styles.actions}>{actions}</div>
+          </Reveal>
+        )}
       </div>
     </header>
   );
