@@ -119,6 +119,17 @@
   --aurora-opacity-secondary: 0.24;
   --aurora-opacity-tertiary:  0.16;
   --aurora-opacity-accent:    0.12;
+  --glass-noise-opacity:      0.03;
+
+  /* Motion — durasi, easing, stagger */
+  --motion-fast:              120ms;
+  --motion-base:              200ms;
+  --motion-slow:              400ms;
+  --motion-intro:             600ms;
+  --motion-ease-out-expo:     cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-in-out:       cubic-bezier(0.77, 0, 0.18, 1);
+  --motion-stagger-card:      70ms;
+  --motion-stagger-char:      30ms;
 
   /* Border Radius */
   --radius-xs: 0.125rem;
