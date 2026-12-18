@@ -5,9 +5,7 @@
 }
 
 .tooltip {
-  position: absolute;
-  left: calc(100% + 10px);
-  top: 50%;
+  position: fixed;
   transform: translateY(-50%);
   white-space: nowrap;
   pointer-events: none;
@@ -19,21 +17,5 @@
   font-size: 0.75rem;
   font-weight: 500;
   padding: 0.3125rem 0.625rem;
-
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 120ms ease, visibility 120ms ease;
-  z-index: 200;
-}
-
-.wrapper:hover .tooltip,
-.wrapper:focus-within .tooltip {
-  opacity: 1;
-  visibility: visible;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tooltip {
-    transition: none;
-  }
+  z-index: 9999;
 }
