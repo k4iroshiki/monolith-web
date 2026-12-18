@@ -25,6 +25,12 @@ export default async function DashboardGroupLayout({
   return (
     <div className={styles.shell}>
       <a href="#main-content" className={styles.skip}>Skip to content</a>
+      <div aria-hidden="true" className={styles.aurora}>
+        <span className={styles.auroraA} />
+        <span className={styles.auroraB} />
+        <span className={styles.auroraC} />
+        <span className={styles.auroraD} />
+      </div>
       <Sidebar
         email={email}
         role={role}
@@ -38,7 +44,9 @@ export default async function DashboardGroupLayout({
           contactsUnread={counts.contactsUnread}
           reportsPending={counts.reportsPending}
         />
-        <main id="main-content" className={styles.main}>{children}</main>
+        <main id="main-content" className={styles.main}>
+          <div className={styles.mainInner}>{children}</div>
+        </main>
       </div>
     </div>
   );
