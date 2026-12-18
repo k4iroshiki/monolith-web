@@ -100,6 +100,25 @@
   --spacing-18:        4.5rem;
   --spacing-22:        5.5rem;
   --spacing-container: 1280px;
+  --spacing-content:   1440px;
+
+  /* Glass — panel level (blur aktif, hanya sidebar + panel konten) */
+  --glass-panel-bg:          color-mix(in srgb, var(--color-bg-canvas) 35%, transparent);
+  --glass-panel-border:      rgba(240, 245, 247, 0.08);
+  --glass-panel-blur:        20px;
+
+  /* Glass — card level (NO backdrop-filter, fill tipis saja) */
+  --glass-card-bg:           rgba(255, 255, 255, 0.03);
+  --glass-card-border:       rgba(240, 245, 247, 0.07);
+  --glass-card-highlight:    rgba(255, 255, 255, 0.05);
+  --glass-card-hover-bg:     rgba(255, 255, 255, 0.055);
+  --glass-card-hover-border: rgba(240, 245, 247, 0.12);
+
+  /* Aurora — opacity blob per level */
+  --aurora-opacity-primary:   0.30;
+  --aurora-opacity-secondary: 0.14;
+  --aurora-opacity-tertiary:  0.09;
+  --aurora-opacity-accent:    0.06;
 
   /* Border Radius */
   --radius-xs: 0.125rem;
