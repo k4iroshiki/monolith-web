@@ -167,6 +167,7 @@ export default async function AdminDashboard({ searchParams }: DashboardPageProp
         <div className={styles.grid}>
           <KpiCard
             className={styles.span3}
+            index={0}
             title="Visitors today"
             tag="estimate"
             value={visitorsToday}
@@ -181,6 +182,7 @@ export default async function AdminDashboard({ searchParams }: DashboardPageProp
           />
           <KpiCard
             className={styles.span3}
+            index={1}
             title="Published articles"
             tag="blog"
             value={publishedCount}
@@ -190,6 +192,7 @@ export default async function AdminDashboard({ searchParams }: DashboardPageProp
           />
           <KpiCard
             className={styles.span3}
+            index={2}
             title="Unread messages"
             tag="contacts"
             value={unreadCount}
@@ -199,6 +202,7 @@ export default async function AdminDashboard({ searchParams }: DashboardPageProp
           />
           <KpiCard
             className={styles.span3}
+            index={3}
             title="Pending reports"
             tag="bugs"
             value={pendingCount}
@@ -210,6 +214,7 @@ export default async function AdminDashboard({ searchParams }: DashboardPageProp
 
           <VisitorsChart
             className={styles.span8}
+            index={4}
             dates={seriesDates}
             oracle={seriesOracle}
             aether={seriesAether}
@@ -221,6 +226,7 @@ export default async function AdminDashboard({ searchParams }: DashboardPageProp
 
           <ActionPanel
             className={styles.span4}
+            index={5}
             items={actionItems}
             error={statsError && postsError ? 'Counts are unavailable.' : null}
             partialError={statsError || postsError}
@@ -228,6 +234,7 @@ export default async function AdminDashboard({ searchParams }: DashboardPageProp
 
           <RecentList
             className={styles.span6}
+            index={6}
             title="Latest articles"
             tag="blog"
             rows={recentArticles}
@@ -238,6 +245,7 @@ export default async function AdminDashboard({ searchParams }: DashboardPageProp
 
           <RecentList
             className={styles.span6}
+            index={7}
             title="Recent contacts"
             tag="inbox"
             rows={recentContacts}
