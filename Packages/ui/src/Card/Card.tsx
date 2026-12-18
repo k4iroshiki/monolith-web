@@ -54,11 +54,16 @@ function CardFooter({ className, children, ...props }: React.HTMLAttributes<HTML
 
 export interface CardProps
   extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof cardVariants> {}
+    VariantProps<typeof cardVariants> {
+  glass?: boolean;
+}
 
-function CardRoot({ intent, layout, className, children, ...props }: CardProps) {
+function CardRoot({ intent, layout, glass, className, children, ...props }: CardProps) {
   return (
-    <div className={clsx(cardVariants({ intent, layout }), className)} {...props}>
+    <div
+      className={clsx(cardVariants({ intent, layout }), glass && styles.glass, className)}
+      {...props}
+    >
       {children}
     </div>
   );
