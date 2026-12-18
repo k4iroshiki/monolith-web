@@ -70,7 +70,8 @@ export function VisitorsChart({
   const aetherTotal = aether.reduce((a, b) => a + b, 0);
   const summary = `Estimated unique visitors per day, last ${range.replace('d', ' days')}: ORACLE total ${oracleTotal}, peak ${oraclePeak}; AETHER total ${aetherTotal}.`;
 
-  const tickValues = [0, Math.round(max / 2), max];
+  const mid = Math.round(max / 2);
+  const tickValues = max <= 1 ? [0, max] : [0, mid, max];
 
   function moveFromClientX(clientX: number, svg: SVGSVGElement) {
     const rect = svg.getBoundingClientRect();
