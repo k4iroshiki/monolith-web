@@ -118,8 +118,8 @@
   background-color: var(--color-bg-deep);
 }
 
-/* Semua child langsung berada di atas aurora */
-.shell > * {
+/* Semua child langsung selain aurora berada di atas aurora */
+.shell > :not(.aurora) {
   position: relative;
   z-index: 1;
 }
