@@ -181,7 +181,7 @@ export default async function AdminDashboard({ searchParams }: DashboardPageProp
           ) : (
             <>
               <p className={styles.kpiValue}>{publishedCount ?? '—'}</p>
-              <Link href="/articles" className={styles.kpiLink}>Open articles</Link>
+              <span className={styles.kpiLink}>Open articles</span>
             </>
           )}
         </div>
@@ -203,7 +203,7 @@ export default async function AdminDashboard({ searchParams }: DashboardPageProp
           ) : (
             <>
               <p className={styles.kpiValue}>{unreadCount ?? '—'}</p>
-              <Link href="/contacts?status=UNREAD" className={styles.kpiLink}>Open contacts</Link>
+              <span className={styles.kpiLink}>Open contacts</span>
             </>
           )}
         </div>
@@ -227,7 +227,7 @@ export default async function AdminDashboard({ searchParams }: DashboardPageProp
               <p className={`${styles.kpiValue} ${typeof pendingCount === 'number' && pendingCount > 0 ? styles.kpiValueAccent : ''}`}>
                 {pendingCount ?? '—'}
               </p>
-              <Link href="/reports?status=PENDING" className={styles.kpiLink}>Open reports</Link>
+              <span className={styles.kpiLink}>Open reports</span>
             </>
           )}
         </div>
