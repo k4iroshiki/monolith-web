@@ -3,6 +3,7 @@ import { MobileNav } from '@/components/mobile-nav/MobileNav';
 import { DashboardMotionProvider } from '@/components/motion/DashboardMotionProvider';
 import { DrawBorder } from '@/components/motion/DrawBorder';
 import { BentoSurface } from '@/components/bento-effect/BentoSurface';
+import { AtlasBackground } from '@/components/background-effect/AtlasBackground';
 import { getSessionUser } from '@/lib/auth';
 import { getSidebarCounts, type SidebarCounts } from '@/lib/api/stats';
 import styles from './layout.module.css';
@@ -29,12 +30,7 @@ export default async function DashboardGroupLayout({
     <DashboardMotionProvider>
       <div className={styles.shell}>
         <a href="#main-content" className={styles.skip}>Skip to content</a>
-        <div aria-hidden="true" className={styles.aurora}>
-          <span className={styles.auroraA} />
-          <span className={styles.auroraB} />
-          <span className={styles.auroraC} />
-          <span className={styles.auroraD} />
-        </div>
+        <AtlasBackground />
         <Sidebar
           email={email}
           role={role}

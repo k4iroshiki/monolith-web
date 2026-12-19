@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LoginForm } from "@/components/login-form/LoginForm";
+import { AtlasBackground } from "@/components/background-effect/AtlasBackground";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -11,10 +12,7 @@ export const metadata: Metadata = {
 export default function LoginPage() {
   return (
     <div className={styles.page}>
-      <div aria-hidden="true" className={styles.aurora}>
-        <span className={styles.auroraA} />
-        <span className={styles.auroraB} />
-      </div>
+      <AtlasBackground />
       <main className={styles.main}>
         <LoginForm />
       </main>

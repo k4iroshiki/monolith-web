@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { PageHeader } from '@/components/page-header/PageHeader';
 import { VisitorsChart } from '@/components/dashboard/visitors-chart';
 import MagicBento, { type MagicBentoItem } from '@/components/bento-effect/BentoEffect';
+import { CountUp } from '@/components/motion/CountUp';
 import {
   getVisitorSummary,
   getVisitorSeries,
@@ -142,7 +143,7 @@ export default async function AdminDashboard({ searchParams }: DashboardPageProp
             <p className={styles.kpiError}>Visitor stats unavailable.</p>
           ) : (
             <>
-              <p className={styles.kpiValue}>{visitorsToday ?? '—'}</p>
+              <p className={styles.kpiValue}><CountUp value={visitorsToday} /></p>
               {spark && spark.length > 1 && (
                 <svg className={styles.spark} viewBox="0 0 100 24" preserveAspectRatio="none" aria-label="Visitors last 7 days">
                   <polyline
@@ -180,7 +181,7 @@ export default async function AdminDashboard({ searchParams }: DashboardPageProp
             <p className={styles.kpiError}>Article stats unavailable.</p>
           ) : (
             <>
-              <p className={styles.kpiValue}>{publishedCount ?? '—'}</p>
+              <p className={styles.kpiValue}><CountUp value={publishedCount} /></p>
               <span className={styles.kpiLink}>Open articles</span>
             </>
           )}
@@ -202,7 +203,7 @@ export default async function AdminDashboard({ searchParams }: DashboardPageProp
             <p className={styles.kpiError}>Contact stats unavailable.</p>
           ) : (
             <>
-              <p className={styles.kpiValue}>{unreadCount ?? '—'}</p>
+              <p className={styles.kpiValue}><CountUp value={unreadCount} /></p>
               <span className={styles.kpiLink}>Open contacts</span>
             </>
           )}
@@ -225,7 +226,7 @@ export default async function AdminDashboard({ searchParams }: DashboardPageProp
           ) : (
             <>
               <p className={`${styles.kpiValue} ${typeof pendingCount === 'number' && pendingCount > 0 ? styles.kpiValueAccent : ''}`}>
-                {pendingCount ?? '—'}
+                <CountUp value={pendingCount} />
               </p>
               <span className={styles.kpiLink}>Open reports</span>
             </>
@@ -269,7 +270,7 @@ export default async function AdminDashboard({ searchParams }: DashboardPageProp
                   <Link href={item.href} className={styles.actionRow}>
                     <span className={styles.actionLabel}>{item.label}</span>
                     <span className={`${styles.actionCount} ${item.count ? styles.actionCountHot : ''}`}>
-                      {item.count === null ? '-' : item.count}
+                      <CountUp value={item.count} fallback="-" />
                     </span>
                   </Link>
                 </li>

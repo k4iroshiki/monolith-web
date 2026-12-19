@@ -146,9 +146,26 @@
   padding: 0.75rem 0.5rem 0;
 }
 
+.sidebarCollapsed .navList {
+  align-items: center;
+}
+
+.sidebarCollapsed .navList li {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.sidebarCollapsed .navList li > div {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
 .sidebarCollapsed .navItem {
   justify-content: center;
   padding: 0.5rem;
+  width: 44px;
   border-left: none;
   border-bottom: 2px solid transparent;
 }

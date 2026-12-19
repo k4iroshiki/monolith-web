@@ -109,6 +109,8 @@
   flex-direction: column;
   gap: 0.75rem;
   height: 100%;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .actionList {
@@ -117,7 +119,16 @@
   padding: 0;
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-control) transparent;
 }
+
+.actionList::-webkit-scrollbar { width: 4px; }
+.actionList::-webkit-scrollbar-track { background: transparent; }
+.actionList::-webkit-scrollbar-thumb { background: var(--color-border-control); }
 
 .actionRow {
   display: flex;
@@ -167,6 +178,8 @@
   flex-direction: column;
   gap: 0.75rem;
   height: 100%;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .recentList {
@@ -175,7 +188,16 @@
   padding: 0;
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-control) transparent;
 }
+
+.recentList::-webkit-scrollbar { width: 4px; }
+.recentList::-webkit-scrollbar-track { background: transparent; }
+.recentList::-webkit-scrollbar-thumb { background: var(--color-border-control); }
 
 .recentRow {
   display: flex;
