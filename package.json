@@ -55,6 +55,8 @@
     "typescript": "5.8.3"
   },
   "dependencies": {
+    "@hugeicons/core-free-icons": "^4.5.0",
+    "@hugeicons/react": "^1.1.11",
     "@prisma/client": "6.10.1",
     "prisma": "6.10.1"
   },
