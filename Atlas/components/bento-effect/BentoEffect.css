@@ -83,8 +83,6 @@
   outline: none;
   transform: perspective(900px) translate3d(var(--mb-tx, 0px), var(--mb-ty, 0px), 0) rotateX(var(--mb-rx, 0deg))
     rotateY(var(--mb-ry, 0deg)) scale(var(--mb-press, 1));
-  user-select: none;
-  -webkit-user-select: none;
 }
 
 .magic-bento__card[data-clickable] {

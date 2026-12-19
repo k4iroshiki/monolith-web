@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { useState } from 'react';
 import { Save, Loader2, ArrowLeft, Eye, EyeOff, Plus, Trash2, GitBranch } from 'lucide-react';
 import { apiFetchBrowser } from '../../lib/api/client-browser';
+import { BentoSurface } from '@/components/bento-effect/BentoSurface';
 import type {
   PostDetail,
   PostCategory,
@@ -266,14 +267,14 @@ export function PostForm({ initialData, availableLanguages = [] }: PostFormProps
   return (
     <div className={styles.container}>
       {/* Header */}
-      <div className={styles.header}>
+      <BentoSurface as="header" variant="card" spotlightSize={420} className={styles.header}>
         <button type="button" onClick={() => router.back()} className={styles.backBtn}>
           <ArrowLeft size={14} aria-hidden="true" /> Back
         </button>
         <h1 className={styles.title}>
           {isEdit ? 'Edit Article' : 'New Article'}
         </h1>
-      </div>
+      </BentoSurface>
 
       {/* Version tabs — hanya di mode edit, hanya jika >1 versi */}
       {isEdit && availableLanguages.length > 1 && (
@@ -293,7 +294,7 @@ export function PostForm({ initialData, availableLanguages = [] }: PostFormProps
         <div className={styles.grid}>
 
           {/* ── Main column ──────────────────────────────────────────────── */}
-          <div className={styles.mainCol}>
+          <BentoSurface as="div" variant="card" spotlightSize={460} className={styles.mainCol}>
 
             {/* Title + Slug */}
             <div className={styles.section}>
@@ -431,10 +432,10 @@ export function PostForm({ initialData, availableLanguages = [] }: PostFormProps
               </div>
             </div>
 
-          </div>
+          </BentoSurface>
 
           {/* ── Side column (metadata) ────────────────────────────────────── */}
-          <div className={styles.sideCol}>
+          <BentoSurface as="div" variant="card" spotlightSize={360} className={styles.sideCol}>
 
             {/* Status + Category + Language */}
             <div className={styles.section}>
@@ -564,7 +565,7 @@ export function PostForm({ initialData, availableLanguages = [] }: PostFormProps
               )}
             </div>
 
-          </div>
+          </BentoSurface>
         </div>
       </form>
     </div>

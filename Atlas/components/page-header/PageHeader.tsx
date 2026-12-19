@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { DrawBorder } from '@/components/motion/DrawBorder';
+import { BentoSurface } from '@/components/bento-effect/BentoSurface';
 import { SplitText } from '@/components/motion/SplitText';
 import { Reveal } from '@/components/motion/Reveal';
 import { useDashboardMotion } from '@/components/motion/DashboardMotionProvider';
@@ -25,7 +26,7 @@ export function PageHeader({ title, subtitle, breadcrumb, actions }: PageHeaderP
   const { isInitialLoad } = useDashboardMotion();
 
   return (
-    <header className={styles.header}>
+    <BentoSurface as="header" variant="card" spotlightSize={420} className={styles.header}>
       <DrawBorder
         duration={isInitialLoad ? 0.35 : MOTION.duration.base}
         delay={isInitialLoad ? 0.18 : 0}
@@ -80,6 +81,6 @@ export function PageHeader({ title, subtitle, breadcrumb, actions }: PageHeaderP
           </Reveal>
         )}
       </div>
-    </header>
+    </BentoSurface>
   );
 }

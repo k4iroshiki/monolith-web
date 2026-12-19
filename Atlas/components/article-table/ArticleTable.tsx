@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import { Search, Edit2, Trash2, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { PostSummary, PaginationMeta, AvailableLanguage } from '../../lib/api/posts';
 import { apiFetchBrowser } from '../../lib/api/client-browser';
+import { BentoSurface } from '@/components/bento-effect/BentoSurface';
 import styles from './ArticleTable.module.css';
 
 // ── Types ──────────────────────────────────────────────────────────────────────
@@ -201,7 +202,7 @@ export function ArticleTable({ articles, meta, header }: ArticleTableProps) {
         </form>
 
         {/* Table */}
-        <div className={styles.tableWrap}>
+        <BentoSurface as="div" variant="card" spotlightSize={480} className={styles.tableWrap}>
           <table className={styles.table}>
             <thead>
               <tr>
@@ -304,7 +305,7 @@ export function ArticleTable({ articles, meta, header }: ArticleTableProps) {
               </div>
             </div>
           )}
-        </div>
+        </BentoSurface>
       </div>
     </>
   );

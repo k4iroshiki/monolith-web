@@ -1,5 +1,6 @@
 import { Star } from 'lucide-react';
 import { PageHeader } from '@/components/page-header/PageHeader';
+import { BentoSurface } from '@/components/bento-effect/BentoSurface';
 import { getProjectsAdmin, type ProjectStatus } from '@/lib/api/projects';
 import styles from './page.module.css';
 
@@ -47,13 +48,13 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
       />
 
       {projects.length === 0 ? (
-        <div className={styles.empty}>
+        <BentoSurface as="div" variant="card" className={styles.empty}>
           <p className={styles.emptyText}>No projects found.</p>
-        </div>
+        </BentoSurface>
       ) : (
         <div className={styles.grid}>
           {projects.map((project) => (
-            <div key={project.id} className={styles.card}>
+            <BentoSurface key={project.id} as="article" variant="card" spotlightSize={300} className={styles.card}>
               <div className={styles.cardTop}>
                 <span className={`${styles.badge} ${STATUS_TONE[project.status] ?? styles.toneNeutral}`}>
                   {project.status}
@@ -78,7 +79,7 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
                   ))}
                 </div>
               )}
-            </div>
+            </BentoSurface>
           ))}
         </div>
       )}

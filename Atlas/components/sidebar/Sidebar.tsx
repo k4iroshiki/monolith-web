@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { LogOut, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { AtlasLogoFull, AtlasLogoIcon, SidebarTooltip } from '@kairoshi/ui';
 import { DrawBorder } from '@/components/motion/DrawBorder';
+import { BentoSurface } from '@/components/bento-effect/BentoSurface';
 import { Reveal } from '@/components/motion/Reveal';
 import { MOTION } from '@/components/motion/tokens';
 import { logoutAction } from '@/lib/actions';
@@ -52,7 +53,10 @@ export function Sidebar({ email, role, contactsUnread, reportsPending }: Sidebar
   };
 
   return (
-    <aside
+    <BentoSurface
+      as="aside"
+      variant="panel"
+      spotlightSize={360}
       className={`${styles.sidebar} ${collapsed ? styles.sidebarCollapsed : ''}`}
       aria-label="Main navigation"
     >
@@ -140,6 +144,6 @@ export function Sidebar({ email, role, contactsUnread, reportsPending }: Sidebar
           </SidebarTooltip>
         </form>
       </div>
-    </aside>
+    </BentoSurface>
   );
 }

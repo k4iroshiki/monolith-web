@@ -8,6 +8,7 @@ import { Search, Edit2, Trash2, Layers, ChevronLeft, ChevronRight } from 'lucide
 import type { SeriesSummary } from '../../lib/api/series';
 import type { PaginationMeta } from '../../lib/api/posts';
 import { apiFetchBrowser } from '../../lib/api/client-browser';
+import { BentoSurface } from '@/components/bento-effect/BentoSurface';
 import styles from './SeriesTable.module.css';
 
 interface SeriesTableProps {
@@ -83,7 +84,7 @@ export function SeriesTable({ series, meta, header }: SeriesTableProps) {
       </form>
 
       {/* Table */}
-      <div className={styles.tableWrapper}>
+      <BentoSurface as="div" variant="card" spotlightSize={480} className={styles.tableWrapper}>
         <table className={styles.table}>
           <thead>
             <tr>
@@ -202,7 +203,7 @@ export function SeriesTable({ series, meta, header }: SeriesTableProps) {
             </div>
           </div>
         )}
-      </div>
+      </BentoSurface>
     </div>
   );
 }

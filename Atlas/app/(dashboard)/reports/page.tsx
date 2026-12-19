@@ -1,5 +1,6 @@
 import { Bug, FileText, AlertTriangle, HelpCircle, CheckCircle2 } from 'lucide-react';
 import { PageHeader } from '@/components/page-header/PageHeader';
+import { BentoSurface } from '@/components/bento-effect/BentoSurface';
 import { getReports, resolveReport, type ReportStatus, type ReportType } from '@/lib/api/reports';
 import styles from './page.module.css';
 
@@ -66,13 +67,13 @@ export default async function ReportsPage({ searchParams }: ReportsPageProps) {
       />
 
       {reports.length === 0 ? (
-        <div className={styles.empty}>
+        <BentoSurface as="div" variant="card" className={styles.empty}>
           <p className={styles.emptyText}>No reports found.</p>
-        </div>
+        </BentoSurface>
       ) : (
         <div className={styles.list}>
           {reports.map((report) => (
-            <div key={report.id} className={styles.row}>
+            <BentoSurface key={report.id} as="article" variant="card" spotlightSize={360} className={styles.row}>
               <div className={styles.rowTop}>
                 <div className={styles.typeRow}>
                   <span className={styles.typeIcon}>{TYPE_ICON[report.type]}</span>
@@ -107,7 +108,7 @@ export default async function ReportsPage({ searchParams }: ReportsPageProps) {
                   </button>
                 </form>
               )}
-            </div>
+            </BentoSurface>
           ))}
         </div>
       )}

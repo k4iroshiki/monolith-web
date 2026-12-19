@@ -1,5 +1,6 @@
 import { Mail, MailOpen, MessageSquare, Archive } from 'lucide-react';
 import { PageHeader } from '@/components/page-header/PageHeader';
+import { BentoSurface } from '@/components/bento-effect/BentoSurface';
 import { getContacts, type ContactStatus } from '@/lib/api/contacts';
 import styles from './page.module.css';
 
@@ -55,14 +56,17 @@ export default async function ContactsPage({ searchParams }: ContactsPageProps) 
       />
 
       {contacts.length === 0 ? (
-        <div className={styles.empty}>
+        <BentoSurface as="div" variant="card" className={styles.empty}>
           <p className={styles.emptyText}>No messages found.</p>
-        </div>
+        </BentoSurface>
       ) : (
         <div className={styles.list}>
           {contacts.map((contact) => (
-            <div
+            <BentoSurface
               key={contact.id}
+              as="article"
+              variant="card"
+              spotlightSize={360}
               className={`${styles.row} ${contact.status === 'UNREAD' ? styles.rowUnread : ''}`}
             >
               <div className={styles.rowTop}>
@@ -91,7 +95,7 @@ export default async function ContactsPage({ searchParams }: ContactsPageProps) 
               <p className={styles.message}>
                 {contact.message.slice(0, 160)}{contact.message.length > 160 ? '…' : ''}
               </p>
-            </div>
+            </BentoSurface>
           ))}
         </div>
       )}

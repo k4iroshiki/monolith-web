@@ -2,6 +2,7 @@ import { Sidebar } from '@/components/sidebar/Sidebar';
 import { MobileNav } from '@/components/mobile-nav/MobileNav';
 import { DashboardMotionProvider } from '@/components/motion/DashboardMotionProvider';
 import { DrawBorder } from '@/components/motion/DrawBorder';
+import { BentoSurface } from '@/components/bento-effect/BentoSurface';
 import { getSessionUser } from '@/lib/auth';
 import { getSidebarCounts, type SidebarCounts } from '@/lib/api/stats';
 import styles from './layout.module.css';
@@ -40,7 +41,7 @@ export default async function DashboardGroupLayout({
           contactsUnread={counts.contactsUnread}
           reportsPending={counts.reportsPending}
         />
-        <div className={styles.body}>
+        <BentoSurface as="div" variant="panel" className={styles.body} clickWave={false} spotlightSize={520}>
           <DrawBorder duration={0.4} delay={0.05} radius={2} />
           <MobileNav
             email={email}
@@ -51,7 +52,7 @@ export default async function DashboardGroupLayout({
           <main id="main-content" className={styles.main}>
             <div className={styles.mainInner}>{children}</div>
           </main>
-        </div>
+        </BentoSurface>
       </div>
     </DashboardMotionProvider>
   );

@@ -10,6 +10,7 @@ import { apiFetchBrowser } from '../../lib/api/client-browser';
 import type { PostSummary, PostCategory, PostStatus } from '../../lib/api/posts';
 import type { SeriesDetail } from '../../lib/api/series';
 import { ImageUpload } from '../post-form/ImageUpload';
+import { BentoSurface } from '@/components/bento-effect/BentoSurface';
 import styles from './SeriesForm.module.css';
 
 // ── Schema ─────────────────────────────────────────────────────────────────────
@@ -153,14 +154,14 @@ export function SeriesForm({ initialData, availableArticles }: SeriesFormProps) 
   return (
     <div className={styles.container}>
       {/* Header */}
-      <div className={styles.header}>
+      <BentoSurface as="header" variant="card" spotlightSize={420} className={styles.header}>
         <button type="button" onClick={() => router.back()} className={styles.backBtn}>
           <ArrowLeft size={14} aria-hidden="true" /> Back
         </button>
         <h1 className={styles.title}>
           {isEdit ? 'Edit Series' : 'New Series'}
         </h1>
-      </div>
+      </BentoSurface>
 
       {serverError && (
         <div className={styles.serverError} role="alert">{serverError}</div>
@@ -170,7 +171,7 @@ export function SeriesForm({ initialData, availableArticles }: SeriesFormProps) 
         <div className={styles.grid}>
 
           {/* ── Left column: metadata ────────────────────────────────────── */}
-          <div className={styles.card}>
+          <BentoSurface as="div" variant="card" spotlightSize={420} className={styles.card}>
             <div className={styles.cardTitle}>
               Series Details
             </div>
@@ -272,10 +273,10 @@ export function SeriesForm({ initialData, availableArticles }: SeriesFormProps) 
                 )}
               </button>
             </div>
-          </div>
+          </BentoSurface>
 
           {/* ── Right column: playlist builder ───────────────────────────── */}
-          <div className={styles.card}>
+          <BentoSurface as="div" variant="card" spotlightSize={420} className={styles.card}>
             <div className={styles.cardTitle}>
               <span>Playlist</span>
               <span className={styles.cardTag}>{playlist.length} part{playlist.length !== 1 ? 's' : ''}</span>
@@ -355,7 +356,7 @@ export function SeriesForm({ initialData, availableArticles }: SeriesFormProps) 
                 </div>
               )}
             </div>
-          </div>
+          </BentoSurface>
 
         </div>
       </form>
